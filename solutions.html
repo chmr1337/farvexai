@@ -3,41 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Solutions — six systems we build, wire in and keep running</title>
+<title>Solutions | Farvex AI</title>
 <meta name="description" content="The six systems Farvex builds and operates: workflow automation, document parsing, AI agents, forecasting, internal search, and monitoring that continues after launch.">
 <meta name="keywords" content="workflow automation, document OCR, AI agents, demand forecasting, enterprise search, MLOps monitoring, Exact Online, SAP">
 <meta name="author" content="Farvex AI">
-<link rel="canonical" href="https://www.farvexai.com/solutions.html">
+<link rel="canonical" href="https://farvex.ai/solutions.html">
 
 <!-- Open Graph / Social Sharing -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://www.farvexai.com/solutions.html">
-<meta property="og:title" content="Solutions — six systems we build, wire in and keep running">
-<meta property="og:description" content="Workflow automation, document parsing, AI agents, forecasting, internal search and monitoring — wired into the software you already pay for.">
-<meta property="og:image" content="https://www.farvexai.com/farvex-logo-kit/social/farvex-og-1200x630.png">
+<meta property="og:url" content="https://farvex.ai/solutions.html">
+<meta property="og:title" content="Solutions | Farvex AI">
+<meta property="og:description" content="Workflow automation, document parsing, AI agents, forecasting, internal search and monitoring, wired into the software you already pay for.">
+<meta property="og:image" content="https://farvex.ai/farvex-logo-kit/social/farvex-og-1200x630.png">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Solutions — six systems we build, wire in and keep running">
+<meta name="twitter:title" content="Solutions | Farvex AI">
 <meta name="twitter:description" content="Workflow automation, document parsing, AI agents, forecasting, internal search and monitoring after launch.">
-<meta name="twitter:image" content="https://www.farvexai.com/farvex-logo-kit/social/farvex-og-1200x630.png">
+<meta name="twitter:image" content="https://farvex.ai/farvex-logo-kit/social/farvex-og-1200x630.png">
 
 <link rel="icon" type="image/svg+xml" href="assets/farvex-mark.svg">
-<link rel="icon" type="image/png" sizes="48x48" href="farvex-logo-kit/app-icon/farvex-icon-48.png">
-<link rel="apple-touch-icon" href="farvex-logo-kit/app-icon/farvex-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/farvex.css">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&family=Red+Hat+Mono:wght@400;500&family=Rethink+Sans:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site/site.css">
+<link rel="stylesheet" href="assets/pages/solutions.css">
 
-<!-- Set the theme before first paint so there is no flash. -->
+<!-- Set the theme before first paint so there is no flash; mark that scripting runs. -->
 <script>
 (function () {
+  document.documentElement.classList.add('js');
   try {
     var t = localStorage.getItem('farvex_theme_v2');
-    if (t !== 'light' && t !== 'dark') {
-      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
+    if (t !== 'light' && t !== 'dark') t = 'light';
     document.documentElement.setAttribute('data-theme', t);
   } catch (e) {
     document.documentElement.setAttribute('data-theme', 'light');
@@ -112,100 +110,76 @@
 
 <main id="main">
 
-  <section class="fx-pagehead">
-    <div class="fx-container">
-      <div class="fx-pagehead__inner">
-        <span class="fx-eyebrow" data-i18n="sol.eyebrow">The catalogue</span>
-        <h1 class="fx-h1" data-i18n="sol.title">Six systems, wired into the software you already run</h1>
-        <p class="fx-lead" data-i18n="sol.sub">Every module below is a live integration with the tools you already pay for — Exact Online, SAP, Salesforce, your own database. Not a demo and not a pilot. Here is what each one does, what it talks to, and the payload your systems receive.</p>
+  <!-- ============================ HEAD: a blue field, the index of the six ============================ -->
+  <section class="fx-pagehead fx-pagehead--field so-head" aria-labelledby="solTitle">
+    <div class="fx-container so-head__grid">
+      <div class="so-head__text">
+        <h1 id="solTitle" data-i18n="sol.title">Six systems, wired into your software</h1>
+        <p class="fx-lead" data-i18n="sol.sub">Live integrations with Exact Online, SAP, Salesforce and your own database.</p>
       </div>
 
-      <nav class="fx-btn-group fx-mt-6" aria-label="Solution modules" data-i18n-label="sol.jumpAria">
-        <a href="#workflow" class="fx-btn fx-btn--quiet fx-btn--sm" data-i18n="sol.jump1">Workflow automation</a>
-        <a href="#vision" class="fx-btn fx-btn--quiet fx-btn--sm" data-i18n="sol.jump2">Document parsing</a>
-        <a href="#agents" class="fx-btn fx-btn--quiet fx-btn--sm" data-i18n="sol.jump3">AI agents</a>
-        <a href="#predictive" class="fx-btn fx-btn--quiet fx-btn--sm" data-i18n="sol.jump4">Forecasting</a>
-        <a href="#rag" class="fx-btn fx-btn--quiet fx-btn--sm" data-i18n="sol.jump5">Internal search</a>
-        <a href="#mlops" class="fx-btn fx-btn--quiet fx-btn--sm" data-i18n="sol.jump6">Monitoring and upkeep</a>
+      <nav class="so-toc" aria-label="Solution modules" data-i18n-label="sol.jumpAria">
+        <ol class="so-toc__list">
+          <li><a href="#workflow" class="so-toc__link" data-i18n="sol.jump1">Workflow automation</a></li>
+          <li><a href="#vision" class="so-toc__link" data-i18n="sol.jump2">Document parsing</a></li>
+          <li><a href="#agents" class="so-toc__link" data-i18n="sol.jump3">AI agents</a></li>
+          <li><a href="#predictive" class="so-toc__link" data-i18n="sol.jump4">Forecasting</a></li>
+          <li><a href="#rag" class="so-toc__link" data-i18n="sol.jump5">Internal search</a></li>
+          <li><a href="#mlops" class="so-toc__link" data-i18n="sol.jump6">Monitoring and upkeep</a></li>
+        </ol>
       </nav>
-      <div class="fx-pagehead__art" data-parallax="0.04" aria-hidden="true">
-        <svg class="fx-art" viewBox="0 0 360 300" role="presentation" focusable="false">
-          <circle class="fx-art__halo fx-art__pulse" cx="180" cy="150" r="118"/>
-          <path class="fx-art__wire" d="M180 60v180"/>
-          <path class="fx-art__wire" d="M180 92H96M180 150H92M180 208H96"/>
-          <path class="fx-art__wire" d="M180 92h84M180 150h88M180 208h84"/>
-          <path class="fx-art__flow" d="M180 92H96"/>
-          <path class="fx-art__flow fx-art__flow--d1" d="M180 150h88"/>
-          <path class="fx-art__flow fx-art__flow--d2" d="M180 208H96"/>
-          <g class="fx-art__float"><rect class="fx-art__panel" x="14" y="70" width="82" height="44" rx="10"/><rect class="fx-art__accent" x="26" y="84" width="16" height="16" rx="4"/><rect class="fx-art__line" x="50" y="88" width="34" height="7" rx="3.5"/></g>
-          <g class="fx-art__float fx-art__float--d1"><rect class="fx-art__panel" x="10" y="128" width="82" height="44" rx="10"/><rect class="fx-art__accent" x="22" y="142" width="16" height="16" rx="4"/><rect class="fx-art__line" x="46" y="146" width="34" height="7" rx="3.5"/></g>
-          <g class="fx-art__float fx-art__float--d2"><rect class="fx-art__panel" x="14" y="186" width="82" height="44" rx="10"/><rect class="fx-art__accent" x="26" y="200" width="16" height="16" rx="4"/><rect class="fx-art__line" x="50" y="204" width="34" height="7" rx="3.5"/></g>
-          <g class="fx-art__float fx-art__float--d2"><rect class="fx-art__panel" x="264" y="70" width="82" height="44" rx="10"/><rect class="fx-art__accent-soft" x="276" y="84" width="16" height="16" rx="4"/><rect class="fx-art__line" x="300" y="88" width="34" height="7" rx="3.5"/></g>
-          <g class="fx-art__float"><rect class="fx-art__panel" x="268" y="128" width="82" height="44" rx="10"/><rect class="fx-art__accent-soft" x="280" y="142" width="16" height="16" rx="4"/><rect class="fx-art__line" x="304" y="146" width="34" height="7" rx="3.5"/></g>
-          <g class="fx-art__float fx-art__float--d1"><rect class="fx-art__panel" x="264" y="186" width="82" height="44" rx="10"/><rect class="fx-art__accent-soft" x="276" y="200" width="16" height="16" rx="4"/><rect class="fx-art__line" x="300" y="204" width="34" height="7" rx="3.5"/></g>
-          <rect class="fx-art__panel" x="152" y="122" width="56" height="56" rx="16"/>
-          <circle class="fx-art__accent" cx="180" cy="150" r="10"/>
-        </svg>
-      </div>
     </div>
   </section>
 
-  <!-- ==================== AT A GLANCE ==================== -->
-  <section class="fx-section fx-section--tight" id="at-a-glance">
+  <!-- ============================ THE SIX SIDE BY SIDE: one column each, the speeds on a blue band ============================ -->
+  <section class="fx-section so-glance" id="at-a-glance" aria-labelledby="glanceTitle">
     <div class="fx-container">
-      <div class="fx-section-head">
-        <span class="fx-eyebrow" data-i18n="glance.eyebrow">At a glance</span>
-        <h2 class="fx-h2" data-i18n="glance.h2">The six, side by side</h2>
-        <p class="fx-lead" data-i18n="glance.sub">Speed figures are medians measured end to end on production traffic.</p>
+      <div class="so-glance__head">
+        <h2 id="glanceTitle" data-i18n="glance.h2">The six, side by side</h2>
+        <p class="so-glance__note" data-i18n="glance.sub">Speed figures are medians measured end to end on production traffic.</p>
       </div>
 
-      <div class="fx-table-wrap" data-reveal>
-        <table class="fx-table">
+      <div class="so-glance__wrap">
+        <table class="so-glance__table">
           <caption class="fx-sr" data-i18n="glance.caption">What each of the six modules takes in, what it returns and how fast it runs</caption>
           <thead>
             <tr>
-              <th scope="col" data-i18n="glance.th1">Module</th>
-              <th scope="col" data-i18n="glance.th2">Takes in</th>
-              <th scope="col" data-i18n="glance.th3">Returns</th>
-              <th scope="col" data-i18n="glance.th4">Typical speed</th>
+              <th scope="col"><span class="fx-sr" data-i18n="glance.th1">Module</span></th>
+              <th scope="col" data-i18n="glance.r1a">01 Workflow automation</th>
+              <th scope="col" data-i18n="glance.r2a">02 Document parsing</th>
+              <th scope="col" data-i18n="glance.r3a">03 AI agents</th>
+              <th scope="col" data-i18n="glance.r4a">04 Forecasting</th>
+              <th scope="col" data-i18n="glance.r5a">05 Internal search</th>
+              <th scope="col" data-i18n="glance.r6a">06 Monitoring and upkeep</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <th scope="row" data-i18n="glance.r1a">01 Workflow automation</th>
+              <th scope="row" data-i18n="glance.th2">Takes in</th>
               <td data-i18n="glance.r1b">Events from mail, CRM and ERP</td>
-              <td data-i18n="glance.r1c">Posted records and an audit log</td>
-              <td class="fx-num">112 ms</td>
-            </tr>
-            <tr>
-              <th scope="row" data-i18n="glance.r2a">02 Document parsing</th>
               <td data-i18n="glance.r2b">PDFs, scans and phone photos</td>
-              <td data-i18n="glance.r2c">Validated JSON fields</td>
-              <td class="fx-num">94 ms</td>
-            </tr>
-            <tr>
-              <th scope="row" data-i18n="glance.r3a">03 AI agents</th>
               <td data-i18n="glance.r3b">A request on any channel</td>
-              <td data-i18n="glance.r3c">A finished multi-step job</td>
-              <td class="fx-num">1.2 s</td>
-            </tr>
-            <tr>
-              <th scope="row" data-i18n="glance.r4a">04 Forecasting</th>
               <td data-i18n="glance.r4b">Transaction and sensor history</td>
-              <td data-i18n="glance.r4c">Forecasts and risk scores</td>
-              <td class="fx-num">50 ms</td>
-            </tr>
-            <tr>
-              <th scope="row" data-i18n="glance.r5a">05 Internal search</th>
               <td data-i18n="glance.r5b">A question in plain language</td>
-              <td data-i18n="glance.r5c">An answer with citations</td>
-              <td class="fx-num">612 ms</td>
+              <td data-i18n="glance.r6b">Telemetry from every pipeline</td>
             </tr>
             <tr>
-              <th scope="row" data-i18n="glance.r6a">06 Monitoring and upkeep</th>
-              <td data-i18n="glance.r6b">Telemetry from every pipeline</td>
+              <th scope="row" data-i18n="glance.th3">Returns</th>
+              <td data-i18n="glance.r1c">Posted records and an audit log</td>
+              <td data-i18n="glance.r2c">Validated JSON fields</td>
+              <td data-i18n="glance.r3c">A finished multi-step job</td>
+              <td data-i18n="glance.r4c">Forecasts and risk scores</td>
+              <td data-i18n="glance.r5c">An answer with citations</td>
               <td data-i18n="glance.r6c">Alerts, retraining and fallback</td>
-              <td data-i18n="glance.r6d">Continuous</td>
+            </tr>
+            <tr class="so-glance__speed">
+              <th scope="row" data-i18n="glance.th4">Typical speed</th>
+              <td class="fx-num">112 ms</td>
+              <td class="fx-num">94 ms</td>
+              <td class="fx-num">1.2 s</td>
+              <td class="fx-num">50 ms</td>
+              <td class="fx-num">612 ms</td>
+              <td class="fx-num" data-i18n="glance.r6d">Continuous</td>
             </tr>
           </tbody>
         </table>
@@ -213,342 +187,269 @@
     </div>
   </section>
 
-  <!-- ==================== 01 WORKFLOW AUTOMATION ==================== -->
-  <section class="fx-section fx-section--alt" id="workflow">
-    <div class="fx-container">
-      <div class="fx-section-head">
-        <span class="fx-eyebrow" data-i18n="m1.eyebrow">Module 01 · Workflow automation</span>
-        <h2 class="fx-h2" data-i18n="m1.h2">Join up the systems that were never built to talk</h2>
-        <p class="fx-lead" data-i18n="m1.lead">Email, CRM, accounting, ERP and cloud storage joined into background pipelines that retry on failure and record every step. This is what replaces the Zapier and Make scripts that snap the moment somebody renames a field.</p>
+  <!-- ============================ 01 WORKFLOW AUTOMATION ============================ -->
+  <section class="so-mod" id="workflow" aria-labelledby="m1Title">
+    <div class="so-mod__spec">
+      <h2 id="m1Title" class="so-mod__title"><span class="so-mod__name" data-i18n="sol.jump1">Workflow automation</span> <span class="so-mod__line" data-i18n="m1.h2">Join up the systems that were never built to talk</span></h2>
+      <p class="so-mod__lead" data-i18n="m1.lead">Email, CRM, accounting, ERP and cloud storage joined into background pipelines that retry on failure and record every step. This is what replaces the Zapier and Make scripts that snap the moment somebody renames a field.</p>
+      <div class="fx-chip-set">
+        <span class="fx-chip" data-i18n="m1.c1">REST and webhooks</span>
+        <span class="fx-chip" data-i18n="m1.c2">Exact / SAP</span>
       </div>
+      <p><a href="case-studies.html" class="fx-link" data-i18n="m1.link">See this one running in production</a></p>
+    </div>
 
-      <div class="fx-grid fx-grid--sidebar" data-reveal>
-        <div class="fx-stack">
-          <div class="fx-table-wrap">
-            <table class="fx-table">
-              <caption class="fx-sr" data-i18n="m1.caption">Specifications for the workflow automation module</caption>
-              <tbody>
-                <tr><th scope="row" data-i18n="m1.k1">Connectors</th><td data-i18n="m1.v1">Exact Online, SAP, Salesforce, AFAS, HubSpot, PostgreSQL and Microsoft 365.</td></tr>
-                <tr><th scope="row" data-i18n="m1.k2">Throughput</th><td data-i18n="m1.v2">About 112 ms per transaction, measured end to end.</td></tr>
-                <tr><th scope="row" data-i18n="m1.k3">When it breaks</th><td data-i18n="m1.v3">Retries sit behind a circuit breaker, so nothing is dropped in silence.</td></tr>
-                <tr><th scope="row" data-i18n="m1.k4">Runs on</th><td data-i18n="m1.v4">A dedicated EU cloud region, or your own hardware.</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="fx-chip-set fx-mt-4">
-            <span class="fx-chip" data-i18n="m1.c1">REST and webhooks</span>
-            <span class="fx-chip" data-i18n="m1.c2">Exact / SAP</span>
-          </div>
-
-          <p><a href="case-studies.html" class="fx-link" data-i18n="m1.link">See this one running in production</a></p>
-        </div>
-
-        <div class="fx-code">
-          <div class="fx-code__bar">
+    <div class="so-mod__out fx-field">
+      <dl class="so-spec" aria-label="Specifications" data-i18n-label="m1.caption">
+        <div><dt data-i18n="m1.k1">Connectors</dt><dd data-i18n="m1.v1">Exact Online, SAP, Salesforce, AFAS, HubSpot, PostgreSQL and Microsoft 365.</dd></div>
+        <div><dt data-i18n="m1.k2">Throughput</dt><dd data-i18n="m1.v2">About 112 ms per transaction, measured end to end.</dd></div>
+        <div><dt data-i18n="m1.k3">When it breaks</dt><dd data-i18n="m1.v3">Retries sit behind a circuit breaker, so nothing is dropped in silence.</dd></div>
+        <div><dt data-i18n="m1.k4">Runs on</dt><dd data-i18n="m1.v4">A dedicated EU cloud region, or your own hardware.</dd></div>
+      </dl>
+      <figure class="fx-code so-payload" data-slot="payload-workflow" data-kind="product" data-alt="A pipeline event from a live run: an inbound invoice verified and posted to ledger 7100 in Exact Online">
+          <figcaption class="fx-code__bar">
             <span data-i18n="m1.code">Pipeline event</span>
-            <span class="fx-badge fx-badge--ok"><span class="fx-badge__dot"></span>200 OK</span>
-          </div>
+            <span class="fx-badge fx-badge--ok">200 OK</span>
+          </figcaption>
           <pre class="fx-code__body">{
-  "event_id": "EVT-9041-SYNC",
-  "source": "INBOUND_MAILBOX_INVOICE",
-  "pipeline": "FARVEX_EXACT_ONLINE_BRIDGE",
-  "actions_completed": [
+  <span class="so-key">"event_id"</span>: "EVT-9041-SYNC",
+  <span class="so-key">"source"</span>: "INBOUND_MAILBOX_INVOICE",
+  <span class="so-key">"pipeline"</span>: "FARVEX_EXACT_ONLINE_BRIDGE",
+  <span class="so-key">"actions_completed"</span>: [
     "Extracted VAT ID: NL88231920B01",
     "Verified against Dutch Chamber (KVK)",
     "Posted Ledger 7100 in Exact Online",
     "Dispatched confirmation to Slack #finance"
   ],
-  "latency_ms": 112,
-  "status": "200_OK_VERIFIED"
+  <span class="so-key">"latency_ms"</span>: 112,
+  <span class="so-key">"status"</span>: "200_OK_VERIFIED"
 }</pre>
-        </div>
-      </div>
+        </figure>
     </div>
   </section>
 
-  <!-- ==================== 02 DOCUMENT PARSING ==================== -->
-  <section class="fx-section" id="vision">
-    <div class="fx-container">
-      <div class="fx-section-head">
-        <span class="fx-eyebrow" data-i18n="m2.eyebrow">Module 02 · Document parsing</span>
-        <h2 class="fx-h2" data-i18n="m2.h2">Scanned paperwork back as data you can post</h2>
-        <p class="fx-lead" data-i18n="m2.lead">Invoices, customs papers, bills of lading and multi-page technical tables come back as JSON your systems can post straight away. Median parse time is 94 ms and extraction accuracy is 99.98%.</p>
+  <!-- ============================ 02 DOCUMENT PARSING ============================ -->
+  <section class="so-mod so-mod--flip" id="vision" aria-labelledby="m2Title">
+    <div class="so-mod__spec">
+      <h2 id="m2Title" class="so-mod__title"><span class="so-mod__name" data-i18n="sol.jump2">Document parsing</span> <span class="so-mod__line" data-i18n="m2.h2">Scanned paperwork back as data you can post</span></h2>
+      <p class="so-mod__lead" data-i18n="m2.lead">Invoices, customs papers, bills of lading and multi-page technical tables come back as JSON your systems can post straight away. Median parse time is 94 ms and extraction accuracy is 99.98%.</p>
+      <div class="fx-chip-set">
+        <span class="fx-chip" data-i18n="m2.c1">Table extraction</span>
+        <span class="fx-chip" data-i18n="m2.c2">No training set needed</span>
       </div>
+      <p><a href="architecture.html" class="fx-link" data-i18n="m2.link">How the parsing pipeline is put together</a></p>
+    </div>
 
-      <div class="fx-grid fx-grid--sidebar" data-reveal>
-        <div class="fx-stack">
-          <div class="fx-table-wrap">
-            <table class="fx-table">
-              <caption class="fx-sr" data-i18n="m2.caption">Specifications for the document parsing module</caption>
-              <tbody>
-                <tr><th scope="row" data-i18n="m2.k1">Takes</th><td data-i18n="m2.v1">PDFs, scans, multi-page TIFF, phone photos and hand-annotated pages.</td></tr>
-                <tr><th scope="row" data-i18n="m2.k2">Accuracy</th><td data-i18n="m2.v2">99.98%, checked field by field against algorithmic checksums.</td></tr>
-                <tr><th scope="row" data-i18n="m2.k3">Languages</th><td data-i18n="m2.v3">Dutch, English, German, French, Spanish and Mandarin.</td></tr>
-                <tr><th scope="row" data-i18n="m2.k4">Tax</th><td data-i18n="m2.v4">European BTW and VAT rates are verified before anything is posted.</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="fx-chip-set fx-mt-4">
-            <span class="fx-chip" data-i18n="m2.c1">Table extraction</span>
-            <span class="fx-chip" data-i18n="m2.c2">No training set needed</span>
-          </div>
-
-          <p><a href="architecture.html" class="fx-link" data-i18n="m2.link">How the parsing pipeline is put together</a></p>
-        </div>
-
-        <div class="fx-code">
-          <div class="fx-code__bar">
+    <div class="so-mod__out fx-field">
+      <dl class="so-spec" aria-label="Specifications" data-i18n-label="m2.caption">
+        <div><dt data-i18n="m2.k1">Takes</dt><dd data-i18n="m2.v1">PDFs, scans, multi-page TIFF, phone photos and hand-annotated pages.</dd></div>
+        <div><dt data-i18n="m2.k2">Accuracy</dt><dd data-i18n="m2.v2">99.98%, checked field by field against algorithmic checksums.</dd></div>
+        <div><dt data-i18n="m2.k3">Languages</dt><dd data-i18n="m2.v3">Dutch, English, German, French, Spanish and Mandarin.</dd></div>
+        <div><dt data-i18n="m2.k4">Tax</dt><dd data-i18n="m2.v4">European BTW and VAT rates are verified before anything is posted.</dd></div>
+      </dl>
+      <figure class="fx-code so-payload" data-slot="payload-vision" data-kind="product" data-alt="Parser output for a Dutch BTW invoice: supplier, KvK number, subtotal, VAT and IBAN, every checksum passed">
+          <figcaption class="fx-code__bar">
             <span data-i18n="m2.code">Parser output</span>
-            <span class="fx-badge fx-badge--ok"><span class="fx-badge__dot"></span>200 OK</span>
-          </div>
+            <span class="fx-badge fx-badge--ok">200 OK</span>
+          </figcaption>
           <pre class="fx-code__body">{
-  "document_type": "DUTCH_BTW_INVOICE",
-  "confidence": 0.9998,
-  "parsed_entities": {
-    "supplier": "Rotterdam Freight Terminals B.V.",
-    "kvk_number": "24189201",
-    "subtotal_eur": 18450.00,
-    "vat_21_pct": 3874.50,
-    "total_eur": 22324.50,
-    "iban": "NL91ABNA0412894120"
+  <span class="so-key">"document_type"</span>: "DUTCH_BTW_INVOICE",
+  <span class="so-key">"confidence"</span>: 0.9998,
+  <span class="so-key">"parsed_entities"</span>: {
+    <span class="so-key">"supplier"</span>: "Rotterdam Freight Terminals B.V.",
+    <span class="so-key">"kvk_number"</span>: "24189201",
+    <span class="so-key">"subtotal_eur"</span>: 18450.00,
+    <span class="so-key">"vat_21_pct"</span>: 3874.50,
+    <span class="so-key">"total_eur"</span>: 22324.50,
+    <span class="so-key">"iban"</span>: "NL91ABNA0412894120"
   },
-  "validation": "ALL_CHECKSUMS_PASSED"
+  <span class="so-key">"validation"</span>: "ALL_CHECKSUMS_PASSED"
 }</pre>
-        </div>
-      </div>
+        </figure>
     </div>
   </section>
 
-  <!-- ==================== 03 AI AGENTS ==================== -->
-  <section class="fx-section fx-section--alt" id="agents">
-    <div class="fx-container">
-      <div class="fx-section-head">
-        <span class="fx-eyebrow" data-i18n="m3.eyebrow">Module 03 · AI agents</span>
-        <h2 class="fx-h2" data-i18n="m3.h2">Software that sees a multi-step job through</h2>
-        <p class="fx-lead" data-i18n="m3.lead">Agents triage support requests, check vendor contracts, raise inventory orders and escalate anomalies. You set the ceilings, and anything above them halts for a person to approve.</p>
+  <!-- ============================ 03 AI AGENTS ============================ -->
+  <section class="so-mod" id="agents" aria-labelledby="m3Title">
+    <div class="so-mod__spec">
+      <h2 id="m3Title" class="so-mod__title"><span class="so-mod__name" data-i18n="sol.jump3">AI agents</span> <span class="so-mod__line" data-i18n="m3.h2">Software that sees a multi-step job through</span></h2>
+      <p class="so-mod__lead" data-i18n="m3.lead">Agents triage support requests, check vendor contracts, raise inventory orders and escalate anomalies. You set the ceilings, and anything above them halts for a person to approve.</p>
+      <div class="fx-chip-set">
+        <span class="fx-chip" data-i18n="m3.c1">Multi-step tasks</span>
+        <span class="fx-chip" data-i18n="m3.c2">Hard guardrails</span>
       </div>
+      <p><a href="security.html" class="fx-link" data-i18n="m3.link">Read the access and approval model</a></p>
+    </div>
 
-      <div class="fx-grid fx-grid--sidebar" data-reveal>
-        <div class="fx-stack">
-          <div class="fx-table-wrap">
-            <table class="fx-table">
-              <caption class="fx-sr" data-i18n="m3.caption">Specifications for the AI agents module</caption>
-              <tbody>
-                <tr><th scope="row" data-i18n="m3.k1">Sequencing</th><td data-i18n="m3.v1">Each step is planned, executed and written to an audit log, in order.</td></tr>
-                <tr><th scope="row" data-i18n="m3.k2">Guardrails</th><td data-i18n="m3.v2">Above the transaction value you set, a human has to sign off.</td></tr>
-                <tr><th scope="row" data-i18n="m3.k3">Channels</th><td data-i18n="m3.v3">Email, WhatsApp Business, Intercom, Zendesk and webhooks.</td></tr>
-                <tr><th scope="row" data-i18n="m3.k4">Closed without help</th><td data-i18n="m3.v4">82% of routine requests finish in under five seconds.</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="fx-chip-set fx-mt-4">
-            <span class="fx-chip" data-i18n="m3.c1">Multi-step tasks</span>
-            <span class="fx-chip" data-i18n="m3.c2">Hard guardrails</span>
-          </div>
-
-          <p><a href="security.html" class="fx-link" data-i18n="m3.link">Read the access and approval model</a></p>
-        </div>
-
-        <div class="fx-code">
-          <div class="fx-code__bar">
+    <div class="so-mod__out fx-field">
+      <dl class="so-spec" aria-label="Specifications" data-i18n-label="m3.caption">
+        <div><dt data-i18n="m3.k1">Sequencing</dt><dd data-i18n="m3.v1">Each step is planned, executed and written to an audit log, in order.</dd></div>
+        <div><dt data-i18n="m3.k2">Guardrails</dt><dd data-i18n="m3.v2">Above the transaction value you set, a human has to sign off.</dd></div>
+        <div><dt data-i18n="m3.k3">Channels</dt><dd data-i18n="m3.v3">Email, WhatsApp Business, Intercom, Zendesk and webhooks.</dd></div>
+        <div><dt data-i18n="m3.k4">Closed without help</dt><dd data-i18n="m3.v4">82% of routine requests finish in under five seconds.</dd></div>
+      </dl>
+      <figure class="fx-code so-payload" data-slot="payload-agents" data-kind="product" data-alt="An agent run log: a delivery mismatch on PO 8812 traced to a carrier delay and the client told the revised ETA">
+          <figcaption class="fx-code__bar">
             <span data-i18n="m3.code">Agent run log</span>
-            <span class="fx-badge fx-badge--ok"><span class="fx-badge__dot"></span>200 OK</span>
-          </div>
+            <span class="fx-badge fx-badge--ok">200 OK</span>
+          </figcaption>
           <pre class="fx-code__body">{
-  "agent_id": "DISPATCH_AGENT_AMS_04",
-  "task": "ORDER_RECONCILIATION_EXCEPTION",
-  "steps_executed": [
+  <span class="so-key">"agent_id"</span>: "DISPATCH_AGENT_AMS_04",
+  <span class="so-key">"task"</span>: "ORDER_RECONCILIATION_EXCEPTION",
+  <span class="so-key">"steps_executed"</span>: [
     "Detected delivery mismatch on PO #8812",
     "Queried supplier SQL database via API",
     "Identified carrier delay in Rotterdam Port",
     "Issued automated client notice with revised ETA"
   ],
-  "escalated": false,
-  "execution_seconds": 1.2
+  <span class="so-key">"escalated"</span>: false,
+  <span class="so-key">"execution_seconds"</span>: 1.2
 }</pre>
-        </div>
-      </div>
+        </figure>
     </div>
   </section>
 
-  <!-- ==================== 04 FORECASTING ==================== -->
-  <section class="fx-section" id="predictive">
-    <div class="fx-container">
-      <div class="fx-section-head">
-        <span class="fx-eyebrow" data-i18n="m4.eyebrow">Module 04 · Forecasting</span>
-        <h2 class="fx-h2" data-i18n="m4.h2">Transaction history, read forward</h2>
-        <p class="fx-lead" data-i18n="m4.lead">Past transactions and live operational streams become demand forecasts, maintenance schedules and fraud scores — early enough that you can still act on them.</p>
+  <!-- ============================ 04 FORECASTING ============================ -->
+  <section class="so-mod so-mod--flip" id="predictive" aria-labelledby="m4Title">
+    <div class="so-mod__spec">
+      <h2 id="m4Title" class="so-mod__title"><span class="so-mod__name" data-i18n="sol.jump4">Forecasting</span> <span class="so-mod__line" data-i18n="m4.h2">Transaction history, read forward</span></h2>
+      <p class="so-mod__lead" data-i18n="m4.lead">Past transactions and live operational streams become demand forecasts, maintenance schedules and fraud scores, early enough that you can still act on them.</p>
+      <div class="fx-chip-set">
+        <span class="fx-chip" data-i18n="m4.c1">Anomaly scoring</span>
+        <span class="fx-chip" data-i18n="m4.c2">Demand planning</span>
       </div>
+      <p><a href="case-studies.html" class="fx-link" data-i18n="m4.link">See a forecasting deployment</a></p>
+    </div>
 
-      <div class="fx-grid fx-grid--sidebar" data-reveal>
-        <div class="fx-stack">
-          <div class="fx-table-wrap">
-            <table class="fx-table">
-              <caption class="fx-sr" data-i18n="m4.caption">Specifications for the forecasting module</caption>
-              <tbody>
-                <tr><th scope="row" data-i18n="m4.k1">Models</th><td data-i18n="m4.v1">Time-series transformers, gradient boosting and autoencoders.</td></tr>
-                <tr><th scope="row" data-i18n="m4.k2">Scoring speed</th><td data-i18n="m4.v2">Under 50 ms on every ledger transaction.</td></tr>
-                <tr><th scope="row" data-i18n="m4.k3">Accuracy</th><td data-i18n="m4.v3">94.6% over a 90-day horizon on customer data.</td></tr>
-                <tr><th scope="row" data-i18n="m4.k4">Alerts</th><td data-i18n="m4.v4">PagerDuty, Slack and SMS, routed by severity.</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="fx-chip-set fx-mt-4">
-            <span class="fx-chip" data-i18n="m4.c1">Anomaly scoring</span>
-            <span class="fx-chip" data-i18n="m4.c2">Demand planning</span>
-          </div>
-
-          <p><a href="case-studies.html" class="fx-link" data-i18n="m4.link">See a forecasting deployment</a></p>
-        </div>
-
-        <div class="fx-code">
-          <div class="fx-code__bar">
+    <div class="so-mod__out fx-field">
+      <dl class="so-spec" aria-label="Specifications" data-i18n-label="m4.caption">
+        <div><dt data-i18n="m4.k1">Models</dt><dd data-i18n="m4.v1">Time-series transformers, gradient boosting and autoencoders.</dd></div>
+        <div><dt data-i18n="m4.k2">Scoring speed</dt><dd data-i18n="m4.v2">Under 50 ms on every ledger transaction.</dd></div>
+        <div><dt data-i18n="m4.k3">Accuracy</dt><dd data-i18n="m4.v3">94.6% over a 90-day horizon on customer data.</dd></div>
+        <div><dt data-i18n="m4.k4">Alerts</dt><dd data-i18n="m4.v4">PagerDuty, Slack and SMS, routed by severity.</dd></div>
+      </dl>
+      <figure class="fx-code so-payload" data-slot="payload-predictive" data-kind="product" data-alt="Risk scoring output for one transaction: a very low fraud score, a Q4 demand projection with its 95% interval and the safety stock to hold">
+          <figcaption class="fx-code__bar">
             <span data-i18n="m4.code">Risk scoring output</span>
-            <span class="fx-badge fx-badge--ok"><span class="fx-badge__dot"></span>200 OK</span>
-          </div>
+            <span class="fx-badge fx-badge--ok">200 OK</span>
+          </figcaption>
           <pre class="fx-code__body">{
-  "transaction_id": "TX-49102-EUR",
-  "fraud_risk_score": 0.03,
-  "confidence": "VERY_LOW_RISK",
-  "demand_projection_q4": {
-    "predicted_volume_tons": 42800,
-    "confidence_interval_95": [41200, 44100],
-    "recommended_safety_stock": 3800
+  <span class="so-key">"transaction_id"</span>: "TX-49102-EUR",
+  <span class="so-key">"fraud_risk_score"</span>: 0.03,
+  <span class="so-key">"confidence"</span>: "VERY_LOW_RISK",
+  <span class="so-key">"demand_projection_q4"</span>: {
+    <span class="so-key">"predicted_volume_tons"</span>: 42800,
+    <span class="so-key">"confidence_interval_95"</span>: [41200, 44100],
+    <span class="so-key">"recommended_safety_stock"</span>: 3800
   },
-  "action": "AUTO_APPROVE_TRANSACTION"
+  <span class="so-key">"action"</span>: "AUTO_APPROVE_TRANSACTION"
 }</pre>
-        </div>
-      </div>
+        </figure>
     </div>
   </section>
 
-  <!-- ==================== 05 INTERNAL SEARCH ==================== -->
-  <section class="fx-section fx-section--alt" id="rag">
-    <div class="fx-container">
-      <div class="fx-section-head">
-        <span class="fx-eyebrow" data-i18n="m5.eyebrow">Module 05 · Internal search</span>
-        <h2 class="fx-h2" data-i18n="m5.h2">Put a plain question to your own archive</h2>
-        <p class="fx-lead" data-i18n="m5.lead">Manuals, contracts, tenders and years of email become searchable in plain Dutch or English. Every answer arrives with a citation to the paragraph behind it, and no document leaves your infrastructure.</p>
+  <!-- ============================ 05 INTERNAL SEARCH ============================ -->
+  <section class="so-mod" id="rag" aria-labelledby="m5Title">
+    <div class="so-mod__spec">
+      <h2 id="m5Title" class="so-mod__title"><span class="so-mod__name" data-i18n="sol.jump5">Internal search</span> <span class="so-mod__line" data-i18n="m5.h2">Put a plain question to your own archive</span></h2>
+      <p class="so-mod__lead" data-i18n="m5.lead">Manuals, contracts, tenders and years of email become searchable in plain Dutch or English. Every answer arrives with a citation to the paragraph behind it, and no document leaves your infrastructure.</p>
+      <div class="fx-chip-set">
+        <span class="fx-chip" data-i18n="m5.c1">Sub-second search</span>
+        <span class="fx-chip" data-i18n="m5.c2">Stays on your infrastructure</span>
       </div>
+      <p><a href="security.html" class="fx-link" data-i18n="m5.link">Read how documents stay isolated</a></p>
+    </div>
 
-      <div class="fx-grid fx-grid--sidebar" data-reveal>
-        <div class="fx-stack">
-          <div class="fx-table-wrap">
-            <table class="fx-table">
-              <caption class="fx-sr" data-i18n="m5.caption">Specifications for the internal search module</caption>
-              <tbody>
-                <tr><th scope="row" data-i18n="m5.k1">Indexed</th><td data-i18n="m5.v1">Contracts, manuals, tenders, SharePoint, network shares and mail archives.</td></tr>
-                <tr><th scope="row" data-i18n="m5.k2">Answer time</th><td data-i18n="m5.v2">Under 900 ms for a cited answer, citation lookup included.</td></tr>
-                <tr><th scope="row" data-i18n="m5.k3">Citations</th><td data-i18n="m5.v3">Every claim links to its source paragraph, so a reviewer can check it.</td></tr>
-                <tr><th scope="row" data-i18n="m5.k4">Documents stay</th><td data-i18n="m5.v4">On your own infrastructure. Nothing is sent to a third-party model API.</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="fx-chip-set fx-mt-4">
-            <span class="fx-chip" data-i18n="m5.c1">Sub-second search</span>
-            <span class="fx-chip" data-i18n="m5.c2">Stays on your infrastructure</span>
-          </div>
-
-          <p><a href="security.html" class="fx-link" data-i18n="m5.link">Read how documents stay isolated</a></p>
-        </div>
-
-        <div class="fx-code">
-          <div class="fx-code__bar">
+    <div class="so-mod__out fx-field">
+      <dl class="so-spec" aria-label="Specifications" data-i18n-label="m5.caption">
+        <div><dt data-i18n="m5.k1">Indexed</dt><dd data-i18n="m5.v1">Contracts, manuals, tenders, SharePoint, network shares and mail archives.</dd></div>
+        <div><dt data-i18n="m5.k2">Answer time</dt><dd data-i18n="m5.v2">Under 900 ms for a cited answer, citation lookup included.</dd></div>
+        <div><dt data-i18n="m5.k3">Citations</dt><dd data-i18n="m5.v3">Every claim links to its source paragraph, so a reviewer can check it.</dd></div>
+        <div><dt data-i18n="m5.k4">Documents stay</dt><dd data-i18n="m5.v4">On your own infrastructure. Nothing is sent to a third-party model API.</dd></div>
+      </dl>
+      <figure class="fx-code so-payload" data-slot="payload-rag" data-kind="product" data-alt="A search response to a Dutch question about the Maasvlakte contract, answered with two cited clauses and nothing sent off the network">
+          <figcaption class="fx-code__bar">
             <span data-i18n="m5.code">Search response</span>
-            <span class="fx-badge fx-badge--ok"><span class="fx-badge__dot"></span>200 OK</span>
-          </div>
+            <span class="fx-badge fx-badge--ok">200 OK</span>
+          </figcaption>
           <pre class="fx-code__body">{
-  "query": "Wat is de opzegtermijn in het Maasvlakte-contract?",
-  "answer_language": "nl",
-  "citations": [
+  <span class="so-key">"query"</span>: "Wat is de opzegtermijn in het Maasvlakte-contract?",
+  <span class="so-key">"answer_language"</span>: "nl",
+  <span class="so-key">"citations"</span>: [
     { "document": "CONTRACT_MAASVLAKTE_2024.pdf", "page": 14, "clause": "12.3" },
     { "document": "ADDENDUM_2025_Q1.pdf", "page": 2, "clause": "4.1" }
   ],
-  "indexed_pages": 1840000,
-  "response_ms": 612,
-  "left_your_network": false
+  <span class="so-key">"indexed_pages"</span>: 1840000,
+  <span class="so-key">"response_ms"</span>: 612,
+  <span class="so-key">"left_your_network"</span>: false
 }</pre>
-        </div>
-      </div>
+        </figure>
     </div>
   </section>
 
-  <!-- ==================== 06 MONITORING AND UPKEEP ==================== -->
-  <section class="fx-section" id="mlops">
-    <div class="fx-container">
-      <div class="fx-section-head">
-        <span class="fx-eyebrow" data-i18n="m6.eyebrow">Module 06 · Monitoring and upkeep</span>
-        <h2 class="fx-h2" data-i18n="m6.h2">Somebody is still watching after launch day</h2>
-        <p class="fx-lead" data-i18n="m6.lead">Every pipeline reports throughput, error rate, latency and model drift into your dashboards. When a model starts sliding or a connector drops, we hear about it before you do.</p>
+  <!-- ============================ 06 MONITORING AND UPKEEP ============================ -->
+  <section class="so-mod so-mod--flip" id="mlops" aria-labelledby="m6Title">
+    <div class="so-mod__spec">
+      <h2 id="m6Title" class="so-mod__title"><span class="so-mod__name" data-i18n="sol.jump6">Monitoring and upkeep</span> <span class="so-mod__line" data-i18n="m6.h2">Somebody is still watching after launch day</span></h2>
+      <p class="so-mod__lead" data-i18n="m6.lead">Every pipeline reports throughput, error rate, latency and model drift into your dashboards. When a model starts sliding or a connector drops, we hear about it before you do.</p>
+      <div class="fx-chip-set">
+        <span class="fx-chip" data-i18n="m6.c1">EU cloud or on-premise</span>
+        <span class="fx-chip" data-i18n="m6.c2">Automatic fallback</span>
       </div>
+      <p><a href="architecture.html#specs" class="fx-link" data-i18n="m6.link">See the five layers and how each one fails</a></p>
+    </div>
 
-      <div class="fx-grid fx-grid--sidebar" data-reveal>
-        <div class="fx-stack">
-          <div class="fx-table-wrap">
-            <table class="fx-table">
-              <caption class="fx-sr" data-i18n="m6.caption">Specifications for the monitoring and upkeep module</caption>
-              <tbody>
-                <tr><th scope="row" data-i18n="m6.k1">Watched</th><td data-i18n="m6.v1">Throughput, error rates, p99 latency and model drift, via OpenTelemetry.</td></tr>
-                <tr><th scope="row" data-i18n="m6.k2">Drift</th><td data-i18n="m6.v2">Scored continuously. Past the agreed threshold we retrain and tell you.</td></tr>
-                <tr><th scope="row" data-i18n="m6.k3">On failure</th><td data-i18n="m6.v3">Traffic falls back automatically, the circuit breaker holds the job, and it replays from the buffer.</td></tr>
-                <tr><th scope="row" data-i18n="m6.k4">Who answers</th><td data-i18n="m6.v4">An on-call engineer is paged inside the SLA in your contract.</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="fx-chip-set fx-mt-4">
-            <span class="fx-chip" data-i18n="m6.c1">EU cloud or on-premise</span>
-            <span class="fx-chip" data-i18n="m6.c2">Automatic fallback</span>
-          </div>
-
-          <p><a href="architecture.html#specs" class="fx-link" data-i18n="m6.link">See the five layers and how each one fails</a></p>
-        </div>
-
-        <div class="fx-code">
-          <div class="fx-code__bar">
+    <div class="so-mod__out fx-field">
+      <dl class="so-spec" aria-label="Specifications" data-i18n-label="m6.caption">
+        <div><dt data-i18n="m6.k1">Watched</dt><dd data-i18n="m6.v1">Throughput, error rates, p99 latency and model drift, via OpenTelemetry.</dd></div>
+        <div><dt data-i18n="m6.k2">Drift</dt><dd data-i18n="m6.v2">Scored continuously. Past the agreed threshold we retrain and tell you.</dd></div>
+        <div><dt data-i18n="m6.k3">On failure</dt><dd data-i18n="m6.v3">Traffic falls back automatically, the circuit breaker holds the job, and it replays from the buffer.</dd></div>
+        <div><dt data-i18n="m6.k4">Who answers</dt><dd data-i18n="m6.v4">An on-call engineer is paged inside the SLA in your contract.</dd></div>
+      </dl>
+      <figure class="fx-code so-payload" data-slot="payload-mlops" data-kind="product" data-alt="An observability snapshot: p99 latency, active worker nodes, the drift score, fallback events in the last day and the audit hash">
+          <figcaption class="fx-code__bar">
             <span data-i18n="m6.code">Observability metrics</span>
-            <span class="fx-badge fx-badge--ok"><span class="fx-badge__dot"></span>200 OK</span>
-          </div>
-          <pre class="fx-code__body">// OBSERVABILITY SNAPSHOT
-Metric: latency_p99_ms = 114.2
-Active-Agents: 32 worker nodes
-Drift-Score: 0.002 (Nominal)
-Fallback-Events-24h: 0
-Audit-Hash: e3b0c44298fc1c149afbf4c8...</pre>
-        </div>
-      </div>
+            <span class="fx-badge fx-badge--ok">200 OK</span>
+          </figcaption>
+          <pre class="fx-code__body"><span class="so-com">// OBSERVABILITY SNAPSHOT</span>
+<span class="so-key">Metric</span>: latency_p99_ms = 114.2
+<span class="so-key">Active-Agents</span>: 32 worker nodes
+<span class="so-key">Drift-Score</span>: 0.002 (Nominal)
+<span class="so-key">Fallback-Events-24h</span>: 0
+<span class="so-key">Audit-Hash</span>: e3b0c44298fc1c149afbf4c8...</pre>
+        </figure>
     </div>
   </section>
 
-  <!-- ==================== CTA ==================== -->
-  <section class="fx-section fx-section--tint">
-    <div class="fx-container">
-      <div class="fx-section-head fx-section-head--center" style="margin-bottom:0">
-        <h2 class="fx-h2" data-i18n="cta.h2">Which of the six fits the work you are doing by hand?</h2>
-        <p class="fx-lead" data-i18n="cta.sub">Forty-five minutes: we take one workflow, work out what it costs you today, and tell you straight whether automating it pays back.</p>
-        <div class="fx-btn-group fx-row--center fx-mt-4">
-          <a href="book.html" class="fx-btn fx-btn--primary fx-btn--lg" data-i18n="cta.btn">Request a briefing</a>
-          <a href="case-studies.html" class="fx-btn fx-btn--secondary fx-btn--lg" data-i18n="cta.btn2">See it running in production</a>
-        </div>
-        <p class="fx-small fx-mt-6"><a href="glossary.html" data-i18n="cta.glossary">New to some of these terms? Read the glossary</a></p>
+  <!-- ============================ THE CLOSE ============================ -->
+  <section class="fx-section so-close" aria-labelledby="closeTitle">
+    <div class="fx-container so-close__grid">
+      <h2 id="closeTitle" class="so-close__head" data-i18n="cta.h2">Which of the six fits the work you are doing by hand?</h2>
+      <p class="fx-lead so-close__lead" data-i18n="cta.sub">Forty-five minutes: we take one workflow, work out what it costs you today, and tell you straight whether automating it pays back.</p>
+      <div class="fx-btn-group so-close__actions">
+        <a href="book.html" class="fx-btn fx-btn--primary fx-btn--lg" data-i18n="cta.btn">Request a briefing</a>
+        <a href="case-studies.html" class="fx-btn fx-btn--secondary fx-btn--lg" data-i18n="cta.btn2">See it running in production</a>
       </div>
     </div>
   </section>
 
 </main>
 
-<!-- ============================ FOOTER ============================ -->
+<!-- ============================ FOOTER: the contact sheet ============================ -->
 <footer class="fx-footer">
   <div class="fx-container">
+    <div class="fx-footer__top">
+      <div class="fx-footer__reach">
+        <a href="mailto:farvexai@gmail.com">farvexai@gmail.com</a>
+        <a href="tel:+31639760295">+31 6 39760295</a>
+      </div>
+      <p class="fx-footer__about" data-i18n="footer.desc">Enterprise AI systems engineering: document parsing, workflow automation and agents built for European operations.</p>
+    </div>
+
     <div class="fx-footer__grid">
       <div>
-        <a href="index.html" class="fx-brand">
-          <svg class="fx-brand__mark" viewBox="0 0 600 600" role="img" aria-label="Farvex AI">
+        <a href="index.html" class="fx-footer__brand" aria-label="Farvex AI, home">
+          <svg viewBox="0 0 600 600" aria-hidden="true">
             <rect class="fx-mark-body" x="133.6" y="108" width="70.4" height="384"/>
             <rect class="fx-mark-body" x="133.6" y="108" width="152" height="62.4"/>
             <rect class="fx-mark-body" x="133.6" y="269.28" width="136" height="62.4"/>
@@ -558,9 +459,7 @@ Audit-Hash: e3b0c44298fc1c149afbf4c8...</pre>
           </svg>
           <span>Farvex<span class="fx-brand__dot">.ai</span></span>
         </a>
-        <p class="fx-footer__about fx-mt-4" data-i18n="footer.desc">
-          Enterprise AI systems engineering — document parsing, workflow automation and agents built for European operations.
-        </p>
+        <p class="fx-mt-4">Vlaardingen, Netherlands</p>
       </div>
 
       <div>
@@ -587,15 +486,14 @@ Audit-Hash: e3b0c44298fc1c149afbf4c8...</pre>
 
       <div>
         <h2 data-i18n="footer.col3">Details</h2>
-        <p class="fx-small fx-dim">KvK 89412084</p>
-        <p class="fx-small fx-dim">BTW NL864982103B01</p>
-        <p class="fx-small fx-dim">Vlaardingen, Netherlands</p>
-        <p class="fx-small fx-mt-4"><a href="mailto:farvexai@gmail.com">farvexai@gmail.com</a></p>
-        <p class="fx-small"><a href="tel:+31639760295">+31 6 39760295</a></p>
+        <p>KvK 89412084</p>
+        <p>btw NL864982103B01</p>
       </div>
     </div>
+  </div>
 
-    <div class="fx-footer__bottom">
+  <div class="fx-footer__bottom">
+    <div class="fx-container fx-footer__bottom-inner">
       <span>© <span data-year>2026</span> Farvex AI. <span data-i18n="footer.rights">All rights reserved.</span></span>
       <div class="fx-footer__legal">
         <a href="privacy.html" data-i18n="footer.privacy">Privacy</a>
@@ -615,11 +513,10 @@ Audit-Hash: e3b0c44298fc1c149afbf4c8...</pre>
   </p>
   <div class="fx-row">
     <button type="button" class="fx-btn fx-btn--primary fx-btn--sm" data-consent-choice="all" data-i18n="ck.popAccept">Accept</button>
-    <button type="button" class="fx-btn fx-btn--quiet fx-btn--sm" data-consent-choice="essential" data-i18n="ck.popEssential">Essential only</button>
+    <button type="button" class="fx-btn fx-btn--secondary fx-btn--sm" data-consent-choice="essential" data-i18n="ck.popEssential">Essential only</button>
     <a href="cookies.html" class="fx-small" data-i18n="ck.popManage">Details</a>
   </div>
 </div>
-
 
 <script>
 /* ---------------------------------------------------------------------------
@@ -636,8 +533,7 @@ window.FARVEX_I18N = {
     "nav.contact": "Contact",
     "nav.checklist": "Pre-deployment checklist",
     "nav.cta": "Request a briefing",
-
-    "footer.desc": "Enterprise AI systems engineering — document parsing, workflow automation and agents built for European operations.",
+    "footer.desc": "Enterprise AI systems engineering: document parsing, workflow automation and agents built for European operations.",
     "footer.col1": "Solutions",
     "footer.col2": "Company",
     "footer.col3": "Details",
@@ -656,16 +552,13 @@ window.FARVEX_I18N = {
     "footer.terms": "Terms",
     "footer.cookies": "Cookies",
     "footer.admin": "Admin",
-
     "ck.popTitle": "Cookies",
     "ck.popText": "Your theme and language choice are kept on your own device. No advertising or profiling trackers.",
     "ck.popAccept": "Accept",
     "ck.popEssential": "Essential only",
     "ck.popManage": "Details",
-
-    "sol.eyebrow": "The catalogue",
-    "sol.title": "Six systems, wired into the software you already run",
-    "sol.sub": "Every module below is a live integration with the tools you already pay for — Exact Online, SAP, Salesforce, your own database. Not a demo and not a pilot. Here is what each one does, what it talks to, and the payload your systems receive.",
+    "sol.title": "Six systems, wired into your software",
+    "sol.sub": "Live integrations with Exact Online, SAP, Salesforce and your own database.",
     "sol.jumpAria": "Solution modules",
     "sol.jump1": "Workflow automation",
     "sol.jump2": "Document parsing",
@@ -673,8 +566,6 @@ window.FARVEX_I18N = {
     "sol.jump4": "Forecasting",
     "sol.jump5": "Internal search",
     "sol.jump6": "Monitoring and upkeep",
-
-    "glance.eyebrow": "At a glance",
     "glance.h2": "The six, side by side",
     "glance.sub": "Speed figures are medians measured end to end on production traffic.",
     "glance.caption": "What each of the six modules takes in, what it returns and how fast it runs",
@@ -701,8 +592,6 @@ window.FARVEX_I18N = {
     "glance.r6b": "Telemetry from every pipeline",
     "glance.r6c": "Alerts, retraining and fallback",
     "glance.r6d": "Continuous",
-
-    "m1.eyebrow": "Module 01 · Workflow automation",
     "m1.h2": "Join up the systems that were never built to talk",
     "m1.lead": "Email, CRM, accounting, ERP and cloud storage joined into background pipelines that retry on failure and record every step. This is what replaces the Zapier and Make scripts that snap the moment somebody renames a field.",
     "m1.caption": "Specifications for the workflow automation module",
@@ -718,8 +607,6 @@ window.FARVEX_I18N = {
     "m1.c2": "Exact / SAP",
     "m1.link": "See this one running in production",
     "m1.code": "Pipeline event",
-
-    "m2.eyebrow": "Module 02 · Document parsing",
     "m2.h2": "Scanned paperwork back as data you can post",
     "m2.lead": "Invoices, customs papers, bills of lading and multi-page technical tables come back as JSON your systems can post straight away. Median parse time is 94 ms and extraction accuracy is 99.98%.",
     "m2.caption": "Specifications for the document parsing module",
@@ -735,8 +622,6 @@ window.FARVEX_I18N = {
     "m2.c2": "No training set needed",
     "m2.link": "How the parsing pipeline is put together",
     "m2.code": "Parser output",
-
-    "m3.eyebrow": "Module 03 · AI agents",
     "m3.h2": "Software that sees a multi-step job through",
     "m3.lead": "Agents triage support requests, check vendor contracts, raise inventory orders and escalate anomalies. You set the ceilings, and anything above them halts for a person to approve.",
     "m3.caption": "Specifications for the AI agents module",
@@ -752,10 +637,8 @@ window.FARVEX_I18N = {
     "m3.c2": "Hard guardrails",
     "m3.link": "Read the access and approval model",
     "m3.code": "Agent run log",
-
-    "m4.eyebrow": "Module 04 · Forecasting",
     "m4.h2": "Transaction history, read forward",
-    "m4.lead": "Past transactions and live operational streams become demand forecasts, maintenance schedules and fraud scores — early enough that you can still act on them.",
+    "m4.lead": "Past transactions and live operational streams become demand forecasts, maintenance schedules and fraud scores, early enough that you can still act on them.",
     "m4.caption": "Specifications for the forecasting module",
     "m4.k1": "Models",
     "m4.v1": "Time-series transformers, gradient boosting and autoencoders.",
@@ -769,8 +652,6 @@ window.FARVEX_I18N = {
     "m4.c2": "Demand planning",
     "m4.link": "See a forecasting deployment",
     "m4.code": "Risk scoring output",
-
-    "m5.eyebrow": "Module 05 · Internal search",
     "m5.h2": "Put a plain question to your own archive",
     "m5.lead": "Manuals, contracts, tenders and years of email become searchable in plain Dutch or English. Every answer arrives with a citation to the paragraph behind it, and no document leaves your infrastructure.",
     "m5.caption": "Specifications for the internal search module",
@@ -786,8 +667,6 @@ window.FARVEX_I18N = {
     "m5.c2": "Stays on your infrastructure",
     "m5.link": "Read how documents stay isolated",
     "m5.code": "Search response",
-
-    "m6.eyebrow": "Module 06 · Monitoring and upkeep",
     "m6.h2": "Somebody is still watching after launch day",
     "m6.lead": "Every pipeline reports throughput, error rate, latency and model drift into your dashboards. When a model starts sliding or a connector drops, we hear about it before you do.",
     "m6.caption": "Specifications for the monitoring and upkeep module",
@@ -803,12 +682,10 @@ window.FARVEX_I18N = {
     "m6.c2": "Automatic fallback",
     "m6.link": "See the five layers and how each one fails",
     "m6.code": "Observability metrics",
-
     "cta.h2": "Which of the six fits the work you are doing by hand?",
     "cta.sub": "Forty-five minutes: we take one workflow, work out what it costs you today, and tell you straight whether automating it pays back.",
     "cta.btn": "Request a briefing",
-    "cta.btn2": "See it running in production",
-    "cta.glossary": "New to some of these terms? Read the glossary"
+    "cta.btn2": "See it running in production"
   },
 
   nl: {
@@ -819,8 +696,7 @@ window.FARVEX_I18N = {
     "nav.contact": "Contact",
     "nav.checklist": "Checklist voor livegang",
     "nav.cta": "Vraag een gesprek aan",
-
-    "footer.desc": "Enterprise AI-systeembouw — documentherkenning, workflow-automatisering en agents gebouwd voor Europese operaties.",
+    "footer.desc": "Enterprise AI-systeembouw: documentherkenning, workflow-automatisering en agents gebouwd voor Europese operaties.",
     "footer.col1": "Oplossingen",
     "footer.col2": "Bedrijf",
     "footer.col3": "Gegevens",
@@ -839,16 +715,13 @@ window.FARVEX_I18N = {
     "footer.terms": "Voorwaarden",
     "footer.cookies": "Cookies",
     "footer.admin": "Beheer",
-
     "ck.popTitle": "Cookies",
     "ck.popText": "Uw thema- en taalkeuze blijven op uw eigen apparaat staan. Geen advertentie- of profileringstrackers.",
     "ck.popAccept": "Accepteren",
     "ck.popEssential": "Alleen noodzakelijk",
     "ck.popManage": "Details",
-
-    "sol.eyebrow": "Het aanbod",
-    "sol.title": "Zes systemen, vastgeklonken aan de software die u al gebruikt",
-    "sol.sub": "Elke module hieronder is een werkende koppeling met de tools waarvoor u al betaalt — Exact Online, SAP, Salesforce, uw eigen database. Geen demo en geen pilot. Hieronder staat wat elk onderdeel doet, waarmee het praat en welke gegevens uw systemen terugkrijgen.",
+    "sol.title": "Zes systemen, vastgeklonken aan uw software",
+    "sol.sub": "Werkende koppelingen met Exact Online, SAP, Salesforce en uw eigen database.",
     "sol.jumpAria": "Oplossingsmodules",
     "sol.jump1": "Workflow-automatisering",
     "sol.jump2": "Documentherkenning",
@@ -856,8 +729,6 @@ window.FARVEX_I18N = {
     "sol.jump4": "Voorspellingen",
     "sol.jump5": "Interne zoekfunctie",
     "sol.jump6": "Monitoring en onderhoud",
-
-    "glance.eyebrow": "In één oogopslag",
     "glance.h2": "De zes naast elkaar",
     "glance.sub": "De snelheidscijfers zijn medianen, end-to-end gemeten op productieverkeer.",
     "glance.caption": "Wat elk van de zes modules binnenkrijgt, wat het teruggeeft en hoe snel het draait",
@@ -869,7 +740,7 @@ window.FARVEX_I18N = {
     "glance.r1b": "Gebeurtenissen uit mail, CRM en ERP",
     "glance.r1c": "Geboekte records en een audit log",
     "glance.r2a": "02 Documentherkenning",
-    "glance.r2b": "Pdf's, scans en telefoonfoto's",
+    "glance.r2b": "Pdf’s, scans en telefoonfoto’s",
     "glance.r2c": "Gecontroleerde JSON-velden",
     "glance.r3a": "03 AI-agents",
     "glance.r3b": "Een verzoek via elk kanaal",
@@ -884,8 +755,6 @@ window.FARVEX_I18N = {
     "glance.r6b": "Telemetrie uit elk proces",
     "glance.r6c": "Meldingen, hertraining en terugval",
     "glance.r6d": "Doorlopend",
-
-    "m1.eyebrow": "Module 01 · Workflow-automatisering",
     "m1.h2": "Verbind de systemen die daar nooit voor gemaakt zijn",
     "m1.lead": "E-mail, CRM, boekhouding, ERP en cloudopslag samengebracht in processen die op de achtergrond draaien, opnieuw proberen bij een storing en elke stap vastleggen. Dit vervangt de Zapier- en Make-scripts die breken zodra iemand een veldnaam wijzigt.",
     "m1.caption": "Specificaties van de module workflow-automatisering",
@@ -901,13 +770,11 @@ window.FARVEX_I18N = {
     "m1.c2": "Exact / SAP",
     "m1.link": "Bekijk deze in productie",
     "m1.code": "Procesgebeurtenis",
-
-    "m2.eyebrow": "Module 02 · Documentherkenning",
     "m2.h2": "Gescande papieren terug als gegevens die u kunt boeken",
-    "m2.lead": "Facturen, douanepapieren, vrachtbrieven en technische tabellen over meerdere pagina's komen terug als JSON die uw systemen direct kunnen boeken. De mediane verwerkingstijd is 94 ms en de nauwkeurigheid 99,98%.",
+    "m2.lead": "Facturen, douanepapieren, vrachtbrieven en technische tabellen over meerdere pagina’s komen terug als JSON die uw systemen direct kunnen boeken. De mediane verwerkingstijd is 94 ms en de nauwkeurigheid 99,98%.",
     "m2.caption": "Specificaties van de module documentherkenning",
     "m2.k1": "Verwerkt",
-    "m2.v1": "Pdf's, scans, TIFF met meerdere pagina's, telefoonfoto's en met de hand beschreven pagina's.",
+    "m2.v1": "Pdf’s, scans, TIFF met meerdere pagina’s, telefoonfoto’s en met de hand beschreven pagina’s.",
     "m2.k2": "Nauwkeurigheid",
     "m2.v2": "99,98%, veld voor veld gecontroleerd tegen algoritmische checksums.",
     "m2.k3": "Talen",
@@ -918,8 +785,6 @@ window.FARVEX_I18N = {
     "m2.c2": "Geen trainingsset nodig",
     "m2.link": "Hoe het herkenningsproces is opgebouwd",
     "m2.code": "Uitvoer van de parser",
-
-    "m3.eyebrow": "Module 03 · AI-agents",
     "m3.h2": "Software die een taak in meerdere stappen afmaakt",
     "m3.lead": "Agents sorteren supportverzoeken, controleren leverancierscontracten, plaatsen voorraadorders en escaleren afwijkingen. U stelt de grenzen; alles daarboven stopt voor goedkeuring door een mens.",
     "m3.caption": "Specificaties van de module AI-agents",
@@ -935,10 +800,8 @@ window.FARVEX_I18N = {
     "m3.c2": "Harde grenzen",
     "m3.link": "Lees het toegangs- en goedkeuringsmodel",
     "m3.code": "Logboek van de agent",
-
-    "m4.eyebrow": "Module 04 · Voorspellingen",
     "m4.h2": "Transactiehistorie, vooruit gelezen",
-    "m4.lead": "Eerdere transacties en actuele operationele stromen worden vraagvoorspellingen, onderhoudsplanningen en fraudescores — vroeg genoeg om er nog iets mee te doen.",
+    "m4.lead": "Eerdere transacties en actuele operationele stromen worden vraagvoorspellingen, onderhoudsplanningen en fraudescores, vroeg genoeg om er nog iets mee te doen.",
     "m4.caption": "Specificaties van de module voorspellingen",
     "m4.k1": "Modellen",
     "m4.v1": "Time-series transformers, gradient boosting en autoencoders.",
@@ -952,8 +815,6 @@ window.FARVEX_I18N = {
     "m4.c2": "Vraagplanning",
     "m4.link": "Bekijk een voorspellingsimplementatie",
     "m4.code": "Uitvoer risicoscore",
-
-    "m5.eyebrow": "Module 05 · Interne zoekfunctie",
     "m5.h2": "Stel uw eigen archief een gewone vraag",
     "m5.lead": "Handleidingen, contracten, tenders en jaren e-mail worden doorzoekbaar in gewoon Nederlands of Engels. Elk antwoord komt met een verwijzing naar de alinea erachter, en geen document verlaat uw infrastructuur.",
     "m5.caption": "Specificaties van de module interne zoekfunctie",
@@ -969,8 +830,6 @@ window.FARVEX_I18N = {
     "m5.c2": "Blijft op uw infrastructuur",
     "m5.link": "Lees hoe documenten afgeschermd blijven",
     "m5.code": "Zoekantwoord",
-
-    "m6.eyebrow": "Module 06 · Monitoring en onderhoud",
     "m6.h2": "Er kijkt nog iemand mee na de livegang",
     "m6.lead": "Elk proces rapporteert doorvoer, foutpercentage, latency en modeldrift aan uw dashboards. Als een model gaat schuiven of een koppeling wegvalt, horen wij het eerder dan u.",
     "m6.caption": "Specificaties van de module monitoring en onderhoud",
@@ -986,12 +845,10 @@ window.FARVEX_I18N = {
     "m6.c2": "Automatische terugval",
     "m6.link": "Bekijk de vijf lagen en hoe elke laag faalt",
     "m6.code": "Observability-metrieken",
-
     "cta.h2": "Welke van de zes past bij het werk dat u nu met de hand doet?",
     "cta.sub": "Vijfenveertig minuten: we pakken één proces, rekenen uit wat het u vandaag kost en zeggen eerlijk of automatiseren zich terugbetaalt.",
     "cta.btn": "Vraag een gesprek aan",
-    "cta.btn2": "Bekijk het in productie",
-    "cta.glossary": "Zijn sommige begrippen nieuw? Lees de begrippenlijst"
+    "cta.btn2": "Bekijk het in productie"
   }
 };
 </script>

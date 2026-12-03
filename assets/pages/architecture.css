@@ -1,0 +1,126 @@
+/* Hallmark · page: /architecture.html · idea: a document travels five layers and every layer hands it on, so the route is drawn as one long navy line running across a blue band, edge to edge, with a square marker where each layer takes it over · hero: the headline on the paper beside one sentence and the way round the page, the blue route band starting under it · signature: the handover line across the blue band, and the blue failure column that shows what Farvex does on a bad day */
+/* Hallmark · sections: headline on paper · the route band (blue, the line) · four numbers on a heavy blue rule · specification table with the on-failure column as a blue strip · the five layers on the navy core, each with its log · three grounds on a blue field · questions · the close, a blue field */
+/* Hallmark · dropped the v2 route bar under a boxed banner, the stat tiles, the full-width hairline spec table, the hairline row list of layers beside their logs, the slab band for deployment and the alt-paper close · none of it is in the v3 system */
+/* Hallmark · dropped the label keys head.eyebrow, flow.eyebrow, spec.eyebrow, layers.eyebrow, dep.eyebrow, faq.eyebrow and l1.label to l5.label (already gone from the dicts) · 54 names the eyebrow, each heading says what it did */
+/* Hallmark · reworded "94ms" to "94 ms" and "114ms" to "114 ms" in the figures · a space before the unit, as everywhere else on the site */
+/* Hallmark · dismissed 58 · the layers section is five names, five short paragraphs and five real log excerpts: the logs are code the visitor can skip, and the words are the owner's own copy kept as written */
+/* Hallmark · dismissed 49 · the five questions are the owner's full sentences in an accordion trigger on an 8 of 12 column; they fit on one line at 1440 and wrap only on phones, where a question on two lines reads better than one cut short */
+/* Hallmark · dismissed F25 · the specification table pins its layer column (position: sticky) and scrolls sideways under it, and the layer name is the only label a row needs */
+/* Hallmark · dismissed 19 · the footer line "All rights reserved" is the shared chrome copied unchanged from index.html */
+
+html { scroll-padding-top: calc(var(--header-h) + var(--space-md)); }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+.ar-head h1, .ar-route-sec h2, .ar-specs h2, .ar-layers__head h2, .ar-deploy-sec h2, .ar-faq__head, .ar-close__head, .ar-layer__title, .ar-route__title { text-wrap: balance; }
+
+/* --------------------------------------------------------------------------
+   Head
+   -------------------------------------------------------------------------- */
+.ar-head { padding-block: var(--space-2xl) var(--space-2xl); }
+.ar-head .fx-pagehead__side { gap: var(--space-lg); }
+.ar-jump { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); }
+.ar-jump__link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-field); text-decoration-thickness: 4px; text-underline-offset: 0.2em; transition: text-decoration-color var(--dur-micro) var(--ease-out); }
+.ar-jump__link:hover { text-decoration-color: var(--color-ink); }
+
+/* --------------------------------------------------------------------------
+   The route: one long line across the blue band
+   -------------------------------------------------------------------------- */
+.ar-route-sec { container-type: inline-size; padding-block: var(--space-2xl) var(--section-gap-s); }
+.ar-route { --ar-mark: 56px; list-style: none; counter-reset: ar-step; position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap-columns); }
+.ar-route::before { content: ""; position: absolute; top: calc((var(--ar-mark) - var(--rule-heavy)) / 2); left: calc((100% - 100cqw) / 2); width: 100cqw; height: var(--rule-heavy); background: var(--color-field-ink); transform-origin: 0 50%; }
+.ar-route::after { content: ""; position: absolute; top: calc((var(--ar-mark) - var(--space-lg)) / 2); left: calc((100% + 100cqw) / 2 - var(--space-md)); width: var(--space-md); height: var(--space-lg); background: var(--color-field-ink); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.ar-route__stage { counter-increment: ar-step; position: relative; display: grid; align-content: start; gap: var(--space-sm); padding-top: calc(var(--ar-mark) + var(--space-lg)); }
+.ar-route__stage::before { content: counter(ar-step); position: absolute; top: 0; left: 0; display: grid; place-items: center; width: var(--ar-mark); height: var(--ar-mark); background: var(--color-field-ink); color: var(--color-field); font-family: var(--font-display); font-weight: 800; font-size: var(--text-2xl); letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
+.ar-route__title { font-size: var(--text-xl); line-height: 1.1; letter-spacing: -0.025em; }
+@media (prefers-reduced-motion: no-preference) and (min-width: 60.01rem) {
+  .ar-route::before { animation: ar-draw 1100ms var(--ease-out) both; }
+}
+@keyframes ar-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* --------------------------------------------------------------------------
+   The four numbers
+   -------------------------------------------------------------------------- */
+.ar-figs-sec { padding-block: var(--section-gap-s); }
+.ar-figs dd { font-size: clamp(2.75rem, 3.6vw + 1rem, 5.25rem); white-space: nowrap; }
+.ar-figs dt { max-width: 26ch; }
+
+/* --------------------------------------------------------------------------
+   Specifications: the failure column is the blue strip
+   -------------------------------------------------------------------------- */
+.ar-spec__wrap { overflow-x: auto; }
+.ar-spec { width: 100%; min-width: 56rem; }
+.ar-spec th, .ar-spec td { padding: var(--space-lg) var(--space-md); text-align: left; vertical-align: top; font-weight: 400; }
+.ar-spec thead th { padding-block: var(--space-md); border-bottom: var(--rule-heavy) solid var(--color-ink); font-size: var(--text-sm); font-weight: 600; }
+.ar-spec tbody th { font-family: var(--font-display); font-weight: 800; font-size: var(--text-lg); letter-spacing: -0.02em; line-height: 1.15; width: 24%; }
+.ar-spec tbody td:not(.ar-spec__fail) { width: 22%; }
+.ar-spec tbody tr + tr > * { border-top: var(--rule-hair) solid var(--color-rule); }
+.ar-spec td.fx-num { font-family: var(--font-display); font-weight: 800; font-size: var(--text-xl); letter-spacing: -0.02em; white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; }
+.ar-spec__fail { background: var(--color-field); color: var(--color-field-ink); width: 34%; }
+.ar-spec tbody tr + tr > .ar-spec__fail { border-top-color: var(--color-field-rule); }
+.ar-spec thead .ar-spec__fail { border-bottom-color: var(--color-field-ink); }
+.ar-spec tbody th:first-child, .ar-spec thead th:first-child { padding-left: 0; }
+
+/* --------------------------------------------------------------------------
+   The five layers, on the navy core
+   -------------------------------------------------------------------------- */
+.ar-layers__head { display: grid; gap: var(--space-lg); justify-items: start; margin-bottom: var(--space-2xl); }
+.ar-layers__head .fx-lead { max-width: 52ch; }
+.ar-layers { list-style: none; counter-reset: ar-layer; display: grid; gap: var(--space-2xl); }
+.ar-layers > li { counter-increment: ar-layer; display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: var(--space-lg); padding-top: var(--space-xl); border-top: var(--rule-bold) solid var(--color-rule); }
+.ar-layers > li::before { content: counter(ar-layer); display: grid; place-items: center; width: 72px; height: 72px; background: var(--color-field); color: var(--color-field-ink); font-family: var(--font-display); font-weight: 800; font-size: var(--text-2xl); letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
+.ar-layer { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: var(--gap-columns); align-items: start; min-width: 0; }
+.ar-layer__text { display: grid; gap: var(--space-md); justify-items: start; align-content: start; }
+.ar-layer__title { font-size: var(--text-2xl); letter-spacing: -0.03em; }
+.ar-layer__body { color: var(--color-deep-ink); max-width: 46ch; }
+.ar-chip-code { font-family: var(--font-outlier); font-weight: 500; }
+.ar-log { background: var(--color-deep-2); min-width: 0; }
+.ar-log .fx-code__bar { border-bottom-color: var(--color-deep-rule); }
+.ar-log .fx-mono { font-size: var(--text-sm); font-weight: 400; color: var(--color-deep-muted); }
+.ar-key { color: var(--color-deep-key); }
+.ar-com { color: var(--color-deep-muted); }
+
+/* --------------------------------------------------------------------------
+   Deployment: three grounds on a blue field
+   -------------------------------------------------------------------------- */
+.ar-deploy { display: grid; }
+.ar-deploy__opt { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--gap-columns); align-items: start; padding-block: var(--space-xl); border-top: var(--rule-heavy) solid var(--color-field-ink); }
+.ar-deploy__title { font-size: var(--text-3xl); line-height: 1; letter-spacing: -0.03em; max-width: 14ch; }
+.ar-deploy__text { font-size: var(--text-lg); line-height: 1.45; max-width: 46ch; }
+.ar-deploy__note { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-lg) var(--gap-columns); align-items: end; padding-top: var(--space-xl); border-top: var(--rule-heavy) solid var(--color-field-ink); }
+.ar-deploy__statement { font-family: var(--font-display); font-weight: 800; font-size: var(--text-2xl); line-height: 1.15; letter-spacing: -0.025em; max-width: 34ch; text-wrap: balance; }
+.ar-deploy__note p:last-child { justify-self: end; }
+
+/* --------------------------------------------------------------------------
+   Questions
+   -------------------------------------------------------------------------- */
+.ar-faq__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap-columns); align-items: start; }
+.ar-faq__head { font-size: var(--text-section); max-width: 10ch; }
+
+/* --------------------------------------------------------------------------
+   The close: the last blue field
+   -------------------------------------------------------------------------- */
+.ar-close__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-xl) var(--gap-columns); align-items: end; }
+.ar-close__head { grid-column: 1 / -1; font-size: var(--text-display); line-height: 0.94; max-width: 20ch; }
+.ar-close__lead { max-width: 40ch; }
+.ar-close__actions { justify-content: flex-end; }
+
+/* --------------------------------------------------------------------------
+   Smaller screens
+   -------------------------------------------------------------------------- */
+@media (max-width: 60rem) {
+  .ar-route { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .ar-route::before { top: 0; bottom: 0; left: calc((var(--ar-mark) - var(--rule-heavy)) / 2); width: var(--rule-heavy); height: auto; }
+  .ar-route::after { display: none; }
+  .ar-route__stage { min-height: var(--ar-mark); padding: 0 0 0 calc(var(--ar-mark) + var(--space-lg)); }
+  .ar-layer, .ar-deploy__opt, .ar-deploy__note, .ar-faq__grid, .ar-close__grid { grid-template-columns: minmax(0, 1fr); }
+  .ar-deploy__note p:last-child, .ar-close__actions { justify-self: start; justify-content: flex-start; }
+  .ar-faq__head { max-width: none; }
+  .ar-spec tbody th:first-child, .ar-spec thead th:first-child { position: sticky; left: 0; z-index: var(--z-base); background: var(--color-paper-2); padding-right: var(--space-sm); }
+  .ar-spec { min-width: 52rem; }
+}
+@media (max-width: 40rem) {
+  .ar-layers > li { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+  .ar-layers > li::before { width: 52px; height: 52px; font-size: var(--text-xl); }
+  .ar-figs dd { font-size: clamp(2.5rem, 12vw, 3.5rem); }
+}

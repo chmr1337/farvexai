@@ -3,96 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Cookie policy and preferences — Farvex AI</title>
+<title>Cookie policy and preferences | Farvex AI</title>
 <meta name="description" content="What Farvex AI stores in your browser: theme, language and your cookie choice, and how to change your performance measurement preference.">
 <meta name="keywords" content="cookie policy, local storage, ePrivacy, Telecommunicatiewet, consent, Farvex AI">
 <meta name="author" content="Farvex AI">
-<link rel="canonical" href="https://www.farvexai.com/cookies.html">
+<link rel="canonical" href="https://farvex.ai/cookies.html">
 
 <!-- Open Graph / Social Sharing -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://www.farvexai.com/cookies.html">
-<meta property="og:title" content="Cookie policy and preferences — Farvex AI">
+<meta property="og:url" content="https://farvex.ai/cookies.html">
+<meta property="og:title" content="Cookie policy and preferences | Farvex AI">
 <meta property="og:description" content="What Farvex AI stores in your browser, why it is stored, and how to change it.">
-<meta property="og:image" content="https://www.farvexai.com/farvex-logo-kit/social/farvex-og-1200x630.png">
+<meta property="og:image" content="https://farvex.ai/farvex-logo-kit/social/farvex-og-1200x630.png">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Cookie policy and preferences — Farvex AI">
+<meta name="twitter:title" content="Cookie policy and preferences | Farvex AI">
 <meta name="twitter:description" content="What Farvex AI stores in your browser, why it is stored, and how to change it.">
-<meta name="twitter:image" content="https://www.farvexai.com/farvex-logo-kit/social/farvex-og-1200x630.png">
+<meta name="twitter:image" content="https://farvex.ai/farvex-logo-kit/social/farvex-og-1200x630.png">
 
 <link rel="icon" type="image/svg+xml" href="assets/farvex-mark.svg">
-<link rel="icon" type="image/png" sizes="48x48" href="farvex-logo-kit/app-icon/farvex-icon-48.png">
-<link rel="apple-touch-icon" href="farvex-logo-kit/app-icon/farvex-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/farvex.css">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&family=Red+Hat+Mono:wght@400;500&family=Rethink+Sans:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site/site.css">
+<link rel="stylesheet" href="assets/pages/legal.css">
 
-<!-- Set the theme before first paint so there is no flash. -->
+<!-- Set the theme before first paint so there is no flash; mark that scripting runs. -->
 <script>
 (function () {
+  document.documentElement.classList.add('js');
   try {
     var t = localStorage.getItem('farvex_theme_v2');
-    if (t !== 'light' && t !== 'dark') {
-      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
+    if (t !== 'light' && t !== 'dark') t = 'light';
     document.documentElement.setAttribute('data-theme', t);
   } catch (e) {
     document.documentElement.setAttribute('data-theme', 'light');
   }
 })();
 </script>
-
-<style>
-  /* Page-local: the design system has no toggle switch and no preference row.
-     Tokens only — nothing here introduces a colour. */
-  .ck-row {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--fx-s-6);
-    padding-block: var(--fx-s-5);
-  }
-  .ck-row + .ck-row { border-top: 1px solid var(--fx-border); }
-  .ck-row__body { min-width: 0; max-width: 64ch; }
-  .ck-row__text { margin-top: 6px; font-size: .875rem; color: var(--fx-text-muted); }
-  .ck-row__control { flex: none; display: flex; align-items: center; min-height: 44px; }
-  @media (max-width: 600px) { .ck-row { flex-direction: column; gap: var(--fx-s-4); } }
-
-  .ck-switch { display: inline-flex; align-items: center; gap: var(--fx-s-3); cursor: pointer; }
-  .ck-switch__input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-  .ck-switch__track {
-    position: relative;
-    width: 48px;
-    height: 28px;
-    flex: none;
-    border-radius: var(--fx-r-pill);
-    background: var(--fx-surface-2);
-    border: 1px solid var(--fx-border-control);
-    transition: background-color var(--fx-t-fast) var(--fx-ease), border-color var(--fx-t-fast) var(--fx-ease);
-  }
-  .ck-switch__track::after {
-    content: "";
-    position: absolute;
-    top: 4px;
-    left: 4px;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: var(--fx-text-muted);
-    transition: transform var(--fx-t) var(--fx-ease), background-color var(--fx-t-fast) var(--fx-ease);
-  }
-  .ck-switch__input:checked + .ck-switch__track { background: var(--fx-accent); border-color: var(--fx-accent); }
-  .ck-switch__input:checked + .ck-switch__track::after { transform: translateX(20px); background: var(--fx-accent-ink); }
-  .ck-switch__input:focus-visible + .ck-switch__track { outline: 2px solid var(--fx-focus); outline-offset: 2px; }
-  .ck-switch__state { font-size: .875rem; font-weight: 600; color: var(--fx-text-muted); min-width: 3ch; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .ck-switch__track, .ck-switch__track::after { transition: none; }
-  }
-</style>
 </head>
 <body>
 
@@ -161,61 +110,40 @@
 
 <main id="main">
 
-  <!-- ==================== PAGE HEAD ==================== -->
-  <section class="fx-pagehead">
-    <div class="fx-container">
-      <div class="fx-pagehead__inner">
-        <span class="fx-eyebrow" data-i18n="ck.eyebrow">Cookie policy</span>
-        <h1 class="fx-h1" data-i18n="ck.title">Cookies and local storage</h1>
+  <!-- ==================== PAGE HEAD: the title on the paper ==================== -->
+  <section class="fx-pagehead lg-head" aria-labelledby="pageTitle">
+    <div class="fx-container fx-pagehead__inner">
+      <h1 id="pageTitle" data-i18n="ck.title">Cookies and local storage</h1>
+      <div class="fx-pagehead__side">
         <p class="fx-lead" data-i18n="ck.sub">What Farvex keeps in your browser, why it is there, and how to change it.</p>
-        <p class="fx-small fx-dim" data-i18n="ck.updated">Last updated: 17 September 2026</p>
-      </div>
-      <div class="fx-pagehead__art" data-parallax="0.04" aria-hidden="true">
-        <svg class="fx-art" viewBox="0 0 360 300" role="presentation" focusable="false">
-          <circle class="fx-art__halo fx-art__pulse" cx="180" cy="150" r="114"/>
-          <g class="fx-art__float">
-          <rect class="fx-art__panel" x="46" y="58" width="268" height="184" rx="14"/>
-          <rect class="fx-art__panel-2" x="46" y="58" width="268" height="34" rx="14"/>
-          <circle class="fx-art__line" cx="70" cy="75" r="5"/>
-          <circle class="fx-art__line" cx="88" cy="75" r="5"/>
-          <circle class="fx-art__accent" cx="106" cy="75" r="5"/>
-          <rect class="fx-art__line--soft" x="128" y="70" width="112" height="10" rx="5"/>
-          </g>
-          <g class="fx-art__float fx-art__float--d1"><rect class="fx-art__panel-2" x="68" y="108" width="224" height="28" rx="8"/><circle class="fx-art__accent" cx="86" cy="122" r="6"/><rect class="fx-art__line" x="102" y="118" width="96" height="7" rx="3.5"/></g>
-          <g class="fx-art__float fx-art__float--d2"><rect class="fx-art__panel-2" x="68" y="144" width="224" height="28" rx="8"/><circle class="fx-art__accent" cx="86" cy="158" r="6"/><rect class="fx-art__line" x="102" y="154" width="76" height="7" rx="3.5"/></g>
-          <g class="fx-art__float"><rect class="fx-art__panel-2" x="68" y="180" width="224" height="28" rx="8"/><circle class="fx-art__accent" cx="86" cy="194" r="6"/><rect class="fx-art__line" x="102" y="190" width="108" height="7" rx="3.5"/></g>
-          <g class="fx-art__float fx-art__float--d1"><rect class="fx-art__panel-2" x="68" y="216" width="224" height="28" rx="8"/><circle class="fx-art__accent" cx="86" cy="230" r="6"/><rect class="fx-art__line" x="102" y="226" width="88" height="7" rx="3.5"/></g>
-        </svg>
+        <p class="lg-entity"><time datetime="2026-09-17" data-i18n="ck.updated">Last updated: 17 September 2026</time></p>
       </div>
     </div>
   </section>
 
-  <!-- ==================== PREFERENCES ==================== -->
-  <section class="fx-section" id="preferences">
-    <div class="fx-container fx-container--narrow">
-      <div class="fx-section-head">
-        <h2 class="fx-h2" data-i18n="ck.choices.h2">Your choices</h2>
+  <!-- ==================== PREFERENCES: the one blue field, two sheets laid on it ==================== -->
+  <section class="fx-section fx-section--field lg-prefs" id="preferences" aria-labelledby="prefsTitle">
+    <div class="fx-container lg-prefs__grid">
+      <div class="lg-prefs__head">
+        <h2 id="prefsTitle" data-i18n="ck.choices.h2">Your choices</h2>
         <p class="fx-lead" data-i18n="ck.choices.sub">Essential storage keeps the site working the way you set it. Everything else stays off unless you switch it on.</p>
       </div>
 
-      <div class="fx-card fx-card--pad-lg" data-reveal>
+      <div class="lg-prefs__rows">
 
         <div class="ck-row">
           <div class="ck-row__body">
-            <h3 class="fx-h4" data-i18n="ck.ess.t">Strictly necessary and functional storage</h3>
+            <h3 class="ck-row__title" data-i18n="ck.ess.t">Strictly necessary and functional storage</h3>
             <p class="ck-row__text" data-i18n="ck.ess.d">Four entries in your browser's local storage, used only to deliver the site the way you configured it: farvex_theme_v2 holds your appearance choice (light or dark); farvex_lang holds your language choice (English or Dutch); farvex_cookie_consent records whether you accepted all storage or essential storage only; farvex_cookie_telemetry records your answer to the performance measurement switch below. They stay on your device, hold no name, email address or identifier, and are never used for advertising or profiling.</p>
           </div>
           <div class="ck-row__control">
-            <span class="fx-badge fx-badge--ok">
-              <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6"/></svg>
-              <span data-i18n="ck.alwaysOn">Always on</span>
-            </span>
+            <span class="fx-badge fx-badge--ok" data-i18n="ck.alwaysOn">Always on</span>
           </div>
         </div>
 
         <div class="ck-row">
           <div class="ck-row__body">
-            <h3 class="fx-h4" data-i18n="ck.telemetry.t">Anonymous performance measurement</h3>
+            <h3 class="ck-row__title" data-i18n="ck.telemetry.t">Anonymous performance measurement</h3>
             <p class="ck-row__text" data-i18n="ck.telemetry.d">Aggregate page-loading timings, used to find pages that are slow. No IP address, company domain or personal detail is stored alongside them. Your answer stays on this device under farvex_cookie_telemetry.</p>
           </div>
           <div class="ck-row__control">
@@ -227,9 +155,9 @@
           </div>
         </div>
 
-        <div class="fx-row fx-row--between fx-mt-6">
-          <button type="button" class="fx-btn fx-btn--primary" id="btnSaveCookies" data-i18n="ck.btnSave">Save preferences</button>
-          <span class="fx-small fx-dim" data-i18n="ck.saveHint">Your choice is kept on this device only.</span>
+        <div class="ck-save">
+          <button type="button" class="fx-btn fx-btn--primary fx-btn--lg" id="btnSaveCookies" data-i18n="ck.btnSave">Save preferences</button>
+          <span class="ck-save__hint" data-i18n="ck.saveHint">Your choice is kept on this device only.</span>
         </div>
 
         <div class="fx-formnote fx-formnote--ok" id="consentAck" role="status"></div>
@@ -237,16 +165,16 @@
     </div>
   </section>
 
-  <!-- ==================== INVENTORY ==================== -->
-  <section class="fx-section fx-section--alt" id="inventory">
-    <div class="fx-container fx-container--narrow">
-      <div class="fx-section-head">
-        <h2 class="fx-h2" data-i18n="ck.inv.h2">What is stored, entry by entry</h2>
+  <!-- ==================== INVENTORY: the four entries ==================== -->
+  <section class="lg-inv" id="inventory" aria-labelledby="invTitle">
+    <div class="fx-container">
+      <div class="lg-inv__head">
+        <h2 id="invTitle" data-i18n="ck.inv.h2">What is stored, entry by entry</h2>
         <p class="fx-lead" data-i18n="ck.inv.sub">These are local storage entries, not cookies. They are not attached to network requests, and nothing on this site sends them to a server.</p>
       </div>
 
-      <div class="fx-table-wrap" data-reveal>
-        <table class="fx-table">
+      <div class="fx-table-wrap lg-inv__wrap">
+        <table class="fx-table lg-inv__table">
           <thead>
             <tr>
               <th scope="col" data-i18n="ck.inv.c1">Name</th>
@@ -284,24 +212,37 @@
         </table>
       </div>
 
-      <p class="fx-small fx-body fx-mt-6" data-i18n="ck.inv.note">Clearing site data in your browser removes all four. The site then behaves as it does on a first visit.</p>
+      <p class="lg-inv__note" data-i18n="ck.inv.note">Clearing site data in your browser removes all four. The site then behaves as it does on a first visit.</p>
     </div>
   </section>
 
-  <!-- ==================== POLICY ==================== -->
-  <section class="fx-section" id="policy">
-    <div class="fx-container fx-container--narrow">
-      <div class="fx-prose">
-        <h2 data-i18n="ck.p.h2a">Legal basis</h2>
+  <!-- ==================== POLICY: the text, the contents rail on the right ==================== -->
+  <section class="lg-doc lg-doc--right" id="policy">
+    <div class="fx-container lg-doc__grid">
+
+      <aside class="lg-side">
+        <nav class="lg-toc" aria-label="On this page" data-i18n-label="ck.tocTitle">
+          <ol class="lg-toc__list">
+            <li><a href="#legal-basis"><span class="lg-toc__label" data-i18n="ck.p.h2a">Legal basis</span></a></li>
+            <li><a href="#third-parties"><span class="lg-toc__label" data-i18n="ck.p.h2b">Third parties</span></a></li>
+            <li><a href="#other-pages"><span class="lg-toc__label" data-i18n="ck.p.h2c">Other pages that store data on your device</span></a></li>
+            <li><a href="#removing"><span class="lg-toc__label" data-i18n="ck.p.h2d">Removing what is stored</span></a></li>
+            <li><a href="#questions"><span class="lg-toc__label" data-i18n="ck.p.h2e">Questions</span></a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <article class="lg-prose">
+        <h2 id="legal-basis" data-i18n="ck.p.h2a">Legal basis</h2>
         <p data-i18n="ck.p.a1">Article 11.7a of the Dutch Telecommunications Act, which implements the European ePrivacy Directive, allows information to be stored on or read from your device without consent where that is strictly necessary to provide the service you asked for.</p>
         <p data-i18n="ck.p.a2">The four entries listed above are used only to render the site in the appearance and language you chose and to remember the answer you gave on this page, and they are placed on that basis. Anything beyond them is placed only if you allow it, and you can change your answer here at any time.</p>
 
-        <h2 data-i18n="ck.p.h2b">Third parties</h2>
+        <h2 id="third-parties" data-i18n="ck.p.h2b">Third parties</h2>
         <p data-i18n="ck.p.b1">This site is hosted on Vercel. Pages load Vercel Speed Insights, a script served from this domain, which reports anonymous page-loading timings to our hosting provider so we can find pages that are slow.</p>
         <p data-i18n="ck.p.b2">Typefaces are loaded from Google Fonts. Your browser requests the font files directly from fonts.googleapis.com and fonts.gstatic.com, so Google receives your IP address as part of that request.</p>
         <p data-i18n="ck.p.b3">There are no advertising networks, no analytics brokers, no social media pixels and no cross-site tracking anywhere on this site.</p>
 
-        <h2 data-i18n="ck.p.h2c">Other pages that store data on your device</h2>
+        <h2 id="other-pages" data-i18n="ck.p.h2c">Other pages that store data on your device</h2>
         <p data-i18n="ck.p.c1">Some pages keep working data in your browser so you do not lose it between visits. It stays on your device in the same way as the entries above.</p>
         <ul>
           <li data-i18n="ck.p.c2">The pre-deployment checklist saves which items you ticked, under farvex_predeploy_status.</li>
@@ -310,27 +251,35 @@
           <li data-i18n="ck.p.c5">Admin sign-in state is held in session storage under farvex_auth_session, farvex_fail_count and farvex_lockout_until, and is discarded when you close the tab.</li>
         </ul>
 
-        <h2 data-i18n="ck.p.h2d">Removing what is stored</h2>
-        <p data-i18n="ck.p.d1">Clearing site data for farvexai.com in your browser removes everything described on this page. Every browser offers this under its privacy or site settings, usually as clearing cookies and site data.</p>
+        <h2 id="removing" data-i18n="ck.p.h2d">Removing what is stored</h2>
+        <p data-i18n="ck.p.d1">Clearing site data for farvex.ai in your browser removes everything described on this page. Every browser offers this under its privacy or site settings, usually as clearing cookies and site data.</p>
         <p data-i18n="ck.p.d2">After that the site behaves as it does on a first visit: the cookie notice appears again, the language returns to English and the appearance follows your operating system setting.</p>
 
-        <h2 data-i18n="ck.p.h2e">Questions</h2>
+        <h2 id="questions" data-i18n="ck.p.h2e">Questions</h2>
         <p data-i18n="ck.p.e1">Farvex AI, Vlaardingen, the Netherlands. KvK 89412084, BTW NL864982103B01.</p>
         <p><span data-i18n="ck.p.e2">Questions about this page go to</span> <a href="mailto:farvexai@gmail.com">farvexai@gmail.com</a>.</p>
         <p><a href="privacy.html" class="fx-link" data-i18n="ck.p.e3">Read the privacy statement</a></p>
-      </div>
+      </article>
     </div>
   </section>
 
 </main>
 
-<!-- ============================ FOOTER ============================ -->
+<!-- ============================ FOOTER: the contact sheet ============================ -->
 <footer class="fx-footer">
   <div class="fx-container">
+    <div class="fx-footer__top">
+      <div class="fx-footer__reach">
+        <a href="mailto:farvexai@gmail.com">farvexai@gmail.com</a>
+        <a href="tel:+31639760295">+31 6 39760295</a>
+      </div>
+      <p class="fx-footer__about" data-i18n="footer.desc">Enterprise AI systems engineering: document parsing, workflow automation and agents built for European operations.</p>
+    </div>
+
     <div class="fx-footer__grid">
       <div>
-        <a href="index.html" class="fx-brand">
-          <svg class="fx-brand__mark" viewBox="0 0 600 600" role="img" aria-label="Farvex AI">
+        <a href="index.html" class="fx-footer__brand" aria-label="Farvex AI, home">
+          <svg viewBox="0 0 600 600" aria-hidden="true">
             <rect class="fx-mark-body" x="133.6" y="108" width="70.4" height="384"/>
             <rect class="fx-mark-body" x="133.6" y="108" width="152" height="62.4"/>
             <rect class="fx-mark-body" x="133.6" y="269.28" width="136" height="62.4"/>
@@ -340,9 +289,7 @@
           </svg>
           <span>Farvex<span class="fx-brand__dot">.ai</span></span>
         </a>
-        <p class="fx-footer__about fx-mt-4" data-i18n="footer.desc">
-          Enterprise AI systems engineering — document parsing, workflow automation and agents built for European operations.
-        </p>
+        <p class="fx-mt-4">Vlaardingen, Netherlands</p>
       </div>
 
       <div>
@@ -369,20 +316,19 @@
 
       <div>
         <h2 data-i18n="footer.col3">Details</h2>
-        <p class="fx-small fx-dim">KvK 89412084</p>
-        <p class="fx-small fx-dim">BTW NL864982103B01</p>
-        <p class="fx-small fx-dim">Vlaardingen, Netherlands</p>
-        <p class="fx-small fx-mt-4"><a href="mailto:farvexai@gmail.com">farvexai@gmail.com</a></p>
-        <p class="fx-small"><a href="tel:+31639760295">+31 6 39760295</a></p>
+        <p>KvK 89412084</p>
+        <p>btw NL864982103B01</p>
       </div>
     </div>
+  </div>
 
-    <div class="fx-footer__bottom">
+  <div class="fx-footer__bottom">
+    <div class="fx-container fx-footer__bottom-inner">
       <span>© <span data-year>2026</span> Farvex AI. <span data-i18n="footer.rights">All rights reserved.</span></span>
       <div class="fx-footer__legal">
         <a href="privacy.html" data-i18n="footer.privacy">Privacy</a>
         <a href="terms.html" data-i18n="footer.terms">Terms</a>
-        <a href="cookies.html" data-i18n="footer.cookies">Cookies</a>
+        <a href="cookies.html" aria-current="page" data-i18n="footer.cookies">Cookies</a>
         <a href="dashboard.html" data-i18n="footer.admin">Admin</a>
       </div>
     </div>
@@ -397,7 +343,7 @@
   </p>
   <div class="fx-row">
     <button type="button" class="fx-btn fx-btn--primary fx-btn--sm" data-consent-choice="all" data-i18n="ck.popAccept">Accept</button>
-    <button type="button" class="fx-btn fx-btn--quiet fx-btn--sm" data-consent-choice="essential" data-i18n="ck.popEssential">Essential only</button>
+    <button type="button" class="fx-btn fx-btn--secondary fx-btn--sm" data-consent-choice="essential" data-i18n="ck.popEssential">Essential only</button>
     <a href="cookies.html" class="fx-small" data-i18n="ck.popManage">Details</a>
   </div>
 </div>
@@ -415,12 +361,9 @@ window.FARVEX_I18N = {
     "nav.contact": "Contact",
     "nav.checklist": "Pre-deployment checklist",
     "nav.cta": "Request a briefing",
-
-    "ck.eyebrow": "Cookie policy",
     "ck.title": "Cookies and local storage",
     "ck.sub": "What Farvex keeps in your browser, why it is there, and how to change it.",
     "ck.updated": "Last updated: 17 September 2026",
-
     "ck.choices.h2": "Your choices",
     "ck.choices.sub": "Essential storage keeps the site working the way you set it. Everything else stays off unless you switch it on.",
     "ck.ess.t": "Strictly necessary and functional storage",
@@ -435,7 +378,6 @@ window.FARVEX_I18N = {
     "ck.off": "Off",
     "ck.savedAll": "Saved. Performance measurement is on.",
     "ck.savedEssential": "Saved. Essential storage only.",
-
     "ck.inv.h2": "What is stored, entry by entry",
     "ck.inv.sub": "These are local storage entries, not cookies. They are not attached to network requests, and nothing on this site sends them to a server.",
     "ck.inv.c1": "Name",
@@ -450,7 +392,6 @@ window.FARVEX_I18N = {
     "ck.cat.consent": "Consent record",
     "ck.kept": "Until you clear this site's data",
     "ck.inv.note": "Clearing site data in your browser removes all four. The site then behaves as it does on a first visit.",
-
     "ck.p.h2a": "Legal basis",
     "ck.p.a1": "Article 11.7a of the Dutch Telecommunications Act, which implements the European ePrivacy Directive, allows information to be stored on or read from your device without consent where that is strictly necessary to provide the service you asked for.",
     "ck.p.a2": "The four entries listed above are used only to render the site in the appearance and language you chose and to remember the answer you gave on this page, and they are placed on that basis. Anything beyond them is placed only if you allow it, and you can change your answer here at any time.",
@@ -465,14 +406,13 @@ window.FARVEX_I18N = {
     "ck.p.c4": "The admin area stores its access credential hash under farvex_custom_auth_hash_v1 and a sign-in log under farvex_security_audit_v1.",
     "ck.p.c5": "Admin sign-in state is held in session storage under farvex_auth_session, farvex_fail_count and farvex_lockout_until, and is discarded when you close the tab.",
     "ck.p.h2d": "Removing what is stored",
-    "ck.p.d1": "Clearing site data for farvexai.com in your browser removes everything described on this page. Every browser offers this under its privacy or site settings, usually as clearing cookies and site data.",
+    "ck.p.d1": "Clearing site data for farvex.ai in your browser removes everything described on this page. Every browser offers this under its privacy or site settings, usually as clearing cookies and site data.",
     "ck.p.d2": "After that the site behaves as it does on a first visit: the cookie notice appears again, the language returns to English and the appearance follows your operating system setting.",
     "ck.p.h2e": "Questions",
     "ck.p.e1": "Farvex AI, Vlaardingen, the Netherlands. KvK 89412084, BTW NL864982103B01.",
     "ck.p.e2": "Questions about this page go to",
     "ck.p.e3": "Read the privacy statement",
-
-    "footer.desc": "Enterprise AI systems engineering — document parsing, workflow automation and agents built for European operations.",
+    "footer.desc": "Enterprise AI systems engineering: document parsing, workflow automation and agents built for European operations.",
     "footer.col1": "Solutions",
     "footer.col2": "Company",
     "footer.col3": "Details",
@@ -491,12 +431,12 @@ window.FARVEX_I18N = {
     "footer.terms": "Terms",
     "footer.cookies": "Cookies",
     "footer.admin": "Admin",
-
     "ck.popTitle": "Cookies",
     "ck.popText": "Your theme and language choice are kept on your own device. No advertising or profiling trackers.",
     "ck.popAccept": "Accept",
     "ck.popEssential": "Essential only",
-    "ck.popManage": "Details"
+    "ck.popManage": "Details",
+    "ck.tocTitle": "On this page"
   },
 
   nl: {
@@ -507,12 +447,9 @@ window.FARVEX_I18N = {
     "nav.contact": "Contact",
     "nav.checklist": "Checklist voor livegang",
     "nav.cta": "Vraag een gesprek aan",
-
-    "ck.eyebrow": "Cookiebeleid",
     "ck.title": "Cookies en lokale opslag",
     "ck.sub": "Wat Farvex in uw browser bewaart, waarom het er staat en hoe u het wijzigt.",
     "ck.updated": "Laatst bijgewerkt: 17 september 2026",
-
     "ck.choices.h2": "Uw keuzes",
     "ck.choices.sub": "Noodzakelijke opslag houdt de site werkend zoals u die hebt ingesteld. Al het andere blijft uit tenzij u het aanzet.",
     "ck.ess.t": "Strikt noodzakelijke en functionele opslag",
@@ -527,7 +464,6 @@ window.FARVEX_I18N = {
     "ck.off": "Uit",
     "ck.savedAll": "Opgeslagen. Prestatiemeting staat aan.",
     "ck.savedEssential": "Opgeslagen. Alleen noodzakelijke opslag.",
-
     "ck.inv.h2": "Wat er is opgeslagen, item voor item",
     "ck.inv.sub": "Dit zijn local storage-items, geen cookies. Ze worden niet aan netwerkverzoeken gehangen, en niets op deze site stuurt ze naar een server.",
     "ck.inv.c1": "Naam",
@@ -542,7 +478,6 @@ window.FARVEX_I18N = {
     "ck.cat.consent": "Toestemmingsregistratie",
     "ck.kept": "Totdat u de gegevens van deze site wist",
     "ck.inv.note": "Het wissen van sitegegevens in uw browser verwijdert alle vier. De site gedraagt zich daarna als bij een eerste bezoek.",
-
     "ck.p.h2a": "Rechtsgrondslag",
     "ck.p.a1": "Artikel 11.7a van de Nederlandse Telecommunicatiewet, dat de Europese ePrivacy-richtlijn uitvoert, staat toe dat informatie zonder toestemming op uw apparaat wordt opgeslagen of daarvan wordt gelezen wanneer dat strikt noodzakelijk is om de door u gevraagde dienst te leveren.",
     "ck.p.a2": "De vier hierboven genoemde items worden alleen gebruikt om de site te tonen in de weergave en taal die u koos en om uw antwoord op deze pagina te onthouden, en worden op die grondslag geplaatst. Alles daarbuiten wordt alleen geplaatst als u dat toestaat, en u kunt uw antwoord hier altijd wijzigen.",
@@ -557,14 +492,13 @@ window.FARVEX_I18N = {
     "ck.p.c4": "Het beheergedeelte bewaart de hash van de toegangscode onder farvex_custom_auth_hash_v1 en een inloglogboek onder farvex_security_audit_v1.",
     "ck.p.c5": "De inlogstatus van het beheergedeelte staat in session storage onder farvex_auth_session, farvex_fail_count en farvex_lockout_until, en verdwijnt zodra u het tabblad sluit.",
     "ck.p.h2d": "Verwijderen wat is opgeslagen",
-    "ck.p.d1": "Het wissen van de sitegegevens voor farvexai.com in uw browser verwijdert alles wat op deze pagina staat beschreven. Elke browser biedt dit aan onder de privacy- of site-instellingen, meestal als het wissen van cookies en sitegegevens.",
+    "ck.p.d1": "Het wissen van de sitegegevens voor farvex.ai in uw browser verwijdert alles wat op deze pagina staat beschreven. Elke browser biedt dit aan onder de privacy- of site-instellingen, meestal als het wissen van cookies en sitegegevens.",
     "ck.p.d2": "Daarna gedraagt de site zich als bij een eerste bezoek: de cookiemelding verschijnt opnieuw, de taal gaat terug naar Engels en de weergave volgt de instelling van uw besturingssysteem.",
     "ck.p.h2e": "Vragen",
     "ck.p.e1": "Farvex AI, Vlaardingen, Nederland. KvK 89412084, BTW NL864982103B01.",
     "ck.p.e2": "Vragen over deze pagina kunt u sturen naar",
     "ck.p.e3": "Lees de privacyverklaring",
-
-    "footer.desc": "Enterprise AI-systeembouw — documentherkenning, workflow-automatisering en agents gebouwd voor Europese operaties.",
+    "footer.desc": "Enterprise AI-systeembouw: documentherkenning, workflow-automatisering en agents gebouwd voor Europese operaties.",
     "footer.col1": "Oplossingen",
     "footer.col2": "Bedrijf",
     "footer.col3": "Gegevens",
@@ -583,12 +517,12 @@ window.FARVEX_I18N = {
     "footer.terms": "Voorwaarden",
     "footer.cookies": "Cookies",
     "footer.admin": "Beheer",
-
     "ck.popTitle": "Cookies",
     "ck.popText": "Uw thema- en taalkeuze blijven op uw eigen apparaat staan. Geen advertentie- of profileringstrackers.",
     "ck.popAccept": "Accepteren",
     "ck.popEssential": "Alleen noodzakelijk",
-    "ck.popManage": "Details"
+    "ck.popManage": "Details",
+    "ck.tocTitle": "Op deze pagina"
   }
 };
 </script>

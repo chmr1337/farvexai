@@ -1,0 +1,100 @@
+/* Hallmark · page: /solutions.html · idea: the six systems are an index laid on a blue field, and each one is then opened as a split page where the spec and its sample output sit on the blue and the plain description stays on the paper · hero: a full blue field, the headline over the six names as large numbered links that scroll to their sections · signature: the blue panel that swaps sides on every system and carries its spec and its real output, with the six speeds running as one blue band through the comparison */
+/* Hallmark · sections: blue index head · comparison turned on its side (one column per system, speeds on a blue band) · six split sections, paper description against blue spec and output, the panel alternating sides · the close on paper under a heavy rule */
+/* Hallmark · dropped the v2 banner beside a boxed list, the row-per-system comparison table with its hairline rows, the single-column spec tables with hairline label/value rows, the alt-paper striping and the slab close · none of it is in the v3 system */
+/* Hallmark · dropped the eyebrow keys sol.eyebrow, glance.eyebrow and m1.eyebrow to m6.eyebrow (already gone from the dicts) · 54 names the eyebrow, each heading says what it did */
+/* Hallmark · waive 59 · the six system sections are full-bleed colour splits that butt against each other, each seam is a hard colour change (the blue panel alternates halves) and each half carries 96px of its own padding · the gap rule assumes sections separated by air, these are separated by colour */
+/* Hallmark · waive 49b · the three system links that wrap are full-sentence links in a 52ch paragraph and wrap to two lines at 320px only · the link text is the owner's copy and cannot shorten without rewording it */
+/* Hallmark · dismissed 59 (10 sections) · hero, comparison, six systems, close and footer: the six are the owner's six systems with their anchors, one section each */
+/* Hallmark · dismissed F25 · the comparison pins its row-label column (position: sticky) and scrolls sideways under it; the module names are the column heads, so each column cannot be restacked into a card without scripting */
+/* Hallmark · dismissed 58 · each system section is a name, one lead, a four-cell spec and one real payload: the payload is code the visitor can skip, and the words are the owner's own copy kept as written */
+/* Hallmark · dismissed 19 · the footer line "All rights reserved" is the shared chrome copied unchanged from index.html */
+
+html { scroll-padding-top: calc(var(--header-h) + var(--space-md)); }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* --------------------------------------------------------------------------
+   Head: a blue field, the headline over the index of the six
+   -------------------------------------------------------------------------- */
+.so-head { padding-block: var(--space-2xl) var(--space-2xl); }
+.so-head__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: stretch; }
+.so-head__text { display: grid; gap: var(--space-lg); justify-items: start; align-content: center; }
+.so-head h1 { max-width: 14ch; }
+.so-head .fx-lead { max-width: 34ch; }
+.so-toc__list { list-style: none; counter-reset: so-n; border-bottom: var(--rule-bold) solid var(--color-field-ink); }
+.so-toc__link { counter-increment: so-n; display: flex; align-items: center; gap: var(--space-md); min-height: 64px; padding-inline: var(--space-xs); border-top: var(--rule-bold) solid var(--color-field-ink); font-family: var(--font-display); font-weight: 800; font-size: var(--text-xl); letter-spacing: -0.02em; line-height: 1.1; text-decoration: none; color: var(--color-field-ink); transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.so-toc__link::before { content: counter(so-n, decimal-leading-zero); min-width: 2ch; font-family: var(--font-body); font-weight: 600; font-size: var(--text-sm); letter-spacing: 0; font-variant-numeric: tabular-nums lining-nums; }
+.so-toc__link:hover, .so-toc__link:focus-visible { background: var(--color-field-ink); color: var(--color-field); }
+.so-toc__link:focus-visible { outline: 3px solid var(--color-field-ink); outline-offset: 3px; }
+.so-toc__link:active { transform: translateY(1px); }
+
+/* --------------------------------------------------------------------------
+   The six side by side: one column per system, the speeds as a blue band
+   -------------------------------------------------------------------------- */
+.so-glance { padding-block: var(--section-gap-s); }
+.so-glance__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: end; margin-bottom: var(--space-xl); }
+.so-glance__note { color: var(--color-muted); max-width: 40ch; }
+.so-glance__wrap { overflow-x: auto; }
+.so-glance__table { width: 100%; min-width: 62rem; table-layout: fixed; }
+.so-glance__table th, .so-glance__table td { padding: var(--space-md); text-align: left; vertical-align: top; }
+.so-glance__table thead th { padding-top: 0; border-bottom: var(--rule-heavy) solid var(--color-ink); font-family: var(--font-display); font-weight: 800; font-size: var(--text-lg); letter-spacing: -0.02em; line-height: 1.15; }
+.so-glance__table thead th:first-child { width: 11rem; }
+.so-glance__table tbody th { font-weight: 600; font-size: var(--text-sm); color: var(--color-ink-2); }
+.so-glance__table tbody td { font-size: var(--text-md); }
+.so-glance__table tbody tr + tr > * { border-top: var(--rule-hair) solid var(--color-rule); }
+.so-glance__table tbody tr:first-child > * { padding-top: var(--space-lg); }
+.so-glance__table tbody tr.so-glance__speed > * { background: var(--color-field); color: var(--color-field-ink); border-top: 0; padding-block: var(--space-lg); }
+.so-glance__speed td { font-family: var(--font-display); font-weight: 800; font-size: var(--text-2xl); letter-spacing: -0.03em; line-height: 1; }
+.so-glance__speed th { color: var(--color-field-ink); }
+
+/* --------------------------------------------------------------------------
+   One system: paper description against a blue panel, the panel swaps sides
+   -------------------------------------------------------------------------- */
+.so-mod { --so-edge: max(var(--gutter), calc((100cqw - var(--container)) / 2 + var(--gutter))); container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.so-mod__spec { display: grid; align-content: center; justify-items: start; gap: var(--space-lg); padding: var(--section-gap-s) var(--space-2xl) var(--section-gap-s) var(--so-edge); }
+.so-mod__out { display: grid; align-content: start; gap: var(--space-xl); min-width: 0; padding: var(--section-gap-s) var(--so-edge) var(--section-gap-s) var(--space-2xl); }
+.so-mod--flip .so-mod__spec { order: 2; padding-inline: var(--space-2xl) var(--so-edge); }
+.so-mod--flip .so-mod__out { order: 1; padding-inline: var(--so-edge) var(--space-2xl); }
+.so-mod__title { font-size: var(--text-section); line-height: 0.96; max-width: none; }
+.so-mod__name { display: block; }
+.so-mod__line { display: block; margin-top: var(--space-md); font-size: var(--text-title); line-height: 1.15; letter-spacing: -0.02em; max-width: 24ch; color: var(--color-ink-2); }
+.so-mod__lead { max-width: 52ch; color: var(--color-ink-2); }
+
+.so-spec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); }
+.so-spec > div { display: grid; align-content: start; gap: var(--space-xs); padding-top: var(--space-sm); border-top: var(--rule-heavy) solid var(--color-field-ink); }
+.so-spec dt { font-family: var(--font-display); font-weight: 800; font-size: var(--text-lg); letter-spacing: -0.02em; line-height: 1.15; }
+.so-spec dd { font-size: var(--text-md); line-height: 1.45; }
+
+.so-payload { min-width: 0; }
+.so-payload .fx-code__body { font-size: var(--text-sm); }
+.so-key { color: var(--color-deep-key); }
+.so-com { color: var(--color-deep-muted); }
+
+/* --------------------------------------------------------------------------
+   The close: on the paper, under a heavy navy rule
+   -------------------------------------------------------------------------- */
+.so-close__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-xl) var(--gap-columns); align-items: end; padding-top: var(--space-xl); border-top: var(--rule-heavy) solid var(--color-ink); }
+.so-close__head { grid-column: 1 / -1; font-size: var(--text-display); line-height: 0.94; max-width: 22ch; }
+.so-close__lead { max-width: 40ch; }
+.so-close__actions { justify-content: flex-end; }
+
+/* --------------------------------------------------------------------------
+   Smaller screens
+   -------------------------------------------------------------------------- */
+@media (max-width: 60rem) {
+  .so-head__grid, .so-glance__head, .so-close__grid { grid-template-columns: minmax(0, 1fr); }
+  .so-close__actions { justify-content: flex-start; }
+  .so-mod, .so-mod--flip { grid-template-columns: minmax(0, 1fr); }
+  .so-mod__spec, .so-mod--flip .so-mod__spec { order: 0; padding: var(--section-gap-s) var(--gutter) var(--space-2xl); }
+  .so-mod__out, .so-mod--flip .so-mod__out { order: 1; padding: var(--space-2xl) var(--gutter) var(--section-gap-s); }
+  .so-glance__table tbody th, .so-glance__table thead th:first-child { position: sticky; left: 0; z-index: var(--z-base); background: var(--color-paper); }
+  .so-glance__table tbody tr.so-glance__speed th { background: var(--color-field); }
+  .so-glance__table thead th:first-child { width: 8rem; }
+}
+@media (max-width: 40rem) {
+  .so-spec { grid-template-columns: minmax(0, 1fr); }
+  .so-toc__link { font-size: var(--text-lg); }
+}
+
+.so-head h1, .so-glance h2, .so-mod__title, .so-close__head { text-wrap: balance; }

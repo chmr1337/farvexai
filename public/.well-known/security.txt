@@ -1,0 +1,7 @@
+Contact: mailto:farvexai@gmail.com
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en, nl
+Canonical: https://www.farvexai.com/.well-known/security.txt
+Policy: https://www.farvexai.com/security.html
+Acknowledgments: https://www.farvexai.com/security.html
+Hiring: https://www.farvexai.com/contact.html

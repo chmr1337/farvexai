@@ -1,0 +1,97 @@
+/* Hallmark · page: /book · idea: the whole first screen is a counter, paper on the left saying what the call is, a blue field on the right where the request is filled in · hero: a vertical split, the headline and three facts on the paper, the request form on a blue field that bleeds to the right edge with a navy submit · signature: the blue request panel with its navy button, visible in the first screen, then a track of three numbered stops you can leave at any one */
+/* Hallmark · dropped the "Request a briefing", "The call" and "Before you book" eyebrows, the 01 02 03 ordinals over the step cards, the drawn calendar scene, data-parallax and the info icon on the note · 54 and 80 name them; the numerals now come from the real <ol> counter */
+/* Hallmark · dropped the v2 slab band, the hairline fact rows and the bordered step rows · the call is a track of three blue numerals joined by a heavy navy line that stops at the third */
+/* Hallmark · reworded "Bring the process that eats the most hours. We work out what it costs you today, what automating it would take, and say plainly whether it is worth building." to "We work out what one process costs, and whether to automate it." · 58 caps the hero at one sentence of twelve words */
+/* Hallmark · reworded "Send this and we come back within one working day with two or three slots that fit your week." to "We reply within one working day with two or three slots." · 58, the hero screen holds the whole form and ran past its word budget */
+/* Hallmark · reworded "Optional. Volume, the software it has to talk to, and what goes wrong now (em dash) that is enough to make the estimate real." to "Optional. Volume, the software it talks to, and what goes wrong now." · 19 names the dash; 58 the hero screen's budget */
+/* Hallmark · reworded "Three stages, and you can stop at any of them." to "Stop at any stage." · 58, the three stages as written fill the call's screen; the list itself shows there are three */
+/* Hallmark · reworded "saved on this device (em dash) try again" and "cleaning up first (em dash) messy input" to a colon in each · 19 names the dash */
+/* Hallmark · dismissed 49 · the four questions are the owner's full phrases inside rows built to wrap them; at 1440 each sits on one line */
+/* Hallmark · dismissed 19 WARN · "All rights reserved" is the shared footer's line, kept as index.html has it */
+/* Hallmark · dismissed 58 WARN · the hero holds the full request form with its labels and privacy line, and the track holds the owner's three stages as written */
+
+/* The honeypot: off-screen, never display:none, so bots still fill it. */
+.fx-hp { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* --------------------------------------------------------------------------
+   Hero: a vertical split. The paper carries the headline, the blue field carries the request.
+   -------------------------------------------------------------------------- */
+.bk-hero { --bk-edge: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter))); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: calc(100dvh - var(--header-h)); }
+.bk-hero__head { display: grid; gap: var(--space-lg); align-content: center; min-width: 0; padding-block: var(--space-xl); padding-inline: var(--bk-edge) var(--space-xl); }
+.bk-hero__title { font-size: var(--text-display); line-height: 0.94; letter-spacing: var(--tracking-display); max-width: 11ch; }
+.bk-hero__head .fx-lead { max-width: 30ch; }
+.bk-facts { list-style: none; display: grid; gap: var(--space-2xs); max-width: 24rem; padding-top: var(--space-md); border-top: var(--rule-heavy) solid var(--color-field); }
+.bk-facts li { color: var(--color-ink-2); }
+.bk-facts li:first-child { font-family: var(--font-display); font-weight: 800; font-size: var(--text-2xl); letter-spacing: -0.03em; line-height: 1.1; color: var(--color-ink); }
+
+.bk-panel { display: grid; align-content: center; min-width: 0; padding-block: var(--space-xl); padding-inline: var(--space-xl) var(--bk-edge); color-scheme: light; }
+.bk-form__head { display: grid; gap: var(--space-3xs); margin-bottom: var(--space-md); }
+.bk-form__title { font-size: var(--text-2xl); line-height: 1; }
+.bk-form__intro { color: var(--color-field-ink); }
+.bk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm) var(--gap-columns); }
+.bk-field { display: grid; gap: var(--space-2xs); align-content: start; min-width: 0; }
+.bk-field--full { grid-column: 1 / -1; }
+.bk-panel .fx-label { color: var(--color-field-ink); }
+.bk-panel .fx-help { min-height: 0; color: var(--color-field-ink); }
+.bk-panel .fx-input, .bk-panel .fx-select, .bk-panel .fx-textarea { background: var(--color-sheet); color: var(--color-sheet-ink); border-color: var(--color-field-ink); }
+.bk-panel .fx-input, .bk-panel .fx-select { min-height: 48px; padding-block: var(--space-xs); }
+.bk-panel .fx-input::placeholder, .bk-panel .fx-textarea::placeholder { color: var(--color-sheet-muted); }
+.bk-panel .fx-input:focus-visible, .bk-panel .fx-select:focus-visible, .bk-panel .fx-textarea:focus-visible { outline: 3px solid var(--color-field-ink); outline-offset: 3px; }
+.bk-panel .fx-textarea { min-height: 4.75rem; }
+.bk-form__submit { margin-top: var(--space-md); }
+.bk-form__privacy { margin-top: var(--space-xs); font-size: var(--text-sm); }
+.bk-form__privacy a { color: var(--color-field-ink); font-weight: 600; }
+.bk-form__privacy a:hover { text-decoration-thickness: 3px; }
+.bk-form__privacy a:active { color: var(--color-field-muted); }
+
+/* The status line is a white slip on the blue; the message says what happened, the bar only repeats it. */
+.bk-form .fx-formnote { min-height: 0; margin-top: var(--space-sm); }
+.bk-form .fx-formnote:not(:empty) { padding: var(--space-sm) var(--space-md); background: var(--color-sheet); color: var(--color-sheet-ink); border: var(--rule-bold) solid var(--color-field-ink); border-left-width: var(--space-sm); font-weight: 600; }
+.bk-form .fx-formnote--ok:not(:empty) { border-left-color: color-mix(in oklab, var(--color-success) 50%, var(--color-sheet-ink)); }
+.bk-form .fx-formnote--bad:not(:empty) { border-left-color: color-mix(in oklab, var(--color-error) 50%, var(--color-sheet-ink)); }
+.bk-form .fx-formnote--warn:not(:empty) { border-left-color: color-mix(in oklab, var(--color-warn) 50%, var(--color-sheet-ink)); }
+
+/* --------------------------------------------------------------------------
+   How the call goes: a track. Three blue numerals on a heavy navy line that stops at the third.
+   -------------------------------------------------------------------------- */
+.bk-track { --bk-num: 72px; list-style: none; counter-reset: bk-stop; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
+.bk-track > li { counter-increment: bk-stop; position: relative; padding-top: calc(var(--bk-num) + var(--space-lg)); }
+.bk-track > li::before { content: counter(bk-stop); position: absolute; top: 0; left: 0; display: grid; place-items: center; width: var(--bk-num); height: var(--bk-num); background: var(--color-field); color: var(--color-field-ink); font-family: var(--font-display); font-weight: 800; font-size: var(--text-2xl); letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
+.bk-track > li::after { content: ""; position: absolute; top: calc(var(--bk-num) / 2 - var(--rule-heavy) / 2); left: var(--bk-num); right: calc(-1 * var(--gap-columns)); height: var(--rule-heavy); background: var(--color-ink); }
+.bk-track > li:last-child::after { display: none; }
+.bk-track h3 { margin-bottom: var(--space-xs); max-width: 18ch; }
+.bk-track p { max-width: 46ch; color: var(--color-ink-2); }
+
+/* --------------------------------------------------------------------------
+   Questions: the head and the note, the rows across the full width
+   -------------------------------------------------------------------------- */
+.bk-faq .fx-section-head { margin-bottom: var(--space-xl); }
+.bk-faq .fx-accordion__trigger > span:first-child { flex: 1 1 auto; }
+
+/* --------------------------------------------------------------------------
+   The close: the question across the width, the lead and the two ways on beneath
+   -------------------------------------------------------------------------- */
+.bk-close { padding-block: var(--section-gap); }
+.bk-close .fx-container { display: grid; gap: var(--space-xl); }
+.bk-close__head { max-width: 14ch; font-size: var(--text-display); line-height: 0.94; }
+.bk-close__side { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--gap-columns); align-items: end; }
+.bk-close__side .fx-btn-group { justify-content: flex-end; }
+
+/* --------------------------------------------------------------------------
+   Narrow: everything stacks in reading order
+   -------------------------------------------------------------------------- */
+@media (max-width: 60rem) {
+  .bk-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .bk-hero__head { padding: var(--space-xl) var(--gutter); }
+  .bk-panel { padding: var(--space-xl) var(--gutter); }
+  .bk-track { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .bk-track > li { padding: 0 0 0 calc(var(--bk-num) + var(--space-md)); min-height: var(--bk-num); }
+  .bk-track > li::after { top: var(--bk-num); left: calc(var(--bk-num) / 2 - var(--rule-heavy) / 2); right: auto; width: var(--rule-heavy); height: auto; bottom: calc(-1 * var(--space-xl)); }
+  .bk-close__side { grid-template-columns: minmax(0, 1fr); }
+  .bk-close__side .fx-btn-group { justify-content: flex-start; }
+}
+@media (max-width: 40rem) {
+  .bk-grid { grid-template-columns: minmax(0, 1fr); }
+  .bk-track { --bk-num: 52px; }
+  .bk-track > li::before { font-size: var(--text-xl); }
+}

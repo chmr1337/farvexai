@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Farvex AI — Admin: message inbox</title>
+<title>Admin message inbox | Farvex AI</title>
 <meta name="description" content="Private admin view for Farvex AI: contact enquiries, briefing requests and the security audit log. Sign-in required. Not indexed.">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="author" content="Farvex AI">
@@ -13,163 +13,25 @@
 <link rel="apple-touch-icon" href="farvex-logo-kit/app-icon/farvex-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/farvex.css">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&family=Red+Hat+Mono:wght@400;500&family=Rethink+Sans:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site/site.css">
+<link rel="stylesheet" href="assets/pages/dashboard.css">
 
-<!-- Set the theme before first paint so there is no flash. -->
+<!-- Set the theme before first paint so there is no flash; mark that scripting runs. -->
 <script>
 (function () {
+  document.documentElement.classList.add('js');
   try {
     var t = localStorage.getItem('farvex_theme_v2');
-    if (t !== 'light' && t !== 'dark') {
-      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
+    if (t !== 'light' && t !== 'dark') t = 'light';
     document.documentElement.setAttribute('data-theme', t);
   } catch (e) {
     document.documentElement.setAttribute('data-theme', 'light');
   }
 })();
 </script>
-
-<style>
-  /* ------------------------------------------------------------------
-     Page-local only. The design system has no dialog/overlay component
-     and this is the only page that needs one. Tokens only, no literals.
-     ------------------------------------------------------------------ */
-
-  /* svg is display:block in the reset, so it outranks the hidden attribute. */
-  [hidden] { display: none !important; }
-
-  /* The admin header carries more controls than the public one, so it is
-     allowed to grow to two rows on narrow screens. */
-  @media (max-width: 640px) {
-    .dash-header .fx-header__inner {
-      height: auto;
-      min-height: var(--fx-header-h);
-      flex-wrap: wrap;
-      gap: var(--fx-s-3);
-      padding-block: var(--fx-s-3);
-    }
-  }
-
-  /* Sign-in wall ---------------------------------------------------- */
-  .dash-gate {
-    position: fixed;
-    inset: 0;
-    z-index: 3000;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: var(--fx-s-5);
-    overflow-y: auto;
-    background: var(--fx-bg);
-  }
-  .dash-gate.is-open { display: flex; }
-  .dash-gate__card {
-    width: 100%;
-    max-width: 420px;
-    margin: auto;
-    padding: var(--fx-s-8);
-    background: var(--fx-surface);
-    border: 1px solid var(--fx-border);
-    border-radius: var(--fx-r-lg);
-    box-shadow: var(--fx-shadow-2);
-  }
-
-  /* Dialogs ---------------------------------------------------------- */
-  .dash-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 2000;
-    display: none;
-    align-items: flex-start;
-    justify-content: center;
-    padding: var(--fx-s-5);
-    overflow-y: auto;
-    /* --fx-accent-ink is the one near-black token that does not flip in
-       dark mode, so the scrim stays a scrim in both themes. */
-    background: color-mix(in srgb, var(--fx-accent-ink) 62%, transparent);
-  }
-  .dash-modal.is-open { display: flex; }
-  .dash-modal__card {
-    width: 100%;
-    max-width: 640px;
-    margin: auto;
-    display: flex;
-    flex-direction: column;
-    max-height: calc(100vh - (2 * var(--fx-s-5)));
-    background: var(--fx-surface);
-    border: 1px solid var(--fx-border-strong);
-    border-radius: var(--fx-r-lg);
-    box-shadow: var(--fx-shadow-2);
-  }
-  .dash-modal__head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--fx-s-4);
-    padding: var(--fx-s-6);
-    border-bottom: 1px solid var(--fx-border);
-  }
-  .dash-modal__body { padding: var(--fx-s-6); overflow-y: auto; }
-  .dash-modal__foot {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--fx-s-3);
-    padding: var(--fx-s-5) var(--fx-s-6);
-    border-top: 1px solid var(--fx-border);
-    background: var(--fx-surface-2);
-    border-radius: 0 0 var(--fx-r-lg) var(--fx-r-lg);
-  }
-
-  /* An input with a trailing icon button. */
-  .dash-inputrow { display: flex; align-items: stretch; gap: var(--fx-s-2); }
-  .dash-inputrow .fx-input { flex: 1 1 auto; }
-  .dash-inputrow .fx-iconbtn { flex: none; width: 44px; height: auto; }
-
-  /* Search + sort sit side by side, search twice as wide. */
-  .dash-filters {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-    gap: var(--fx-s-4);
-  }
-  @media (max-width: 720px) { .dash-filters { grid-template-columns: minmax(0, 1fr); } }
-
-  /* Record count inside a filter button. */
-  .dash-count {
-    display: inline-block;
-    margin-left: 6px;
-    padding: 1px 7px;
-    border-radius: var(--fx-r-pill);
-    background: var(--fx-surface-2);
-    color: var(--fx-text-dim);
-    font-size: .75rem;
-    font-variant-numeric: tabular-nums;
-  }
-  .fx-tab.is-active .dash-count { background: var(--fx-accent-tint); color: var(--fx-accent-tint-text); }
-
-  /* Free-text message from a lead — wraps, scrolls, stays in body font. */
-  .dash-payload {
-    padding: var(--fx-s-5);
-    background: var(--fx-surface-2);
-    border: 1px solid var(--fx-border);
-    border-radius: var(--fx-r-sm);
-    color: var(--fx-text-muted);
-    font-size: .9375rem;
-    line-height: 1.7;
-    white-space: pre-wrap;
-    word-break: break-word;
-    max-height: 240px;
-    overflow-y: auto;
-  }
-
-  .dash-empty { padding: var(--fx-s-12) var(--fx-s-5); text-align: center; color: var(--fx-text-dim); }
-  .dash-row--unread td { font-weight: 600; color: var(--fx-text); }
-</style>
 </head>
-<body>
+<body class="dash">
 
 <a class="fx-skip" href="#main">Skip to content</a>
 
@@ -192,7 +54,7 @@
     </a>
 
     <div class="fx-header__actions">
-      <span class="fx-badge fx-badge--neutral fx-tnum fx-hide-sm" id="hudSessionStatus">Signed in</span>
+      <span class="fx-badge fx-badge--neutral fx-tnum fx-hide-sm dash-session" id="hudSessionStatus">Signed in</span>
 
       <a href="index.html" class="fx-btn fx-btn--quiet fx-btn--sm">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -215,21 +77,20 @@
   </div>
 </header>
 
-<main id="main" inert aria-hidden="true">
+<main id="main" class="dash-main" inert aria-hidden="true">
+  <div class="fx-container dash-shell">
 
-  <!-- ======================= PAGE HEAD ======================= -->
-  <section class="fx-pagehead">
-    <div class="fx-container">
-      <div class="fx-pagehead__inner">
-        <p class="fx-eyebrow">Admin</p>
-        <h1 class="fx-h1">Message inbox</h1>
-        <p class="fx-lead">
+    <!-- ======================= SCREEN HEAD: title, then the toolbar ======================= -->
+    <section class="dash-bar" aria-labelledby="dashTitle">
+      <div class="dash-bar__title">
+        <h1 class="dash-h1" id="dashTitle">Message inbox</h1>
+        <p class="dash-bar__lead">
           Enquiries from the contact form, briefing requests from the booking form, and the
           security audit log. Everything on this page lives in this browser alone.
         </p>
       </div>
 
-      <div class="fx-btn-group fx-mt-6">
+      <div class="dash-toolbar" role="group" aria-label="Inbox actions">
         <button type="button" class="fx-btn fx-btn--secondary fx-btn--sm" id="btnSample">Add a sample record</button>
         <button type="button" class="fx-btn fx-btn--secondary fx-btn--sm" id="btnExportCsv">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -246,54 +107,47 @@
         <button type="button" class="fx-btn fx-btn--quiet fx-btn--sm" id="btnChangePass">Change passcode</button>
       </div>
 
-      <p class="fx-formnote" id="dashNote" role="status"></p>
-    </div>
-  </section>
+      <p class="fx-formnote dash-bar__note" id="dashNote" role="status"></p>
+    </section>
 
-  <!-- ======================= SUMMARY ======================= -->
-  <section class="fx-section fx-section--tight">
-    <div class="fx-container">
-      <div class="fx-grid fx-grid--4" data-reveal data-stagger>
-        <div class="fx-stat">
-          <p class="fx-stat__value" id="statTotal">0</p>
-          <p class="fx-stat__label">Records held</p>
+    <!-- ======================= SUMMARY: four figures in one strip ======================= -->
+    <section class="dash-summary" aria-label="Summary">
+      <dl class="dash-stats">
+        <div class="dash-stats__item">
+          <dt>Records held</dt>
+          <dd class="fx-tnum" id="statTotal">0</dd>
         </div>
-        <div class="fx-stat">
-          <p class="fx-stat__value fx-stat__value--accent" id="statUnread">0</p>
-          <p class="fx-stat__label">Unread, awaiting a reply</p>
+        <div class="dash-stats__item dash-stats__item--lead">
+          <dt>Unread, awaiting a reply</dt>
+          <dd class="fx-tnum" id="statUnread">0</dd>
         </div>
-        <div class="fx-stat">
-          <p class="fx-stat__value" id="statBookings">0</p>
-          <p class="fx-stat__label">Briefing requests</p>
+        <div class="dash-stats__item">
+          <dt>Briefing requests</dt>
+          <dd class="fx-tnum" id="statBookings">0</dd>
         </div>
-        <div class="fx-stat">
-          <p class="fx-stat__value" id="statAuditCount">0</p>
-          <p class="fx-stat__label">Audit events logged</p>
+        <div class="dash-stats__item">
+          <dt>Audit events logged</dt>
+          <dd class="fx-tnum" id="statAuditCount">0</dd>
         </div>
-      </div>
+      </dl>
 
-      <div class="fx-callout fx-mt-6">
-        <svg class="fx-callout__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3l8 4v5c0 4.4-3.1 8.3-8 9-4.9-.7-8-4.6-8-9V7z"/><path d="M9 12l2 2 4-4"/>
-        </svg>
-        <p>
+      <p class="dash-policy">
+        <span>
           The session locks itself after 15 minutes of inactivity. Four wrong passcodes
           start a 60-second cooldown. Every sign-in, export and deletion lands in the audit log.
-        </p>
-      </div>
-    </div>
-  </section>
+        </span>
+      </p>
+    </section>
 
-  <!-- ======================= RECORDS ======================= -->
-  <section class="fx-section fx-section--tight fx-section--alt">
-    <div class="fx-container">
-      <div class="fx-section-head">
-        <h2 class="fx-h2">Records</h2>
-        <p class="fx-body">Choose a view, then search or reorder. Selecting a row opens the whole message.</p>
+    <!-- ======================= RECORDS: the ledger ======================= -->
+    <section class="dash-records" aria-labelledby="recordsTitle">
+      <div class="dash-records__head">
+        <h2 class="dash-h2" id="recordsTitle">Records</h2>
+        <p class="dash-records__hint">Choose a view, then search or reorder. Selecting a row opens the whole message.</p>
       </div>
 
-      <div class="fx-stack">
-        <div class="fx-tabs" role="group" aria-label="Filter records" id="filterGroup">
+      <div class="dash-controls">
+        <div class="fx-tabs dash-tabs" role="group" aria-label="Filter records" id="filterGroup">
           <button type="button" class="fx-tab is-active" data-filter="all" aria-pressed="true">Active<span class="dash-count" id="countAll">0</span></button>
           <button type="button" class="fx-tab" data-filter="unread" aria-pressed="false">Unread<span class="dash-count" id="countUnread">0</span></button>
           <button type="button" class="fx-tab" data-filter="contact" aria-pressed="false">Contact form<span class="dash-count" id="countContact">0</span></button>
@@ -303,31 +157,31 @@
         </div>
 
         <div class="dash-filters">
-          <div class="fx-field">
+          <div class="dash-filter dash-filter--search">
             <label class="fx-label" for="searchInput">Search</label>
             <input type="search" id="searchInput" class="fx-input" placeholder="Name, company, email or reference" autocomplete="off">
           </div>
-          <div class="fx-field">
+          <div class="dash-filter">
             <label class="fx-label" for="sortSelect">Order</label>
             <select class="fx-select" id="sortSelect">
               <option value="newest">Newest first</option>
               <option value="oldest">Oldest first</option>
-              <option value="name">Sender name (A–Z)</option>
+              <option value="name">Sender name (A to Z)</option>
             </select>
           </div>
         </div>
-
-        <div class="fx-table-wrap">
-          <table class="fx-table" id="mainDataTable">
-            <caption class="fx-sr">Inbound messages and audit events</caption>
-            <thead id="inboxTableHead"></thead>
-            <tbody id="inboxTableBody"></tbody>
-          </table>
-        </div>
       </div>
-    </div>
-  </section>
 
+      <div class="fx-table-wrap dash-table-wrap">
+        <table class="fx-table dash-table" id="mainDataTable">
+          <caption class="fx-sr">Inbound messages and audit events</caption>
+          <thead id="inboxTableHead"></thead>
+          <tbody id="inboxTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
 </main>
 
 <!-- ======================= SIGN-IN WALL ======================= -->
@@ -345,15 +199,17 @@
       <span>Farvex<span class="fx-brand__dot">.ai</span></span>
     </a>
 
-    <h2 class="fx-h3 fx-mt-6" id="gateTitle">Admin sign-in</h2>
-    <p class="fx-body fx-small fx-mt-0">Enter the master passcode to open the message inbox.</p>
+    <div class="dash-gate__head">
+      <h2 class="dash-gate__title" id="gateTitle">Admin sign-in</h2>
+      <p class="dash-gate__lead">Enter the master passcode to open the message inbox.</p>
+    </div>
 
-    <p class="fx-formnote fx-formnote--bad" id="lockoutBanner">
+    <p class="fx-formnote fx-formnote--bad dash-lockout" id="lockoutBanner">
       Locked after four wrong attempts. Try again in <span class="fx-tnum" id="lockoutSeconds">60s</span>.
     </p>
 
-    <form id="authForm" class="fx-mt-6">
-      <div class="fx-field">
+    <form id="authForm" class="dash-gate__form">
+      <div class="fx-field-group">
         <label class="fx-label" for="passcodeInput">Master passcode</label>
         <div class="dash-inputrow">
           <input type="password" id="passcodeInput" class="fx-input" autocomplete="current-password" required>
@@ -369,11 +225,11 @@
         <p class="fx-help">The passcode is checked against a salted SHA-256 hash in your browser. Nothing is sent anywhere.</p>
       </div>
 
-      <button type="submit" id="btnAuthSubmit" class="fx-btn fx-btn--primary fx-btn--block fx-mt-6">Sign in</button>
+      <button type="submit" id="btnAuthSubmit" class="fx-btn fx-btn--primary fx-btn--block">Sign in</button>
       <p class="fx-formnote" id="authNote" role="status"></p>
     </form>
 
-    <p class="fx-micro fx-dim fx-mt-6">Private page. Not indexed, not linked from public navigation.</p>
+    <p class="dash-gate__foot">Private page. Not indexed, not linked from public navigation.</p>
   </div>
 </div>
 
@@ -381,10 +237,7 @@
 <div class="dash-modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalSenderName">
   <div class="dash-modal__card">
     <div class="dash-modal__head">
-      <div>
-        <span class="fx-badge" id="modalTypeTag">Contact form</span>
-        <h2 class="fx-h3 fx-mt-4" id="modalSenderName">Sender</h2>
-      </div>
+      <h2 class="dash-modal__title" id="modalSenderName">Sender</h2>
       <button type="button" class="fx-iconbtn" id="btnDetailClose" aria-label="Close record">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <path d="M18 6L6 18M6 6l12 12"/>
@@ -393,31 +246,36 @@
     </div>
 
     <div class="dash-modal__body">
-      <div class="fx-stack">
-        <div>
-          <p class="fx-micro fx-dim">Reference and arrival time</p>
-          <p class="fx-small fx-mono" id="modalMeta">FX-MSG-0000 · 1 Jan 2026 00:00 CET</p>
+      <dl class="dash-facts">
+        <div class="dash-facts__row">
+          <dt>Type</dt>
+          <dd><span class="fx-badge" id="modalTypeTag">Contact form</span></dd>
         </div>
-        <div>
-          <p class="fx-micro fx-dim">Work email</p>
-          <p class="fx-small"><a id="modalEmailLink" href="#">email@company.com</a></p>
+        <div class="dash-facts__row">
+          <dt>Reference and arrival time</dt>
+          <dd class="fx-mono fx-tnum" id="modalMeta">FX-MSG-0000
+1 Jan 2026 00:00 CET</dd>
         </div>
-        <div>
-          <p class="fx-micro fx-dim">Company and scope</p>
-          <p class="fx-small" id="modalCompanyScope">Company — scope</p>
+        <div class="dash-facts__row">
+          <dt>Work email</dt>
+          <dd><a class="fx-link" id="modalEmailLink" href="#">email@company.com</a></dd>
         </div>
-        <div>
-          <p class="fx-micro fx-dim">Message</p>
-          <div class="dash-payload fx-mt-0" id="modalPayload">No message body.</div>
+        <div class="dash-facts__row">
+          <dt>Company and scope</dt>
+          <dd id="modalCompanyScope">Company, scope</dd>
         </div>
-      </div>
+        <div class="dash-facts__row dash-facts__row--wide">
+          <dt>Message</dt>
+          <dd><div class="dash-payload" id="modalPayload">No message body.</div></dd>
+        </div>
+      </dl>
     </div>
 
     <div class="dash-modal__foot">
-      <div class="fx-btn-group">
-        <button type="button" class="fx-btn fx-btn--quiet fx-btn--sm" id="btnToggleRead"><span id="btnReadText">Mark as read</span></button>
-        <button type="button" class="fx-btn fx-btn--quiet fx-btn--sm" id="btnToggleArchive"><span id="btnArchiveText">Archive</span></button>
-        <button type="button" class="fx-btn fx-btn--quiet fx-btn--sm" id="btnDeleteRecord">Delete</button>
+      <div class="dash-modal__secondary">
+        <button type="button" class="fx-btn fx-btn--secondary fx-btn--sm" id="btnToggleRead"><span id="btnReadText">Mark as read</span></button>
+        <button type="button" class="fx-btn fx-btn--secondary fx-btn--sm" id="btnToggleArchive"><span id="btnArchiveText">Archive</span></button>
+        <button type="button" class="fx-btn fx-btn--quiet fx-btn--sm dash-danger" id="btnDeleteRecord">Delete</button>
       </div>
       <a id="modalReplyBtn" href="#" class="fx-btn fx-btn--primary fx-btn--sm">Reply by email</a>
     </div>
@@ -426,13 +284,10 @@
 
 <!-- ======================= CHANGE PASSCODE ======================= -->
 <div class="dash-modal" id="passcodeModal" role="dialog" aria-modal="true" aria-labelledby="passcodeModalTitle">
-  <div class="dash-modal__card">
+  <div class="dash-modal__card dash-modal__card--narrow">
     <form id="passcodeForm">
       <div class="dash-modal__head">
-        <div>
-          <span class="fx-badge fx-badge--neutral">Security</span>
-          <h2 class="fx-h3 fx-mt-4" id="passcodeModalTitle">Change master passcode</h2>
-        </div>
+        <h2 class="dash-modal__title" id="passcodeModalTitle">Change master passcode</h2>
         <button type="button" class="fx-iconbtn" id="btnPasscodeClose" aria-label="Close passcode form">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <path d="M18 6L6 18M6 6l12 12"/>
@@ -441,17 +296,17 @@
       </div>
 
       <div class="dash-modal__body">
-        <div class="fx-stack">
-          <div class="fx-field">
+        <div class="dash-modal__fields">
+          <div class="fx-field-group">
             <label class="fx-label" for="currPassInput">Current passcode</label>
             <input type="password" id="currPassInput" class="fx-input" autocomplete="current-password" required>
           </div>
-          <div class="fx-field">
+          <div class="fx-field-group">
             <label class="fx-label" for="newPassInput">New passcode</label>
             <input type="password" id="newPassInput" class="fx-input" autocomplete="new-password" required minlength="8">
             <p class="fx-help">At least 8 characters.</p>
           </div>
-          <div class="fx-field">
+          <div class="fx-field-group">
             <label class="fx-label" for="confirmPassInput">Confirm new passcode</label>
             <input type="password" id="confirmPassInput" class="fx-input" autocomplete="new-password" required minlength="8">
           </div>
@@ -475,7 +330,7 @@
 
   // =========================================================================
   // CRYPTOGRAPHIC SECURITY CONFIGURATION
-  // Preserved exactly from the previous build — salt, hash, storage keys,
+  // Preserved exactly from the previous build: salt, hash, storage keys,
   // lockout thresholds and timeouts are all unchanged.
   // =========================================================================
   const STORAGE_KEY = 'farvex_inbound_leads_v1';
@@ -648,7 +503,7 @@
   }
 
   // =========================================================================
-  // DIALOG PLUMBING — escape to close, focus trap, focus restore
+  // DIALOG PLUMBING: escape to close, focus trap, focus restore
   // =========================================================================
   const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
   let lastFocused = null;
@@ -1145,17 +1000,17 @@
     typeTag.className = item.type === 'booking' ? 'fx-badge' : 'fx-badge fx-badge--neutral';
     typeTag.textContent = item.type === 'booking' ? 'Briefing request' : 'Contact form';
 
-    byId('modalMeta').textContent = item.id + ' · ' + formatWhen(item.timestamp, true) + ' CET';
+    byId('modalMeta').textContent = item.id + '\n' + formatWhen(item.timestamp, true) + ' CET';
 
     const mailto = 'mailto:' + encodeURIComponent(item.email) +
-      '?subject=' + encodeURIComponent('Farvex AI — reply to ' + item.id);
+      '?subject=' + encodeURIComponent('Farvex AI: reply to ' + item.id);
 
     const emailLink = byId('modalEmailLink');
     emailLink.textContent = item.email;
     emailLink.href = mailto;
 
     byId('modalCompanyScope').textContent =
-      (item.company || 'Company not given') + ' — ' + (item.scope || 'General enquiry');
+      (item.company || 'Company not given') + '\n' + (item.scope || 'General enquiry');
     byId('modalPayload').textContent = item.message || 'No message was included.';
 
     byId('modalReplyBtn').href = mailto;
@@ -1313,7 +1168,7 @@
     byId('btnPasscodeCancel').addEventListener('click', closePasscodeModal);
     wireDialog(byId('passcodeModal'), closePasscodeModal);
 
-    // The sign-in wall traps focus but never closes on Escape — it is a wall,
+    // The sign-in wall traps focus but never closes on Escape: it is a wall,
     // not a dismissible dialog.
     byId('secGate').addEventListener('keydown', function (event) {
       trapTab(byId('secGate'), event);

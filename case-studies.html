@@ -3,41 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Case studies — two deployments, measured</title>
+<title>Case studies | Farvex AI</title>
 <meta name="description" content="Two Farvex deployments with the figures from both sides: 88% cut from document handling at a Rotterdam freight carrier, 14,200 hours a year handed back at an Amsterdam finance firm.">
 <meta name="keywords" content="AI case studies, invoice automation results, Exact Online integration, VAT reconciliation, Dutch AI agency, logistics automation">
 <meta name="author" content="Farvex AI">
-<link rel="canonical" href="https://www.farvexai.com/case-studies.html">
+<link rel="canonical" href="https://farvex.ai/case-studies.html">
 
 <!-- Open Graph / Social Sharing -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://www.farvexai.com/case-studies.html">
-<meta property="og:title" content="Case studies — two deployments, measured">
+<meta property="og:url" content="https://farvex.ai/case-studies.html">
+<meta property="og:title" content="Case studies | Farvex AI">
 <meta property="og:description" content="What the paperwork cost before Farvex and what it costs now: freight and customs clearance in Rotterdam, VAT reconciliation in Amsterdam.">
-<meta property="og:image" content="https://www.farvexai.com/farvex-logo-kit/social/farvex-og-1200x630.png">
+<meta property="og:image" content="https://farvex.ai/farvex-logo-kit/social/farvex-og-1200x630.png">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Case studies — figures you can check">
+<meta name="twitter:title" content="Case studies | Farvex AI">
 <meta name="twitter:description" content="88% cut from document handling in Rotterdam freight. 14,200 hours a year handed back at an Amsterdam finance firm.">
-<meta name="twitter:image" content="https://www.farvexai.com/farvex-logo-kit/social/farvex-og-1200x630.png">
+<meta name="twitter:image" content="https://farvex.ai/farvex-logo-kit/social/farvex-og-1200x630.png">
 
 <link rel="icon" type="image/svg+xml" href="assets/farvex-mark.svg">
-<link rel="icon" type="image/png" sizes="48x48" href="farvex-logo-kit/app-icon/farvex-icon-48.png">
-<link rel="apple-touch-icon" href="farvex-logo-kit/app-icon/farvex-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/farvex.css">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&family=Red+Hat+Mono:wght@400;500&family=Rethink+Sans:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site/site.css">
+<link rel="stylesheet" href="assets/pages/case-studies.css">
 
-<!-- Set the theme before first paint so there is no flash. -->
+<!-- Set the theme before first paint so there is no flash; mark that scripting runs. -->
 <script>
 (function () {
+  document.documentElement.classList.add('js');
   try {
     var t = localStorage.getItem('farvex_theme_v2');
-    if (t !== 'light' && t !== 'dark') {
-      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
+    if (t !== 'light' && t !== 'dark') t = 'light';
     document.documentElement.setAttribute('data-theme', t);
   } catch (e) {
     document.documentElement.setAttribute('data-theme', 'light');
@@ -68,7 +66,7 @@
 
     <nav class="fx-nav" aria-label="Main">
       <a href="solutions.html" class="fx-nav__link" data-i18n="nav.solutions">Solutions</a>
-      <a href="case-studies.html" class="fx-nav__link" aria-current="page" data-i18n="nav.cases">Case studies</a>
+      <a href="case-studies.html" aria-current="page" class="fx-nav__link" data-i18n="nav.cases">Case studies</a>
       <a href="architecture.html" class="fx-nav__link" data-i18n="nav.arch">Architecture</a>
       <a href="security.html" class="fx-nav__link" data-i18n="nav.security">Security</a>
       <a href="contact.html" class="fx-nav__link" data-i18n="nav.contact">Contact</a>
@@ -99,7 +97,7 @@
 
   <div class="fx-drawer" id="mobileNav" data-nav-drawer>
     <a href="solutions.html" class="fx-drawer__link" data-i18n="nav.solutions">Solutions</a>
-    <a href="case-studies.html" class="fx-drawer__link" aria-current="page" data-i18n="nav.cases">Case studies</a>
+    <a href="case-studies.html" aria-current="page" class="fx-drawer__link" data-i18n="nav.cases">Case studies</a>
     <a href="architecture.html" class="fx-drawer__link" data-i18n="nav.arch">Architecture</a>
     <a href="security.html" class="fx-drawer__link" data-i18n="nav.security">Security</a>
     <a href="contact.html" class="fx-drawer__link" data-i18n="nav.contact">Contact</a>
@@ -112,85 +110,66 @@
 
 <main id="main">
 
-  <section class="fx-pagehead">
-    <div class="fx-container">
-      <div class="fx-pagehead__inner">
-        <span class="fx-badge">
-          <span class="fx-badge__dot"></span>
-          <span data-i18n="cs.badge">Measured outcomes</span>
-        </span>
-
-        <h1 class="fx-h1" data-i18n="cs.h1">Two deployments, measured</h1>
-
-        <p class="fx-lead" data-i18n="cs.sub">
-          Two European operators, with the numbers from before and after. Freight and customs clearance in Rotterdam, VAT reconciliation in Amsterdam.
-        </p>
-
-        <div class="fx-btn-group fx-mt-4">
-          <a href="#eurofreight" class="fx-btn fx-btn--secondary fx-btn--sm" data-i18n="cs.jump1">Rotterdam · freight and customs</a>
-          <a href="#nexus" class="fx-btn fx-btn--secondary fx-btn--sm" data-i18n="cs.jump2">Amsterdam · VAT reconciliation</a>
-        </div>
-      </div>
-
-      <div class="fx-grid fx-grid--4 fx-mt-8" data-reveal data-stagger>
-        <div class="fx-stat">
-          <span class="fx-stat__value fx-stat__value--accent" data-count-to="88">88%</span>
-          <span class="fx-stat__label" data-i18n="cs.t1">Cut from document handling</span>
-        </div>
-        <div class="fx-stat">
-          <span class="fx-stat__value fx-stat__value--accent" data-i18n="cs.t2v">€420,000</span>
-          <span class="fx-stat__label" data-i18n="cs.t2">Labour cost recovered each year</span>
-        </div>
-        <div class="fx-stat">
-          <span class="fx-stat__value fx-stat__value--accent" data-i18n="cs.t3v">14,200</span>
-          <span class="fx-stat__label" data-i18n="cs.t3">Hours handed back per year</span>
-        </div>
-        <div class="fx-stat">
-          <span class="fx-stat__value fx-stat__value--accent" data-count-to="0.00" data-count-decimals="2">0.00%</span>
-          <span class="fx-stat__label" data-i18n="cs.t4">Audit penalties incurred</span>
-        </div>
-      </div>
-      <div class="fx-pagehead__art" data-parallax="0.04" aria-hidden="true">
-        <svg class="fx-art" viewBox="0 0 360 300" role="presentation" focusable="false">
-          <circle class="fx-art__halo fx-art__pulse" cx="180" cy="150" r="115"/>
-          <rect class="fx-art__panel" x="40" y="58" width="280" height="184" rx="16"/>
-          <rect class="fx-art__line--soft" x="64" y="200" width="232" height="1.5"/>
-          <rect class="fx-art__line--soft" x="64" y="164" width="232" height="1.5"/>
-          <rect class="fx-art__line--soft" x="64" y="128" width="232" height="1.5"/>
-          <g class="fx-art__float"><rect class="fx-art__accent-soft" x="76" y="164" width="30" height="36" rx="6"/></g>
-          <g class="fx-art__float fx-art__float--d1"><rect class="fx-art__accent-soft" x="118" y="140" width="30" height="60" rx="6"/></g>
-          <g class="fx-art__float fx-art__float--d2"><rect class="fx-art__accent" x="160" y="112" width="30" height="88" rx="6"/></g>
-          <g class="fx-art__float"><rect class="fx-art__accent" x="202" y="92" width="30" height="108" rx="6"/></g>
-          <g class="fx-art__float fx-art__float--d1"><rect class="fx-art__accent" x="244" y="74" width="30" height="126" rx="6"/></g>
-          <path class="fx-art__wire fx-art__wire--live" d="M84 182 L133 158 L175 130 L217 110 L259 90"/>
-          <g class="fx-art__float fx-art__float--d2">
-          <rect class="fx-art__panel" x="214" y="212" width="112" height="44" rx="22"/>
-          <circle class="fx-art__ok" cx="240" cy="234" r="10"/>
-          <path d="M235.5 234l3.2 3.2 6.3-6.4" fill="none" stroke="var(--fx-surface)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect class="fx-art__line" x="258" y="230" width="52" height="7" rx="3.5"/>
-          </g>
-        </svg>
+  <!-- ============================ HEAD: the title on the paper ============================ -->
+  <section class="fx-pagehead cs-head" aria-labelledby="csTitle">
+    <div class="fx-container fx-pagehead__inner">
+      <h1 id="csTitle" data-i18n="cs.h1">Two deployments, measured</h1>
+      <div class="fx-pagehead__side">
+        <p class="fx-lead" data-i18n="cs.sub">Freight and customs in Rotterdam, VAT reconciliation in Amsterdam, before and after.</p>
       </div>
     </div>
   </section>
 
-  <!-- ==================== SIDE BY SIDE ==================== -->
-  <section class="fx-section fx-section--tight" id="engagements">
+  <!-- ============================ THE FOUR TOTALS: the work handed back, on the blue ============================ -->
+  <div class="fx-field cs-totals">
     <div class="fx-container">
-      <div class="fx-section-head">
-        <span class="fx-eyebrow" data-i18n="eng.eyebrow">Side by side</span>
-        <h2 class="fx-h2" data-i18n="eng.h2">The two engagements, compared</h2>
+      <dl class="fx-figures">
+        <div>
+          <dt data-i18n="cs.t1">Cut from document handling</dt>
+          <dd data-count-to="88">88%</dd>
+        </div>
+        <div>
+          <dt data-i18n="cs.t2">Labour cost recovered each year</dt>
+          <dd data-i18n="cs.t2v">€420,000</dd>
+        </div>
+        <div>
+          <dt data-i18n="cs.t3">Hours handed back per year</dt>
+          <dd data-i18n="cs.t3v">14,200</dd>
+        </div>
+        <div>
+          <dt data-i18n="cs.t4">Audit penalties incurred</dt>
+          <dd data-count-to="0.00" data-count-decimals="2">0.00%</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <!-- ============================ THE TWO, SIDE BY SIDE: the "after" row is the blue ============================ -->
+  <section class="fx-section fx-section--alt cs-index" id="engagements" aria-labelledby="engTitle">
+    <div class="fx-container">
+      <div class="fx-section-head fx-section-head--split">
+        <h2 id="engTitle" data-i18n="eng.h2">The two engagements, compared</h2>
         <p class="fx-lead" data-i18n="eng.sub">Every figure below comes from production traffic, not a pilot.</p>
       </div>
 
-      <div class="fx-table-wrap" data-reveal>
-        <table class="fx-table">
+      <div class="fx-table-wrap">
+        <table class="fx-table cs-table">
           <caption class="fx-sr" data-i18n="eng.caption">Sector, volume, before and after, and data location for both deployments</caption>
           <thead>
             <tr>
-              <th scope="col" data-i18n="eng.th1">Measure</th>
-              <th scope="col" data-i18n="eng.th2">EuroFreight · Rotterdam</th>
-              <th scope="col" data-i18n="eng.th3">Nexus · Amsterdam</th>
+              <th scope="col" class="cs-table__corner" data-i18n="eng.th1">Deployment</th>
+              <th scope="col">
+                <a href="#eurofreight" class="cs-table__case">
+                  <span class="cs-table__name" data-i18n="eng.th2">EuroFreight</span>
+                  <span class="cs-table__place" data-i18n="cs.jump1">Rotterdam</span>
+                </a>
+              </th>
+              <th scope="col">
+                <a href="#nexus" class="cs-table__case">
+                  <span class="cs-table__name" data-i18n="eng.th3">Nexus</span>
+                  <span class="cs-table__place" data-i18n="cs.jump2">Amsterdam</span>
+                </a>
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -204,12 +183,12 @@
               <td data-i18n="eng.r2b">12,000 shipping bills a month</td>
               <td data-i18n="eng.r2c">European VAT for 400+ client firms</td>
             </tr>
-            <tr>
+            <tr class="cs-table__before">
               <th scope="row" data-i18n="eng.r3a">Before Farvex</th>
               <td data-i18n="eng.r3b">Typed by hand, up to 48 hours in the queue</td>
               <td data-i18n="eng.r3c">Reconciled line by line by reviewers</td>
             </tr>
-            <tr>
+            <tr class="cs-table__after">
               <th scope="row" data-i18n="eng.r4a">After Farvex</th>
               <td data-i18n="eng.r4b">118 ms per bill, posted to Exact Online</td>
               <td data-i18n="eng.r4c">Under 140 ms per call, exceptions only</td>
@@ -225,233 +204,207 @@
     </div>
   </section>
 
-  <!-- ==================== CASE 1 — EUROFREIGHT ==================== -->
-  <section class="fx-section fx-section--alt" id="eurofreight">
+  <!-- ============================ CASE 1: EuroFreight ============================ -->
+  <section class="fx-section cs-case1" id="eurofreight" aria-labelledby="c1Title">
     <div class="fx-container">
-      <div class="fx-section-head">
-        <span class="fx-eyebrow" data-i18n="c1.eyebrow">Logistics and freight · Rotterdam</span>
-        <h2 class="fx-h2" data-i18n="c1.h2">Customs paperwork cleared and booked without anyone retyping it</h2>
-        <p class="fx-lead" data-i18n="c1.p">
-          EuroFreight Logistics B.V. moves 12,000 international shipping bills a month. Every one used to be typed in by hand, so invoices waited up to 48 hours in a queue and the team burned roughly €35,000 a month in overtime. Farvex now parses and validates each bill in 118 ms and writes it straight into Exact Online.
-        </p>
-      </div>
+      <h2 class="cs-case__title" id="c1Title" data-i18n="c1.h2">Customs paperwork cleared and booked without anyone retyping it</h2>
 
-      <div class="fx-grid fx-grid--4" data-reveal data-stagger>
-        <div class="fx-stat">
-          <span class="fx-stat__value" data-count-to="118">118 ms</span>
-          <span class="fx-stat__label" data-i18n="c1.m1">Median parse and check</span>
-        </div>
-        <div class="fx-stat">
-          <span class="fx-stat__value" data-count-to="99.98" data-count-decimals="2">99.98%</span>
-          <span class="fx-stat__label" data-i18n="c1.m2">Field-level accuracy</span>
-        </div>
-        <div class="fx-stat">
-          <span class="fx-stat__value" data-i18n="c1.m3v">12,000</span>
-          <span class="fx-stat__label" data-i18n="c1.m3">Shipping bills a month</span>
-        </div>
-        <div class="fx-stat">
-          <span class="fx-stat__value" data-count-to="3">3</span>
-          <span class="fx-stat__label" data-i18n="c1.m4">Weeks to go live</span>
-        </div>
-      </div>
+      <div class="cs-story">
+        <div class="cs-story__text">
+          <p class="cs-lead" data-i18n="c1.p">EuroFreight Logistics B.V. moves 12,000 international shipping bills a month. Every one used to be typed in by hand, so invoices waited up to 48 hours in a queue and the team burned roughly €35,000 a month in overtime. Farvex now parses and validates each bill in 118 ms and writes it straight into Exact Online.</p>
 
-      <div class="fx-compare fx-mt-8" data-reveal>
-        <div class="fx-compare__col">
-          <h3 class="fx-compare__title" data-i18n="c1.beforeT">Before · typed by hand</h3>
-          <ul class="fx-checklist fx-checklist--bad">
-            <li>
-              <svg class="fx-checklist__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8"/></svg>
-              <span data-i18n="c1.b1">Eight full-time staff spent two days clearing every batch of bills.</span>
-            </li>
-            <li>
-              <svg class="fx-checklist__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8"/></svg>
-              <span data-i18n="c1.b2">Invoices sat up to 48 hours before anyone opened them.</span>
-            </li>
-            <li>
-              <svg class="fx-checklist__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8"/></svg>
-              <span data-i18n="c1.b3">Roughly €35,000 a month in overtime, purely to keep pace with volume.</span>
-            </li>
-            <li>
-              <svg class="fx-checklist__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8"/></svg>
-              <span data-i18n="c1.b4">Mistyped VAT and IBAN fields blocked payments.</span>
-            </li>
-          </ul>
+          <figure class="cs-quote">
+            <blockquote>
+              <p data-i18n="c1.quote">Farvex rebuilt our back office. Work that took eight full-time staff two days to clear is now posted to Exact Online before the ship has finished docking.</p>
+            </blockquote>
+            <figcaption>
+              <strong>Jan-Willem de Boer</strong>
+              <span data-i18n="c1.role">VP of Operations, EuroFreight Logistics B.V.</span>
+            </figcaption>
+          </figure>
         </div>
 
-        <div class="fx-compare__col fx-compare__col--good">
-          <h3 class="fx-compare__title" data-i18n="c1.afterT">After · running on Farvex</h3>
-          <ul class="fx-checklist fx-checklist--good">
-            <li>
-              <svg class="fx-checklist__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10.5l3.5 3.5L15 7"/></svg>
-              <span data-i18n="c1.a1">Every bill is parsed and validated in 118 ms, day or night.</span>
-            </li>
-            <li>
-              <svg class="fx-checklist__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10.5l3.5 3.5L15 7"/></svg>
-              <span data-i18n="c1.a2">IBANs are checked against the Dutch bank checksum before anything is written.</span>
-            </li>
-            <li>
-              <svg class="fx-checklist__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10.5l3.5 3.5L15 7"/></svg>
-              <span data-i18n="c1.a3">Cleared bills arrive in Exact Online on their own, with a full audit trail.</span>
-            </li>
-            <li>
-              <svg class="fx-checklist__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10.5l3.5 3.5L15 7"/></svg>
-              <span data-i18n="c1.a4">Staff see only the exceptions the system could not settle.</span>
-            </li>
-          </ul>
+        <div class="fx-field cs-facts">
+          <dl class="fx-figures">
+            <div>
+              <dt data-i18n="c1.m1">Median parse and check</dt>
+              <dd data-count-to="118">118 ms</dd>
+            </div>
+            <div>
+              <dt data-i18n="c1.m2">Field-level accuracy</dt>
+              <dd data-count-to="99.98" data-count-decimals="2">99.98%</dd>
+            </div>
+            <div>
+              <dt data-i18n="c1.m3">Shipping bills a month</dt>
+              <dd data-i18n="c1.m3v">12,000</dd>
+            </div>
+            <div>
+              <dt data-i18n="c1.m4">Weeks to go live</dt>
+              <dd data-count-to="3">3</dd>
+            </div>
+          </dl>
         </div>
       </div>
-
-      <div class="fx-callout fx-mt-8">
-        <svg class="fx-callout__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M9 7H6a3 3 0 0 0-3 3v7h6v-7"/><path d="M21 7h-3a3 3 0 0 0-3 3v7h6v-7"/>
-        </svg>
-        <div>
-          <p data-i18n="c1.quote">Farvex rebuilt our back office. Work that took eight full-time staff two days to clear is now posted to Exact Online before the ship has finished docking.</p>
-          <p class="fx-small fx-mt-4"><strong>Jan-Willem de Boer</strong></p>
-          <p class="fx-small fx-dim" data-i18n="c1.role">VP of Operations, EuroFreight Logistics B.V.</p>
-        </div>
-      </div>
-
-      <p class="fx-mt-6">
-        <a href="book.html" class="fx-link">
-          <span data-i18n="cs.ctaScope">Ask us to scope something like this</span>
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
-        </a>
-      </p>
     </div>
   </section>
 
-  <!-- ==================== CASE 2 — NEXUS ==================== -->
-  <section class="fx-section" id="nexus">
-    <div class="fx-container">
-      <div class="fx-section-head">
-        <span class="fx-eyebrow" data-i18n="c2.eyebrow">Financial services · Amsterdam</span>
-        <h2 class="fx-h2" data-i18n="c2.h2">VAT reconciliation and IBAN checks across 400-plus client firms</h2>
-        <p class="fx-lead" data-i18n="c2.p">
-          Nexus Corporate Finance reconciles European VAT for more than 400 mid-market companies. Agents match every transaction, run Rabobank IBAN checks and flag whatever will not reconcile, so reviewers only ever see exceptions. There have been no audit penalties since go-live, and the firm passed its Dutch Central Bank audit.
-        </p>
-      </div>
+  <!-- ============================ CASE 1, THE SWAP: the paper half, the blue half ============================ -->
+  <div class="cs-split">
+    <div class="cs-half cs-half--before">
+      <h3 data-i18n="c1.beforeT">Before: typed by hand</h3>
+      <ul class="cs-list">
+        <li>
+          <svg class="cs-list__icon cs-list__icon--no" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+          <span data-i18n="c1.b1">Eight full-time staff spent two days clearing every batch of bills.</span>
+        </li>
+        <li>
+          <svg class="cs-list__icon cs-list__icon--no" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+          <span data-i18n="c1.b2">Invoices sat up to 48 hours before anyone opened them.</span>
+        </li>
+        <li>
+          <svg class="cs-list__icon cs-list__icon--no" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+          <span data-i18n="c1.b3">Roughly €35,000 a month in overtime, purely to keep pace with volume.</span>
+        </li>
+        <li>
+          <svg class="cs-list__icon cs-list__icon--no" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+          <span data-i18n="c1.b4">Mistyped VAT and IBAN fields blocked payments.</span>
+        </li>
+      </ul>
+    </div>
 
-      <div class="fx-grid fx-grid--4" data-reveal data-stagger>
-        <div class="fx-stat">
-          <span class="fx-stat__value" data-count-to="400">400+</span>
-          <span class="fx-stat__label" data-i18n="c2.m1">Client firms covered</span>
-        </div>
-        <div class="fx-stat">
-          <span class="fx-stat__value" data-count-to="100">100%</span>
-          <span class="fx-stat__label" data-i18n="c2.m2">Data held in the EU</span>
-        </div>
-        <div class="fx-stat">
-          <span class="fx-stat__value">&lt;140 ms</span>
-          <span class="fx-stat__label" data-i18n="c2.m3">Mean API response</span>
-        </div>
-        <div class="fx-stat">
-          <span class="fx-stat__value" data-count-to="0">0</span>
-          <span class="fx-stat__label" data-i18n="c2.m4">Penalties since go-live</span>
-        </div>
-      </div>
+    <div class="cs-half cs-half--after fx-field">
+      <h3 data-i18n="c1.afterT">After: running on Farvex</h3>
+      <ul class="cs-list">
+        <li>
+          <svg class="cs-list__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4L16 6"/></svg>
+          <span data-i18n="c1.a1">Every bill is parsed and validated in 118 ms, day or night.</span>
+        </li>
+        <li>
+          <svg class="cs-list__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4L16 6"/></svg>
+          <span data-i18n="c1.a2">IBANs are checked against the Dutch bank checksum before anything is written.</span>
+        </li>
+        <li>
+          <svg class="cs-list__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4L16 6"/></svg>
+          <span data-i18n="c1.a3">Cleared bills arrive in Exact Online on their own, with a full audit trail.</span>
+        </li>
+        <li>
+          <svg class="cs-list__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4L16 6"/></svg>
+          <span data-i18n="c1.a4">Staff see only the exceptions the system could not settle.</span>
+        </li>
+      </ul>
+      <a href="book.html" class="fx-btn fx-btn--secondary cs-half__cta"><span data-i18n="cs.ctaScope">Ask us to scope something like this</span></a>
+    </div>
+  </div>
 
-      <ol class="fx-steps fx-steps--connected fx-measure fx-mt-8" data-reveal>
-        <li class="fx-step">
-          <span class="fx-step__num">1</span>
-          <div>
-            <h3 class="fx-step__title" data-i18n="c2.s1t">Transactions land</h3>
-            <p class="fx-step__text" data-i18n="c2.s1d">Ledger exports and bank statements arrive through the API from each client's accounting system.</p>
-          </div>
-        </li>
-        <li class="fx-step">
-          <span class="fx-step__num">2</span>
-          <div>
-            <h3 class="fx-step__title" data-i18n="c2.s2t">VAT rules run</h3>
-            <p class="fx-step__text" data-i18n="c2.s2d">Every line is matched against the European VAT rates and reverse-charge rules that apply to that client.</p>
-          </div>
-        </li>
-        <li class="fx-step">
-          <span class="fx-step__num">3</span>
-          <div>
-            <h3 class="fx-step__title" data-i18n="c2.s3t">IBAN checked</h3>
-            <p class="fx-step__text" data-i18n="c2.s3d">Counterparty IBANs are validated against the Rabobank check and the Dutch checksum before anything is approved.</p>
-          </div>
-        </li>
-        <li class="fx-step">
-          <span class="fx-step__num">4</span>
-          <div>
-            <h3 class="fx-step__title" data-i18n="c2.s4t">Exceptions raised</h3>
-            <p class="fx-step__text" data-i18n="c2.s4d">Anything that will not reconcile goes to a reviewer with the reason attached. The rest posts and is logged for the audit trail.</p>
-          </div>
-        </li>
-      </ol>
-
-      <div class="fx-callout fx-mt-8">
-        <svg class="fx-callout__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M9 7H6a3 3 0 0 0-3 3v7h6v-7"/><path d="M21 7h-3a3 3 0 0 0-3 3v7h6v-7"/>
-        </svg>
-        <div>
-          <p data-i18n="c2.quote">The compliance guarantees, and the fact that nothing leaves the EU, are what carried us through the Dutch Central Bank audit. Enterprise grade without the trade-offs.</p>
-          <p class="fx-small fx-mt-4"><strong>Marloes van der Meer</strong></p>
-          <p class="fx-small fx-dim" data-i18n="c2.role">Chief Risk Officer, Nexus Corporate Finance</p>
+  <!-- ============================ CASE 2: Nexus ============================ -->
+  <section class="cs-case2" id="nexus" aria-labelledby="c2Title">
+    <div class="fx-section cs-case2__head">
+      <div class="fx-container">
+        <div class="fx-section-head fx-section-head--split cs-case2__intro">
+          <h2 id="c2Title" data-i18n="c2.h2">VAT reconciliation and IBAN checks across 400-plus client firms</h2>
+          <p class="cs-lead" data-i18n="c2.p">Nexus Corporate Finance reconciles European VAT for more than 400 mid-market companies. Agents match every transaction, run Rabobank IBAN checks and flag whatever will not reconcile, so reviewers only ever see exceptions. There have been no audit penalties since go-live, and the firm passed its Dutch Central Bank audit.</p>
         </div>
       </div>
+    </div>
 
-      <p class="fx-mt-6">
-        <a href="book.html" class="fx-link">
-          <span data-i18n="cs.ctaScope">Ask us to scope something like this</span>
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
-        </a>
-      </p>
+    <div class="fx-field cs-run">
+      <div class="fx-container cs-run__grid">
+        <dl class="cs-run__metrics">
+          <div>
+            <dt data-i18n="c2.m1">Client firms covered</dt>
+            <dd data-count-to="400">400+</dd>
+          </div>
+          <div>
+            <dt data-i18n="c2.m2">Data held in the EU</dt>
+            <dd data-count-to="100">100%</dd>
+          </div>
+          <div>
+            <dt data-i18n="c2.m3">Mean API response</dt>
+            <dd>&lt;140 ms</dd>
+          </div>
+          <div>
+            <dt data-i18n="c2.m4">Penalties since go-live</dt>
+            <dd data-count-to="0">0</dd>
+          </div>
+        </dl>
+
+        <ol class="fx-steps cs-run__steps">
+          <li>
+            <div>
+              <h3 data-i18n="c2.s1t">Transactions land</h3>
+              <p data-i18n="c2.s1d">Ledger exports and bank statements arrive through the API from each client’s accounting system.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3 data-i18n="c2.s2t">VAT rules run</h3>
+              <p data-i18n="c2.s2d">Every line is matched against the European VAT rates and reverse-charge rules that apply to that client.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3 data-i18n="c2.s3t">IBAN checked</h3>
+              <p data-i18n="c2.s3d">Counterparty IBANs are validated against the Rabobank check and the Dutch checksum before anything is approved.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3 data-i18n="c2.s4t">Exceptions raised</h3>
+              <p data-i18n="c2.s4d">Anything that will not reconcile goes to a reviewer with the reason attached. The rest posts and is logged for the audit trail.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="fx-section cs-voice">
+      <div class="fx-container cs-voice__grid">
+        <figure class="cs-quote cs-quote--wide">
+          <blockquote>
+            <p data-i18n="c2.quote">The compliance guarantees, and the fact that nothing leaves the EU, are what carried us through the Dutch Central Bank audit. Enterprise grade without the trade-offs.</p>
+          </blockquote>
+          <figcaption>
+            <strong>Marloes van der Meer</strong>
+            <span data-i18n="c2.role">Chief Risk Officer, Nexus Corporate Finance</span>
+          </figcaption>
+        </figure>
+        <a href="book.html" class="fx-btn fx-btn--secondary"><span data-i18n="cs.ctaScope">Ask us to scope something like this</span></a>
+      </div>
     </div>
   </section>
 
-  <!-- ==================== COMMON THREAD ==================== -->
-  <section class="fx-section fx-section--alt" id="common-thread">
-    <div class="fx-container">
-      <div class="fx-section-head">
-        <span class="fx-eyebrow" data-i18n="com.eyebrow">What they share</span>
-        <h2 class="fx-h2" data-i18n="com.h2">Three decisions both deployments made</h2>
+  <!-- ============================ WHAT BOTH CHOSE ============================ -->
+  <section class="fx-section fx-section--alt cs-common" id="common-thread" aria-labelledby="comTitle">
+    <div class="fx-container cs-common__grid">
+      <div class="cs-common__head">
+        <h2 id="comTitle" data-i18n="com.h2">Three decisions both deployments made</h2>
         <p class="fx-lead" data-i18n="com.sub">Different sectors, identical choices where it counted.</p>
       </div>
 
-      <div class="fx-grid fx-grid--3" data-reveal data-stagger>
-        <div class="fx-card" data-reveal>
-          <span class="fx-card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 0 1 0 10h-2"/><path d="M8 12h8"/>
-            </svg>
-          </span>
-          <h3 class="fx-card__title" data-i18n="com.c1t">It writes into the system you already use</h3>
-          <p class="fx-card__text" data-i18n="com.c1d">Exact Online at EuroFreight, the client ledgers at Nexus. Nobody had to learn a new interface.</p>
-        </div>
-
-        <div class="fx-card" data-reveal>
-          <span class="fx-card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M9.5 12l1.8 1.8 3.4-3.4"/>
-            </svg>
-          </span>
-          <h3 class="fx-card__title" data-i18n="com.c2t">Nothing is written until it has been checked</h3>
-          <p class="fx-card__text" data-i18n="com.c2d">IBAN checksums, VAT rules and totals are validated first. A record that fails goes to a person, not into the ledger.</p>
-        </div>
-
-        <div class="fx-card" data-reveal>
-          <span class="fx-card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/>
-            </svg>
-          </span>
-          <h3 class="fx-card__title" data-i18n="com.c3t">The data never leaves the EU</h3>
-          <p class="fx-card__text" data-i18n="com.c3d">Both run on EU infrastructure with no third-country transfer, which is what made the audits uneventful.</p>
-        </div>
-      </div>
+      <ul class="cs-common__list">
+        <li>
+          <h3 data-i18n="com.c1t">It writes into the system you already use</h3>
+          <p data-i18n="com.c1d">Exact Online at EuroFreight, the client ledgers at Nexus. Nobody had to learn a new interface.</p>
+        </li>
+        <li>
+          <h3 data-i18n="com.c2t">Nothing is written until it has been checked</h3>
+          <p data-i18n="com.c2d">IBAN checksums, VAT rules and totals are validated first. A record that fails goes to a person, not into the ledger.</p>
+        </li>
+        <li>
+          <h3 data-i18n="com.c3t">The data never leaves the EU</h3>
+          <p data-i18n="com.c3d">Both run on EU infrastructure with no third-country transfer, which is what made the audits uneventful.</p>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <!-- ==================== CTA ==================== -->
-  <section class="fx-section fx-section--tint">
-    <div class="fx-container">
-      <div class="fx-section-head fx-section-head--center" style="margin-bottom:0">
-        <h2 class="fx-h2" data-i18n="cta.h2">Want figures like these for your own process?</h2>
+  <!-- ============================ CLOSE: the last blue field ============================ -->
+  <section class="fx-section fx-section--field cs-close" aria-labelledby="ctaTitle">
+    <div class="fx-container cs-close__grid">
+      <h2 id="ctaTitle" data-i18n="cta.h2">Want figures like these for your own process?</h2>
+      <div class="cs-close__side">
         <p class="fx-lead" data-i18n="cta.sub">Forty-five minutes: we take one workflow, work out what it costs you today, and tell you straight whether automating it pays back.</p>
-        <div class="fx-btn-group fx-row--center fx-mt-4">
+        <div class="fx-btn-group">
           <a href="book.html" class="fx-btn fx-btn--primary fx-btn--lg" data-i18n="cta.btn">Request a briefing</a>
           <a href="solutions.html" class="fx-btn fx-btn--secondary fx-btn--lg" data-i18n="cta.btn2">See what we ship</a>
         </div>
@@ -461,13 +414,22 @@
 
 </main>
 
-<!-- ============================ FOOTER ============================ -->
+
+<!-- ============================ FOOTER: the contact sheet ============================ -->
 <footer class="fx-footer">
   <div class="fx-container">
+    <div class="fx-footer__top">
+      <div class="fx-footer__reach">
+        <a href="mailto:farvexai@gmail.com">farvexai@gmail.com</a>
+        <a href="tel:+31639760295">+31 6 39760295</a>
+      </div>
+      <p class="fx-footer__about" data-i18n="footer.desc">Enterprise AI systems engineering: document parsing, workflow automation and agents built for European operations.</p>
+    </div>
+
     <div class="fx-footer__grid">
       <div>
-        <a href="index.html" class="fx-brand">
-          <svg class="fx-brand__mark" viewBox="0 0 600 600" role="img" aria-label="Farvex AI">
+        <a href="index.html" class="fx-footer__brand" aria-label="Farvex AI, home">
+          <svg viewBox="0 0 600 600" aria-hidden="true">
             <rect class="fx-mark-body" x="133.6" y="108" width="70.4" height="384"/>
             <rect class="fx-mark-body" x="133.6" y="108" width="152" height="62.4"/>
             <rect class="fx-mark-body" x="133.6" y="269.28" width="136" height="62.4"/>
@@ -477,9 +439,7 @@
           </svg>
           <span>Farvex<span class="fx-brand__dot">.ai</span></span>
         </a>
-        <p class="fx-footer__about fx-mt-4" data-i18n="footer.desc">
-          Enterprise AI systems engineering — document parsing, workflow automation and agents built for European operations.
-        </p>
+        <p class="fx-mt-4">Vlaardingen, Netherlands</p>
       </div>
 
       <div>
@@ -506,15 +466,14 @@
 
       <div>
         <h2 data-i18n="footer.col3">Details</h2>
-        <p class="fx-small fx-dim">KvK 89412084</p>
-        <p class="fx-small fx-dim">BTW NL864982103B01</p>
-        <p class="fx-small fx-dim">Vlaardingen, Netherlands</p>
-        <p class="fx-small fx-mt-4"><a href="mailto:farvexai@gmail.com">farvexai@gmail.com</a></p>
-        <p class="fx-small"><a href="tel:+31639760295">+31 6 39760295</a></p>
+        <p>KvK 89412084</p>
+        <p>btw NL864982103B01</p>
       </div>
     </div>
+  </div>
 
-    <div class="fx-footer__bottom">
+  <div class="fx-footer__bottom">
+    <div class="fx-container fx-footer__bottom-inner">
       <span>© <span data-year>2026</span> Farvex AI. <span data-i18n="footer.rights">All rights reserved.</span></span>
       <div class="fx-footer__legal">
         <a href="privacy.html" data-i18n="footer.privacy">Privacy</a>
@@ -534,11 +493,10 @@
   </p>
   <div class="fx-row">
     <button type="button" class="fx-btn fx-btn--primary fx-btn--sm" data-consent-choice="all" data-i18n="ck.popAccept">Accept</button>
-    <button type="button" class="fx-btn fx-btn--quiet fx-btn--sm" data-consent-choice="essential" data-i18n="ck.popEssential">Essential only</button>
+    <button type="button" class="fx-btn fx-btn--secondary fx-btn--sm" data-consent-choice="essential" data-i18n="ck.popEssential">Essential only</button>
     <a href="cookies.html" class="fx-small" data-i18n="ck.popManage">Details</a>
   </div>
 </div>
-
 
 <script>
 /* ---------------------------------------------------------------------------
@@ -555,8 +513,7 @@ window.FARVEX_I18N = {
     "nav.contact": "Contact",
     "nav.checklist": "Pre-deployment checklist",
     "nav.cta": "Request a briefing",
-
-    "footer.desc": "Enterprise AI systems engineering — document parsing, workflow automation and agents built for European operations.",
+    "footer.desc": "Enterprise AI systems engineering: document parsing, workflow automation and agents built for European operations.",
     "footer.col1": "Solutions",
     "footer.col2": "Company",
     "footer.col3": "Details",
@@ -575,18 +532,15 @@ window.FARVEX_I18N = {
     "footer.terms": "Terms",
     "footer.cookies": "Cookies",
     "footer.admin": "Admin",
-
     "ck.popTitle": "Cookies",
     "ck.popText": "Your theme and language choice are kept on your own device. No advertising or profiling trackers.",
     "ck.popAccept": "Accept",
     "ck.popEssential": "Essential only",
     "ck.popManage": "Details",
-
-    "cs.badge": "Measured outcomes",
     "cs.h1": "Two deployments, measured",
-    "cs.sub": "Two European operators, with the numbers from before and after. Freight and customs clearance in Rotterdam, VAT reconciliation in Amsterdam.",
-    "cs.jump1": "Rotterdam · freight and customs",
-    "cs.jump2": "Amsterdam · VAT reconciliation",
+    "cs.sub": "Freight and customs in Rotterdam, VAT reconciliation in Amsterdam, before and after.",
+    "cs.jump1": "Rotterdam",
+    "cs.jump2": "Amsterdam",
     "cs.t1": "Cut from document handling",
     "cs.t2v": "€420,000",
     "cs.t2": "Labour cost recovered each year",
@@ -594,14 +548,12 @@ window.FARVEX_I18N = {
     "cs.t3": "Hours handed back per year",
     "cs.t4": "Audit penalties incurred",
     "cs.ctaScope": "Ask us to scope something like this",
-
-    "eng.eyebrow": "Side by side",
     "eng.h2": "The two engagements, compared",
     "eng.sub": "Every figure below comes from production traffic, not a pilot.",
     "eng.caption": "Sector, volume, before and after, and data location for both deployments",
-    "eng.th1": "Measure",
-    "eng.th2": "EuroFreight · Rotterdam",
-    "eng.th3": "Nexus · Amsterdam",
+    "eng.th1": "Deployment",
+    "eng.th2": "EuroFreight",
+    "eng.th3": "Nexus",
     "eng.r1a": "Sector",
     "eng.r1b": "Logistics and freight",
     "eng.r1c": "Financial services",
@@ -617,8 +569,6 @@ window.FARVEX_I18N = {
     "eng.r5a": "Where the data sits",
     "eng.r5b": "A dedicated EU region",
     "eng.r5c": "EU only, no third-country transfer",
-
-    "c1.eyebrow": "Logistics and freight · Rotterdam",
     "c1.h2": "Customs paperwork cleared and booked without anyone retyping it",
     "c1.p": "EuroFreight Logistics B.V. moves 12,000 international shipping bills a month. Every one used to be typed in by hand, so invoices waited up to 48 hours in a queue and the team burned roughly €35,000 a month in overtime. Farvex now parses and validates each bill in 118 ms and writes it straight into Exact Online.",
     "c1.m1": "Median parse and check",
@@ -626,20 +576,18 @@ window.FARVEX_I18N = {
     "c1.m3v": "12,000",
     "c1.m3": "Shipping bills a month",
     "c1.m4": "Weeks to go live",
-    "c1.beforeT": "Before · typed by hand",
+    "c1.beforeT": "Before: typed by hand",
     "c1.b1": "Eight full-time staff spent two days clearing every batch of bills.",
     "c1.b2": "Invoices sat up to 48 hours before anyone opened them.",
     "c1.b3": "Roughly €35,000 a month in overtime, purely to keep pace with volume.",
     "c1.b4": "Mistyped VAT and IBAN fields blocked payments.",
-    "c1.afterT": "After · running on Farvex",
+    "c1.afterT": "After: running on Farvex",
     "c1.a1": "Every bill is parsed and validated in 118 ms, day or night.",
     "c1.a2": "IBANs are checked against the Dutch bank checksum before anything is written.",
     "c1.a3": "Cleared bills arrive in Exact Online on their own, with a full audit trail.",
     "c1.a4": "Staff see only the exceptions the system could not settle.",
     "c1.quote": "Farvex rebuilt our back office. Work that took eight full-time staff two days to clear is now posted to Exact Online before the ship has finished docking.",
     "c1.role": "VP of Operations, EuroFreight Logistics B.V.",
-
-    "c2.eyebrow": "Financial services · Amsterdam",
     "c2.h2": "VAT reconciliation and IBAN checks across 400-plus client firms",
     "c2.p": "Nexus Corporate Finance reconciles European VAT for more than 400 mid-market companies. Agents match every transaction, run Rabobank IBAN checks and flag whatever will not reconcile, so reviewers only ever see exceptions. There have been no audit penalties since go-live, and the firm passed its Dutch Central Bank audit.",
     "c2.m1": "Client firms covered",
@@ -647,7 +595,7 @@ window.FARVEX_I18N = {
     "c2.m3": "Mean API response",
     "c2.m4": "Penalties since go-live",
     "c2.s1t": "Transactions land",
-    "c2.s1d": "Ledger exports and bank statements arrive through the API from each client's accounting system.",
+    "c2.s1d": "Ledger exports and bank statements arrive through the API from each client’s accounting system.",
     "c2.s2t": "VAT rules run",
     "c2.s2d": "Every line is matched against the European VAT rates and reverse-charge rules that apply to that client.",
     "c2.s3t": "IBAN checked",
@@ -656,8 +604,6 @@ window.FARVEX_I18N = {
     "c2.s4d": "Anything that will not reconcile goes to a reviewer with the reason attached. The rest posts and is logged for the audit trail.",
     "c2.quote": "The compliance guarantees, and the fact that nothing leaves the EU, are what carried us through the Dutch Central Bank audit. Enterprise grade without the trade-offs.",
     "c2.role": "Chief Risk Officer, Nexus Corporate Finance",
-
-    "com.eyebrow": "What they share",
     "com.h2": "Three decisions both deployments made",
     "com.sub": "Different sectors, identical choices where it counted.",
     "com.c1t": "It writes into the system you already use",
@@ -666,7 +612,6 @@ window.FARVEX_I18N = {
     "com.c2d": "IBAN checksums, VAT rules and totals are validated first. A record that fails goes to a person, not into the ledger.",
     "com.c3t": "The data never leaves the EU",
     "com.c3d": "Both run on EU infrastructure with no third-country transfer, which is what made the audits uneventful.",
-
     "cta.h2": "Want figures like these for your own process?",
     "cta.sub": "Forty-five minutes: we take one workflow, work out what it costs you today, and tell you straight whether automating it pays back.",
     "cta.btn": "Request a briefing",
@@ -681,8 +626,7 @@ window.FARVEX_I18N = {
     "nav.contact": "Contact",
     "nav.checklist": "Checklist voor livegang",
     "nav.cta": "Vraag een gesprek aan",
-
-    "footer.desc": "Enterprise AI-systeembouw — documentherkenning, workflow-automatisering en agents gebouwd voor Europese operaties.",
+    "footer.desc": "Enterprise AI-systeembouw: documentherkenning, workflow-automatisering en agents gebouwd voor Europese operaties.",
     "footer.col1": "Oplossingen",
     "footer.col2": "Bedrijf",
     "footer.col3": "Gegevens",
@@ -701,18 +645,15 @@ window.FARVEX_I18N = {
     "footer.terms": "Voorwaarden",
     "footer.cookies": "Cookies",
     "footer.admin": "Beheer",
-
     "ck.popTitle": "Cookies",
     "ck.popText": "Uw thema- en taalkeuze blijven op uw eigen apparaat staan. Geen advertentie- of profileringstrackers.",
     "ck.popAccept": "Accepteren",
     "ck.popEssential": "Alleen noodzakelijk",
     "ck.popManage": "Details",
-
-    "cs.badge": "Gemeten resultaten",
     "cs.h1": "Twee implementaties, gemeten",
-    "cs.sub": "Twee Europese bedrijven, met de cijfers van voor en na. Vracht- en douaneafhandeling in Rotterdam, btw-afstemming in Amsterdam.",
-    "cs.jump1": "Rotterdam · vracht en douane",
-    "cs.jump2": "Amsterdam · btw-afstemming",
+    "cs.sub": "Vracht en douane in Rotterdam, btw-afstemming in Amsterdam, voor en na.",
+    "cs.jump1": "Rotterdam",
+    "cs.jump2": "Amsterdam",
     "cs.t1": "Minder tijd aan documenten",
     "cs.t2v": "€420.000",
     "cs.t2": "Jaarlijks teruggewonnen loonkosten",
@@ -720,14 +661,12 @@ window.FARVEX_I18N = {
     "cs.t3": "Teruggegeven uren per jaar",
     "cs.t4": "Opgelopen auditboetes",
     "cs.ctaScope": "Vraag ons zoiets uit te werken",
-
-    "eng.eyebrow": "Naast elkaar",
     "eng.h2": "De twee trajecten, vergeleken",
     "eng.sub": "Elk cijfer hieronder komt uit productieverkeer, niet uit een pilot.",
     "eng.caption": "Sector, volume, voor en na, en waar de gegevens staan voor beide implementaties",
-    "eng.th1": "Maatstaf",
-    "eng.th2": "EuroFreight · Rotterdam",
-    "eng.th3": "Nexus · Amsterdam",
+    "eng.th1": "Implementatie",
+    "eng.th2": "EuroFreight",
+    "eng.th3": "Nexus",
     "eng.r1a": "Sector",
     "eng.r1b": "Logistiek en vracht",
     "eng.r1c": "Financiële dienstverlening",
@@ -743,29 +682,25 @@ window.FARVEX_I18N = {
     "eng.r5a": "Waar de gegevens staan",
     "eng.r5b": "Een eigen EU-regio",
     "eng.r5c": "Alleen EU, geen doorgifte naar derde landen",
-
-    "c1.eyebrow": "Logistiek en vracht · Rotterdam",
     "c1.h2": "Douanepapieren afgehandeld en geboekt zonder dat iemand overtypt",
-    "c1.p": "EuroFreight Logistics B.V. verwerkt 12.000 internationale vrachtbrieven per maand. Elke brief werd met de hand ingetypt, waardoor facturen tot 48 uur in een wachtrij stonden en het team maandelijks zo'n €35.000 aan overwerk kwijt was. Farvex leest en controleert nu elke brief in 118 ms en schrijft die direct in Exact Online.",
+    "c1.p": "EuroFreight Logistics B.V. verwerkt 12.000 internationale vrachtbrieven per maand. Elke brief werd met de hand ingetypt, waardoor facturen tot 48 uur in een wachtrij stonden en het team maandelijks zo’n €35.000 aan overwerk kwijt was. Farvex leest en controleert nu elke brief in 118 ms en schrijft die direct in Exact Online.",
     "c1.m1": "Mediaan lezen en controleren",
     "c1.m2": "Nauwkeurigheid per veld",
     "c1.m3v": "12.000",
     "c1.m3": "Vrachtbrieven per maand",
     "c1.m4": "Weken tot livegang",
-    "c1.beforeT": "Voor · met de hand ingetypt",
+    "c1.beforeT": "Voor: met de hand ingetypt",
     "c1.b1": "Acht medewerkers waren twee dagen bezig met elke batch brieven.",
     "c1.b2": "Facturen bleven tot 48 uur liggen voordat iemand ze opende.",
     "c1.b3": "Ongeveer €35.000 per maand aan overwerk, alleen om het volume bij te houden.",
     "c1.b4": "Verkeerd getypte btw- en IBAN-velden blokkeerden betalingen.",
-    "c1.afterT": "Na · met Farvex",
+    "c1.afterT": "Na: met Farvex",
     "c1.a1": "Elke brief wordt in 118 ms gelezen en gecontroleerd, dag en nacht.",
-    "c1.a2": "IBAN's worden tegen de Nederlandse bankchecksum gecontroleerd voordat er iets wordt weggeschreven.",
+    "c1.a2": "IBAN’s worden tegen de Nederlandse bankchecksum gecontroleerd voordat er iets wordt weggeschreven.",
     "c1.a3": "Afgehandelde brieven komen zelf in Exact Online terecht, met een volledig audit trail.",
     "c1.a4": "Medewerkers zien alleen de uitzonderingen die het systeem niet kon oplossen.",
     "c1.quote": "Farvex heeft onze backoffice opnieuw opgebouwd. Werk waar acht medewerkers twee dagen over deden, staat nu in Exact Online voordat het schip is aangemeerd.",
     "c1.role": "VP of Operations, EuroFreight Logistics B.V.",
-
-    "c2.eyebrow": "Financiële dienstverlening · Amsterdam",
     "c2.h2": "Btw-afstemming en IBAN-controles voor ruim 400 klantbedrijven",
     "c2.p": "Nexus Corporate Finance stemt Europese btw af voor meer dan 400 middelgrote bedrijven. Agents matchen elke transactie, voeren Rabobank-IBAN-controles uit en markeren alles wat niet klopt, zodat beoordelaars alleen uitzonderingen zien. Sinds de livegang zijn er geen auditboetes geweest en is de audit van De Nederlandsche Bank doorstaan.",
     "c2.m1": "Klantbedrijven bediend",
@@ -777,13 +712,11 @@ window.FARVEX_I18N = {
     "c2.s2t": "Btw-regels lopen",
     "c2.s2d": "Elke regel wordt getoetst aan de Europese btw-tarieven en verleggingsregels die voor die klant gelden.",
     "c2.s3t": "IBAN gecontroleerd",
-    "c2.s3d": "IBAN's van tegenpartijen worden tegen de Rabobank-controle en de Nederlandse checksum gevalideerd voordat er iets wordt goedgekeurd.",
+    "c2.s3d": "IBAN’s van tegenpartijen worden tegen de Rabobank-controle en de Nederlandse checksum gevalideerd voordat er iets wordt goedgekeurd.",
     "c2.s4t": "Uitzonderingen gemeld",
     "c2.s4d": "Alles wat niet klopt gaat met de reden erbij naar een beoordelaar. De rest wordt geboekt en vastgelegd voor het audit trail.",
     "c2.quote": "De compliance-garanties, en het feit dat er niets de EU verlaat, hebben ons door de audit van De Nederlandsche Bank geholpen. Enterprise-niveau zonder concessies.",
     "c2.role": "Chief Risk Officer, Nexus Corporate Finance",
-
-    "com.eyebrow": "Wat ze delen",
     "com.h2": "Drie keuzes die beide implementaties maakten",
     "com.sub": "Andere sectoren, dezelfde keuzes waar het op aankwam.",
     "com.c1t": "Het schrijft in het systeem dat u al gebruikt",
@@ -792,7 +725,6 @@ window.FARVEX_I18N = {
     "com.c2d": "IBAN-checksums, btw-regels en totalen worden eerst gevalideerd. Een record dat afvalt gaat naar een mens, niet naar het grootboek.",
     "com.c3t": "De gegevens verlaten de EU nooit",
     "com.c3d": "Beide draaien op EU-infrastructuur zonder doorgifte naar derde landen, en daardoor verliepen de audits zonder problemen.",
-
     "cta.h2": "Wilt u zulke cijfers voor uw eigen proces?",
     "cta.sub": "Vijfenveertig minuten: we pakken één proces, rekenen uit wat het u vandaag kost en zeggen eerlijk of automatiseren zich terugbetaalt.",
     "cta.btn": "Vraag een gesprek aan",

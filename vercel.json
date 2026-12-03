@@ -1,31 +1,16 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": false,
+  "cleanUrls": true,
   "trailingSlash": false,
-  "redirects": [
-    {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "farvexai.vercel.app" }],
-      "destination": "https://www.farvexai.com/:path*",
-      "permanent": true
-    },
-    { "source": "/index", "destination": "/", "permanent": true },
-    { "source": "/solutions", "destination": "/solutions.html", "permanent": true },
-    { "source": "/case-studies", "destination": "/case-studies.html", "permanent": true },
-    { "source": "/architecture", "destination": "/architecture.html", "permanent": true },
-    { "source": "/security", "destination": "/security.html", "permanent": true },
-    { "source": "/pre-deployment-checklist", "destination": "/pre-deployment-checklist.html", "permanent": true },
-    { "source": "/book", "destination": "/book.html", "permanent": true },
-    { "source": "/contact", "destination": "/contact.html", "permanent": true },
-    { "source": "/privacy", "destination": "/privacy.html", "permanent": true },
-    { "source": "/terms", "destination": "/terms.html", "permanent": true },
-    { "source": "/cookies", "destination": "/cookies.html", "permanent": true },
-    { "source": "/glossary", "destination": "/glossary.html", "permanent": true },
-    { "source": "/invoice-cost-calculator", "destination": "/invoice-cost-calculator.html", "permanent": true },
-    { "source": "/dashboard", "destination": "/dashboard.html", "permanent": true }
-  ],
   "rewrites": [
-    { "source": "/favicon.ico", "destination": "/farvex-logo-kit/app-icon/farvex-icon-48.png" }
+    {
+      "source": "/favicon.ico",
+      "destination": "/farvex-logo-kit/app-icon/farvex-icon-48.png"
+    },
+    {
+      "source": "/((?!api/|assets/|farvex-logo-kit/|\\.well-known/|robots\\.txt|sitemap\\.xml).*)",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
     {
@@ -62,6 +47,19 @@
       ]
     },
     {
+      "source": "/dashboard",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive, nosnippet"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store, no-cache, must-revalidate, proxy-revalidate"
+        }
+      ]
+    },
+    {
       "source": "/dashboard.html",
       "headers": [
         {
@@ -82,6 +80,19 @@
           "value": "no-store, no-cache, must-revalidate"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "farvexai.vercel.app"
+        }
+      ],
+      "destination": "https://www.farvexai.com/:path*",
+      "permanent": true
     }
   ]
 }

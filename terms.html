@@ -3,41 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Terms of service — Farvex AI</title>
+<title>Terms of service | Farvex AI</title>
 <meta name="description" content="The general terms and conditions for Farvex AI engagements: scope, delivery phases, intellectual property, service levels and Dutch governing law.">
 <meta name="keywords" content="Farvex AI terms, general terms and conditions, algemene voorwaarden, B2B software agreement, SLA, Dutch law">
 <meta name="author" content="Farvex AI">
-<link rel="canonical" href="https://www.farvexai.com/terms.html">
+<link rel="canonical" href="https://farvex.ai/terms.html">
 
 <!-- Open Graph / Social Sharing -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://www.farvexai.com/terms.html">
-<meta property="og:title" content="Terms of service — Farvex AI">
+<meta property="og:url" content="https://farvex.ai/terms.html">
+<meta property="og:title" content="Terms of service | Farvex AI">
 <meta property="og:description" content="Scope, delivery phases, intellectual property, service levels and Dutch governing law for Farvex AI engagements.">
-<meta property="og:image" content="https://www.farvexai.com/farvex-logo-kit/social/farvex-og-1200x630.png">
+<meta property="og:image" content="https://farvex.ai/farvex-logo-kit/social/farvex-og-1200x630.png">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Terms of service — Farvex AI">
+<meta name="twitter:title" content="Terms of service | Farvex AI">
 <meta name="twitter:description" content="The general terms and conditions that apply to Farvex AI quotes, SLAs and engineering contracts.">
-<meta name="twitter:image" content="https://www.farvexai.com/farvex-logo-kit/social/farvex-og-1200x630.png">
+<meta name="twitter:image" content="https://farvex.ai/farvex-logo-kit/social/farvex-og-1200x630.png">
 
 <link rel="icon" type="image/svg+xml" href="assets/farvex-mark.svg">
-<link rel="icon" type="image/png" sizes="48x48" href="farvex-logo-kit/app-icon/farvex-icon-48.png">
-<link rel="apple-touch-icon" href="farvex-logo-kit/app-icon/farvex-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/farvex.css">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&family=Red+Hat+Mono:wght@400;500&family=Rethink+Sans:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site/site.css">
+<link rel="stylesheet" href="assets/pages/legal.css">
 
-<!-- Set the theme before first paint so there is no flash. -->
+<!-- Set the theme before first paint so there is no flash; mark that scripting runs. -->
 <script>
 (function () {
+  document.documentElement.classList.add('js');
   try {
     var t = localStorage.getItem('farvex_theme_v2');
-    if (t !== 'light' && t !== 'dark') {
-      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
+    if (t !== 'light' && t !== 'dark') t = 'light';
     document.documentElement.setAttribute('data-theme', t);
   } catch (e) {
     document.documentElement.setAttribute('data-theme', 'light');
@@ -112,55 +110,33 @@
 
 <main id="main">
 
-  <!-- ============================ PAGE HEAD ============================ -->
-  <section class="fx-pagehead">
-    <div class="fx-container fx-container--narrow">
-      <div class="fx-pagehead__inner">
-        <span class="fx-eyebrow" data-i18n="terms.eyebrow">Legal</span>
-        <h1 class="fx-h1" data-i18n="terms.title">Terms of service</h1>
+  <!-- ============================ PAGE HEAD: the title on the paper ============================ -->
+  <section class="fx-pagehead lg-head" aria-labelledby="pageTitle">
+    <div class="fx-container fx-pagehead__inner">
+      <h1 id="pageTitle" data-i18n="terms.title">Terms of service</h1>
+      <div class="fx-pagehead__side">
         <p class="fx-lead" data-i18n="terms.sub">These General Terms and Conditions govern all commercial proposals, MVP deployments and production enterprise AI agreements with Farvex AI.</p>
-        <p class="fx-small fx-dim" data-i18n="terms.entity">Farvex AI, KvK 89412084, Vlaardingen, Netherlands</p>
-      </div>
-      <div class="fx-pagehead__art" data-parallax="0.04" aria-hidden="true">
-        <svg class="fx-art" viewBox="0 0 360 300" role="presentation" focusable="false">
-          <circle class="fx-art__halo fx-art__pulse" cx="180" cy="150" r="114"/>
-          <g class="fx-art__float">
-          <rect class="fx-art__panel" x="78" y="40" width="176" height="216" rx="14"/>
-          <rect class="fx-art__accent" x="102" y="70" width="52" height="8" rx="4"/>
-          <rect class="fx-art__line--soft" x="102" y="96" width="128" height="6" rx="3"/>
-          <rect class="fx-art__line--soft" x="102" y="112" width="112" height="6" rx="3"/>
-          <rect class="fx-art__line--soft" x="102" y="128" width="124" height="6" rx="3"/>
-          <rect class="fx-art__line--soft" x="102" y="152" width="128" height="6" rx="3"/>
-          <rect class="fx-art__line--soft" x="102" y="168" width="96" height="6" rx="3"/>
-          <path class="fx-art__wire fx-art__wire--live" d="M106 214c14-14 22 10 34-2s16-16 28-4 22 2 34-8"/>
-          <rect class="fx-art__line--soft" x="102" y="232" width="150" height="1.5"/>
-          </g>
-          <g class="fx-art__float fx-art__float--d2">
-          <circle class="fx-art__panel" cx="258" cy="216" r="34"/>
-          <circle class="fx-art__accent-soft" cx="258" cy="216" r="24"/>
-          <path class="fx-art__accent" d="M247 216l7 7 14-14 5 5-19 19-12-12z"/>
-          </g>
-        </svg>
+        <p class="lg-entity" data-i18n="terms.entity">Farvex AI, KvK 89412084, Vlaardingen, Netherlands</p>
       </div>
     </div>
   </section>
 
-  <!-- ============================ THE TERMS ============================ -->
-  <section class="fx-section">
-    <div class="fx-container fx-container--narrow">
+  <!-- ============================ THE CLAUSES: a numbered strip, then a ledger ============================ -->
+  <section class="lg-doc lg-doc--terms">
+    <div class="fx-container">
 
-      <nav class="fx-toc" aria-labelledby="tocHeading" data-reveal>
-        <h2 class="fx-h4" id="tocHeading" data-i18n="terms.toc">On this page</h2>
-        <ul class="fx-mt-4">
-          <li><a href="#applicability" data-i18n="terms.s1.t">Applicability and scope</a></li>
-          <li><a href="#delivery" data-i18n="terms.s2.t">Service delivery and pilot MVPs</a></li>
-          <li><a href="#ip" data-i18n="terms.s3.t">Intellectual property rights</a></li>
-          <li><a href="#sla" data-i18n="terms.s4.t">Service level agreement and uptime</a></li>
-          <li><a href="#governing-law" data-i18n="terms.s5.t">Governing law and dispute resolution</a></li>
-        </ul>
+      <nav class="lg-toc lg-toc--strip" aria-labelledby="tocHeading">
+        <h2 class="lg-toc__title" id="tocHeading" data-i18n="terms.toc">On this page</h2>
+        <ol class="lg-toc__list">
+          <li><a href="#applicability"><span class="lg-toc__label" data-i18n="terms.s1.t">Applicability and scope</span></a></li>
+          <li><a href="#delivery"><span class="lg-toc__label" data-i18n="terms.s2.t">Service delivery and pilot MVPs</span></a></li>
+          <li><a href="#ip"><span class="lg-toc__label" data-i18n="terms.s3.t">Intellectual property rights</span></a></li>
+          <li><a href="#sla"><span class="lg-toc__label" data-i18n="terms.s4.t">Service level agreement and uptime</span></a></li>
+          <li><a href="#governing-law"><span class="lg-toc__label" data-i18n="terms.s5.t">Governing law and dispute resolution</span></a></li>
+        </ol>
       </nav>
 
-      <div class="fx-prose fx-mt-8">
+      <article class="lg-prose lg-ledger">
 
         <h2 id="applicability" data-i18n="terms.s1.t">Applicability and scope</h2>
         <p data-i18n="terms.s1.p1">These General Terms and Conditions (Algemene Voorwaarden) apply to all quotes, service level agreements (SLAs) and engineering contracts provided by Farvex AI (registered with the Dutch Chamber of Commerce under KvK 89412084).</p>
@@ -182,39 +158,44 @@
         <p data-i18n="terms.s5.p1">All agreements and legal relationships are governed exclusively by the laws of The Netherlands.</p>
         <p data-i18n="terms.s5.p2">Any disputes arising from or in connection with Farvex AI services shall be submitted exclusively to the competent jurisdiction of the District Court of Rotterdam (Rechtbank Rotterdam).</p>
 
-        <div class="fx-callout fx-mt-8">
-          <svg class="fx-callout__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>
-          </svg>
-          <div>
-            <p data-i18n="terms.contact">Questions about these terms, or do you need a countersigned copy for your records? Email us and we will come back to you.</p>
-            <p class="fx-mt-4"><a href="mailto:farvexai@gmail.com">farvexai@gmail.com</a></p>
-          </div>
+        <div class="fx-callout lg-callout">
+          <p data-i18n="terms.contact">Questions about these terms, or do you need a countersigned copy for your records? Email us and we will come back to you.</p>
+          <p><a href="mailto:farvexai@gmail.com" class="fx-link">farvexai@gmail.com</a></p>
         </div>
 
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================ RELATED: the blue close ============================ -->
+  <section class="fx-section fx-section--field lg-close" aria-labelledby="relTitle">
+    <div class="fx-container lg-close__grid">
+      <h2 id="relTitle" class="lg-close__head" data-i18n="terms.related">Related pages</h2>
+      <div class="fx-btn-group lg-close__actions">
+        <a href="privacy.html" class="fx-btn fx-btn--secondary" data-i18n="terms.relPrivacy">Privacy statement</a>
+        <a href="cookies.html" class="fx-btn fx-btn--secondary" data-i18n="terms.relCookies">Cookie policy</a>
+        <a href="security.html" class="fx-btn fx-btn--secondary" data-i18n="terms.relSecurity">Security and data location</a>
       </div>
-
-      <hr class="fx-divider">
-
-      <h2 class="fx-h4" data-i18n="terms.related">Related pages</h2>
-      <div class="fx-row fx-mt-4">
-        <a href="privacy.html" class="fx-btn fx-btn--secondary fx-btn--sm" data-i18n="terms.relPrivacy">Privacy statement</a>
-        <a href="cookies.html" class="fx-btn fx-btn--secondary fx-btn--sm" data-i18n="terms.relCookies">Cookie policy</a>
-        <a href="security.html" class="fx-btn fx-btn--secondary fx-btn--sm" data-i18n="terms.relSecurity">Security and data location</a>
-      </div>
-
     </div>
   </section>
 
 </main>
 
-<!-- ============================ FOOTER ============================ -->
+<!-- ============================ FOOTER: the contact sheet ============================ -->
 <footer class="fx-footer">
   <div class="fx-container">
+    <div class="fx-footer__top">
+      <div class="fx-footer__reach">
+        <a href="mailto:farvexai@gmail.com">farvexai@gmail.com</a>
+        <a href="tel:+31639760295">+31 6 39760295</a>
+      </div>
+      <p class="fx-footer__about" data-i18n="footer.desc">Enterprise AI systems engineering: document parsing, workflow automation and agents built for European operations.</p>
+    </div>
+
     <div class="fx-footer__grid">
       <div>
-        <a href="index.html" class="fx-brand">
-          <svg class="fx-brand__mark" viewBox="0 0 600 600" role="img" aria-label="Farvex AI">
+        <a href="index.html" class="fx-footer__brand" aria-label="Farvex AI, home">
+          <svg viewBox="0 0 600 600" aria-hidden="true">
             <rect class="fx-mark-body" x="133.6" y="108" width="70.4" height="384"/>
             <rect class="fx-mark-body" x="133.6" y="108" width="152" height="62.4"/>
             <rect class="fx-mark-body" x="133.6" y="269.28" width="136" height="62.4"/>
@@ -224,9 +205,7 @@
           </svg>
           <span>Farvex<span class="fx-brand__dot">.ai</span></span>
         </a>
-        <p class="fx-footer__about fx-mt-4" data-i18n="footer.desc">
-          Enterprise AI systems engineering — document parsing, workflow automation and agents built for European operations.
-        </p>
+        <p class="fx-mt-4">Vlaardingen, Netherlands</p>
       </div>
 
       <div>
@@ -253,19 +232,18 @@
 
       <div>
         <h2 data-i18n="footer.col3">Details</h2>
-        <p class="fx-small fx-dim">KvK 89412084</p>
-        <p class="fx-small fx-dim">BTW NL864982103B01</p>
-        <p class="fx-small fx-dim">Vlaardingen, Netherlands</p>
-        <p class="fx-small fx-mt-4"><a href="mailto:farvexai@gmail.com">farvexai@gmail.com</a></p>
-        <p class="fx-small"><a href="tel:+31639760295">+31 6 39760295</a></p>
+        <p>KvK 89412084</p>
+        <p>btw NL864982103B01</p>
       </div>
     </div>
+  </div>
 
-    <div class="fx-footer__bottom">
+  <div class="fx-footer__bottom">
+    <div class="fx-container fx-footer__bottom-inner">
       <span>© <span data-year>2026</span> Farvex AI. <span data-i18n="footer.rights">All rights reserved.</span></span>
       <div class="fx-footer__legal">
         <a href="privacy.html" data-i18n="footer.privacy">Privacy</a>
-        <a href="terms.html" data-i18n="footer.terms">Terms</a>
+        <a href="terms.html" aria-current="page" data-i18n="footer.terms">Terms</a>
         <a href="cookies.html" data-i18n="footer.cookies">Cookies</a>
         <a href="dashboard.html" data-i18n="footer.admin">Admin</a>
       </div>
@@ -281,7 +259,7 @@
   </p>
   <div class="fx-row">
     <button type="button" class="fx-btn fx-btn--primary fx-btn--sm" data-consent-choice="all" data-i18n="ck.popAccept">Accept</button>
-    <button type="button" class="fx-btn fx-btn--quiet fx-btn--sm" data-consent-choice="essential" data-i18n="ck.popEssential">Essential only</button>
+    <button type="button" class="fx-btn fx-btn--secondary fx-btn--sm" data-consent-choice="essential" data-i18n="ck.popEssential">Essential only</button>
     <a href="cookies.html" class="fx-small" data-i18n="ck.popManage">Details</a>
   </div>
 </div>
@@ -301,42 +279,33 @@ window.FARVEX_I18N = {
     "nav.contact": "Contact",
     "nav.checklist": "Pre-deployment checklist",
     "nav.cta": "Request a briefing",
-
-    "terms.eyebrow": "Legal",
     "terms.title": "Terms of service",
     "terms.sub": "These General Terms and Conditions govern all commercial proposals, MVP deployments and production enterprise AI agreements with Farvex AI.",
     "terms.entity": "Farvex AI, KvK 89412084, Vlaardingen, Netherlands",
     "terms.toc": "On this page",
-
     "terms.s1.t": "Applicability and scope",
     "terms.s1.p1": "These General Terms and Conditions (Algemene Voorwaarden) apply to all quotes, service level agreements (SLAs) and engineering contracts provided by Farvex AI (registered with the Dutch Chamber of Commerce under KvK 89412084).",
     "terms.s1.p2": "Deviations from these terms are valid only when confirmed in writing by an authorised representative of Farvex AI.",
-
     "terms.s2.t": "Service delivery and pilot MVPs",
     "terms.s2.p1": "Farvex AI delivers production-grade AI solutions in structured phases: Architecture Scoping, MVP Sprint (2 to 4 weeks) and Production Cluster Deployment.",
     "terms.s2.p2": "Performance benchmarks (OCR accuracy thresholds, API latency guarantees) are defined in each client's specific Statement of Work (SOW).",
-
     "terms.s3.t": "Intellectual property rights",
     "terms.s3.p1label": "Client Data and Custom Models:",
     "terms.s3.p1": "The Client retains full, unrestricted ownership of all proprietary data, fine-tuned weights, custom schemas and business workflows engineered specifically for their enterprise.",
     "terms.s3.p2label": "Farvex Core Substrate:",
     "terms.s3.p2": "Farvex AI retains ownership of its proprietary foundational orchestration libraries, OCR runtime engines and algorithmic connective frameworks.",
-
     "terms.s4.t": "Service level agreement and uptime",
     "terms.s4.p1": "Enterprise Production tiers include a guaranteed 99.9% uptime commitment, sub-120ms standard API response times and 24/7 autonomous circuit-breaker failover monitoring.",
     "terms.s4.p2": "Incident escalations are handled according to the Severity Tier schedule defined in the master service contract.",
-
     "terms.s5.t": "Governing law and dispute resolution",
     "terms.s5.p1": "All agreements and legal relationships are governed exclusively by the laws of The Netherlands.",
     "terms.s5.p2": "Any disputes arising from or in connection with Farvex AI services shall be submitted exclusively to the competent jurisdiction of the District Court of Rotterdam (Rechtbank Rotterdam).",
-
     "terms.contact": "Questions about these terms, or do you need a countersigned copy for your records? Email us and we will come back to you.",
     "terms.related": "Related pages",
     "terms.relPrivacy": "Privacy statement",
     "terms.relCookies": "Cookie policy",
     "terms.relSecurity": "Security and data location",
-
-    "footer.desc": "Enterprise AI systems engineering — document parsing, workflow automation and agents built for European operations.",
+    "footer.desc": "Enterprise AI systems engineering: document parsing, workflow automation and agents built for European operations.",
     "footer.col1": "Solutions",
     "footer.col2": "Company",
     "footer.col3": "Details",
@@ -355,7 +324,6 @@ window.FARVEX_I18N = {
     "footer.terms": "Terms",
     "footer.cookies": "Cookies",
     "footer.admin": "Admin",
-
     "ck.popTitle": "Cookies",
     "ck.popText": "Your theme and language choice are kept on your own device. No advertising or profiling trackers.",
     "ck.popAccept": "Accept",
@@ -371,42 +339,33 @@ window.FARVEX_I18N = {
     "nav.contact": "Contact",
     "nav.checklist": "Checklist voor livegang",
     "nav.cta": "Vraag een gesprek aan",
-
-    "terms.eyebrow": "Juridisch",
     "terms.title": "Algemene voorwaarden",
     "terms.sub": "Deze algemene voorwaarden gelden voor alle commerciële voorstellen, MVP-implementaties en productieovereenkomsten voor enterprise-AI met Farvex AI.",
     "terms.entity": "Farvex AI, KvK 89412084, Vlaardingen, Nederland",
     "terms.toc": "Op deze pagina",
-
     "terms.s1.t": "Toepasselijkheid en reikwijdte",
     "terms.s1.p1": "Deze algemene voorwaarden gelden voor alle offertes, service level agreements (SLA's) en engineeringcontracten van Farvex AI (ingeschreven bij de Kamer van Koophandel onder KvK 89412084).",
     "terms.s1.p2": "Afwijkingen van deze voorwaarden zijn alleen geldig wanneer een bevoegd vertegenwoordiger van Farvex AI die schriftelijk bevestigt.",
-
     "terms.s2.t": "Dienstverlening en pilot-MVP's",
     "terms.s2.p1": "Farvex AI levert productiewaardige AI-oplossingen in vaste fasen: Architecture Scoping, MVP Sprint (2 tot 4 weken) en Production Cluster Deployment.",
     "terms.s2.p2": "Prestatienormen (drempels voor OCR-nauwkeurigheid, garanties voor API-latency) worden vastgelegd in de specifieke Statement of Work (SOW) van elke klant.",
-
     "terms.s3.t": "Intellectuele-eigendomsrechten",
     "terms.s3.p1label": "Klantdata en maatwerkmodellen:",
     "terms.s3.p1": "De klant behoudt volledige, onbeperkte eigendom van alle eigen gegevens, fine-tuned gewichten, maatwerkschema's en bedrijfsprocessen die specifiek voor die onderneming zijn gebouwd.",
     "terms.s3.p2label": "Farvex Core Substrate:",
     "terms.s3.p2": "Farvex AI behoudt de eigendom van zijn eigen fundamentele orchestratiebibliotheken, OCR-runtime-engines en algoritmische koppelingsframeworks.",
-
     "terms.s4.t": "Service level agreement en beschikbaarheid",
     "terms.s4.p1": "Enterprise Production-niveaus omvatten een gegarandeerde beschikbaarheid van 99,9%, standaard API-responstijden onder 120 ms en 24/7 autonome circuit-breaker-failoverbewaking.",
     "terms.s4.p2": "Escalaties van incidenten worden afgehandeld volgens het Severity Tier-schema dat in het hoofddienstencontract is vastgelegd.",
-
     "terms.s5.t": "Toepasselijk recht en geschillenbeslechting",
     "terms.s5.p1": "Op alle overeenkomsten en rechtsverhoudingen is uitsluitend Nederlands recht van toepassing.",
     "terms.s5.p2": "Geschillen die voortvloeien uit of samenhangen met de diensten van Farvex AI worden uitsluitend voorgelegd aan de bevoegde rechter van de Rechtbank Rotterdam.",
-
     "terms.contact": "Vragen over deze voorwaarden, of hebt u een medeondertekend exemplaar voor uw administratie nodig? Mail ons en we komen bij u terug.",
     "terms.related": "Gerelateerde pagina's",
     "terms.relPrivacy": "Privacyverklaring",
     "terms.relCookies": "Cookiebeleid",
     "terms.relSecurity": "Beveiliging en dataopslag",
-
-    "footer.desc": "Enterprise AI-systeembouw — documentherkenning, workflow-automatisering en agents gebouwd voor Europese operaties.",
+    "footer.desc": "Enterprise AI-systeembouw: documentherkenning, workflow-automatisering en agents gebouwd voor Europese operaties.",
     "footer.col1": "Oplossingen",
     "footer.col2": "Bedrijf",
     "footer.col3": "Gegevens",
@@ -425,7 +384,6 @@ window.FARVEX_I18N = {
     "footer.terms": "Voorwaarden",
     "footer.cookies": "Cookies",
     "footer.admin": "Beheer",
-
     "ck.popTitle": "Cookies",
     "ck.popText": "Uw thema- en taalkeuze blijven op uw eigen apparaat staan. Geen advertentie- of profileringstrackers.",
     "ck.popAccept": "Accepteren",

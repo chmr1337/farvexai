@@ -24,9 +24,7 @@
   function preferredTheme() {
     var stored = read(THEME_KEY);
     if (THEMES.indexOf(stored) !== -1) return stored;
-    try {
-      if (window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
-    } catch (e) { /* fall through */ }
+    // Light is the house look; dark is the visitor's explicit choice.
     return 'light';
   }
 
@@ -283,7 +281,7 @@
       // Remember the surrounding characters once, before any animation runs.
       if (!el.hasAttribute('data-count-tpl')) {
         var raw = el.textContent.trim();
-        var m = raw.match(/^(\D*)([\d.,\s]+)(\D*)$/);
+        var m = raw.match(/^(\D*?)(\d[\d.,]*)(\D*)$/);
         el.setAttribute('data-count-pre', m ? m[1] : '');
         el.setAttribute('data-count-post', m ? m[3] : '');
         el.setAttribute('data-count-tpl', '1');
@@ -401,15 +399,6 @@
       });
     });
 
-    // Follow the OS only while the visitor has expressed no preference.
-    try {
-      var mq = window.matchMedia('(prefers-color-scheme: dark)');
-      var onChange = function (event) {
-        if (!read(THEME_KEY)) applyTheme(event.matches ? 'dark' : 'light');
-      };
-      if (mq.addEventListener) mq.addEventListener('change', onChange);
-      else if (mq.addListener) mq.addListener(onChange);
-    } catch (e) { /* no matchMedia */ }
   }
 
   function boot() {

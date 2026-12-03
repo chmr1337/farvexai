@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  /* Default: Dark Obsidian + Electric Emerald / Lime */
+  --bg-void: #060908;
+  --bg-surface: #0b110f;
+  --bg-surface-2: #111916;
+  --bg-surface-3: #17231e;
+  --bg-glass: rgba(8, 13, 11, 0.84);
+
+  --text-primary: #f2f7f4;
+  --text-secondary: #b6c7be;
+  --text-muted: #8ba196;
+
+  --border-subtle: rgba(196, 232, 212, 0.11);
+  --border-medium: rgba(196, 232, 212, 0.2);
+  --border-strong: rgba(16, 185, 129, 0.42);
+
+  --emerald: #10b981;
+  --emerald-bright: #34d399;
+  --emerald-text: #34d399;
+  --emerald-ink: #03150e;
+  --emerald-wash: rgba(16, 185, 129, 0.12);
+
+  --lime: #a3e635;
+  --lime-text: #bef264;
+  --lime-ink: #071202;
+  --lime-wash: rgba(163, 230, 53, 0.12);
+
+  --cyan: #2dd4bf;
+  --cyan-wash: rgba(45, 212, 191, 0.12);
+
+  --status-ok: #34d399;
+  --status-ok-wash: rgba(52, 211, 153, 0.14);
+  --status-warn: #fbbf24;
+  --status-warn-wash: rgba(251, 191, 36, 0.14);
+  --status-bad: #fb7185;
+  --status-bad-wash: rgba(251, 113, 133, 0.14);
+
+  --grid-line: rgba(52, 211, 153, 0.045);
+  --glow-emerald: radial-gradient(ellipse 75% 55% at 50% -10%, rgba(16, 185, 129, 0.18), transparent 70%);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 20px 48px -24px rgba(0, 0, 0, 0.75);
+}
+
+[data-theme="light"] {
+  --bg-void: #f4f8f5;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #eaf2ed;
+  --bg-surface-3: #dce9e1;
+  --bg-glass: rgba(244, 248, 245, 0.88);
+
+  --text-primary: #09130e;
+  --text-secondary: #2c4136;
+  --text-muted: #4d6558;
+
+  --border-subtle: rgba(9, 19, 14, 0.1);
+  --border-medium: rgba(9, 19, 14, 0.18);
+  --border-strong: rgba(4, 120, 87, 0.42);
+
+  --emerald: #059669;
+  --emerald-bright: #10b981;
+  --emerald-text: #047857;
+  --emerald-ink: #f4fdf8;
+  --emerald-wash: rgba(5, 150, 105, 0.1);
+
+  --lime: #84cc16;
+  --lime-text: #3f6212;
+  --lime-ink: #071202;
+  --lime-wash: rgba(132, 204, 22, 0.14);
+
+  --cyan: #0d9488;
+  --cyan-wash: rgba(13, 148, 136, 0.1);
+
+  --status-ok: #047857;
+  --status-ok-wash: rgba(4, 120, 87, 0.1);
+  --status-warn: #b45309;
+  --status-warn-wash: rgba(180, 83, 9, 0.11);
+  --status-bad: #be123c;
+  --status-bad-wash: rgba(190, 18, 60, 0.1);
+
+  --grid-line: rgba(5, 150, 105, 0.055);
+  --glow-emerald: radial-gradient(ellipse 75% 55% at 50% -10%, rgba(16, 185, 129, 0.12), transparent 70%);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 16px 36px -22px rgba(9, 19, 14, 0.14);
+}
+
+@theme inline {
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: var(--emerald);
+  color: var(--emerald-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--emerald-bright);
+  outline-offset: 2px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Subtle engineering grid background helper */
+.bg-obsidian-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Custom Range Slider in Obsidian & Emerald */
+input[type="range"].fx-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 32px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].fx-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-surface-3);
+  border: 1px solid var(--border-medium);
+}
+
+input[type="range"].fx-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -8px;
+  border-radius: 6px;
+  background: var(--emerald);
+  border: 2px solid var(--bg-void);
+  box-shadow: 0 0 0 1px var(--emerald-bright);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].fx-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+input[type="range"].fx-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-surface-3);
+  border: 1px solid var(--border-medium);
+}
+
+input[type="range"].fx-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--emerald);
+  border: 2px solid var(--bg-void);
+  box-shadow: 0 0 0 1px var(--emerald-bright);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bg-surface-3);
+  border-radius: 999px;
+  border: 2px solid var(--bg-void);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+@keyframes fx-pulse-wire {
+  0% {
+    stroke-dashoffset: 36;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.wire-animate {
+  stroke-dasharray: 6 6;
+  animation: fx-pulse-wire 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Pressed state for every button, so each control shows all of its states. */
+button:not(:disabled):active, a[role="button"]:active { transform: translateY(1px); }

@@ -3,41 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Privacy statement and GDPR policy — Farvex AI</title>
+<title>Privacy statement and GDPR policy | Farvex AI</title>
 <meta name="description" content="How Farvex AI handles personal and company data: GDPR and AVG legal bases, your rights, our zero-training guarantee and the supervisory authority you can complain to.">
 <meta name="keywords" content="Farvex AI privacy, GDPR, AVG, data processor, data controller, Autoriteit Persoonsgegevens">
 <meta name="author" content="Farvex AI">
-<link rel="canonical" href="https://www.farvexai.com/privacy.html">
+<link rel="canonical" href="https://farvex.ai/privacy.html">
 
 <!-- Open Graph / Social Sharing -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://www.farvexai.com/privacy.html">
-<meta property="og:title" content="Privacy statement and GDPR policy — Farvex AI">
+<meta property="og:url" content="https://farvex.ai/privacy.html">
+<meta property="og:title" content="Privacy statement and GDPR policy | Farvex AI">
 <meta property="og:description" content="GDPR and AVG legal bases, your rights, our zero-training guarantee and who to complain to.">
-<meta property="og:image" content="https://www.farvexai.com/farvex-logo-kit/social/farvex-og-1200x630.png">
+<meta property="og:image" content="https://farvex.ai/farvex-logo-kit/social/farvex-og-1200x630.png">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Privacy statement and GDPR policy — Farvex AI">
+<meta name="twitter:title" content="Privacy statement and GDPR policy | Farvex AI">
 <meta name="twitter:description" content="GDPR and AVG legal bases, your rights, our zero-training guarantee and who to complain to.">
-<meta name="twitter:image" content="https://www.farvexai.com/farvex-logo-kit/social/farvex-og-1200x630.png">
+<meta name="twitter:image" content="https://farvex.ai/farvex-logo-kit/social/farvex-og-1200x630.png">
 
 <link rel="icon" type="image/svg+xml" href="assets/farvex-mark.svg">
-<link rel="icon" type="image/png" sizes="48x48" href="farvex-logo-kit/app-icon/farvex-icon-48.png">
-<link rel="apple-touch-icon" href="farvex-logo-kit/app-icon/farvex-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/farvex.css">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&family=Red+Hat+Mono:wght@400;500&family=Rethink+Sans:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site/site.css">
+<link rel="stylesheet" href="assets/pages/legal.css">
 
-<!-- Set the theme before first paint so there is no flash. -->
+<!-- Set the theme before first paint so there is no flash; mark that scripting runs. -->
 <script>
 (function () {
+  document.documentElement.classList.add('js');
   try {
     var t = localStorage.getItem('farvex_theme_v2');
-    if (t !== 'light' && t !== 'dark') {
-      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
+    if (t !== 'light' && t !== 'dark') t = 'light';
     document.documentElement.setAttribute('data-theme', t);
   } catch (e) {
     document.documentElement.setAttribute('data-theme', 'light');
@@ -112,78 +110,62 @@
 
 <main id="main">
 
-  <!-- ============================ PAGE HEAD ============================ -->
-  <section class="fx-pagehead">
-    <div class="fx-container fx-container--narrow">
-      <div class="fx-pagehead__inner">
-        <span class="fx-eyebrow" data-i18n="priv.badge">Privacy statement and data controller</span>
-        <h1 class="fx-h1" data-i18n="priv.title">Privacy and data protection</h1>
+  <!-- ============================ PAGE HEAD: the blue field ============================ -->
+  <section class="fx-pagehead fx-pagehead--field lg-head" aria-labelledby="pageTitle">
+    <div class="fx-container fx-pagehead__inner">
+      <h1 id="pageTitle" data-i18n="priv.title">Privacy and data protection</h1>
+      <div class="fx-pagehead__side">
         <p class="fx-lead" data-i18n="priv.sub">Farvex AI complies with the European General Data Protection Regulation (GDPR / AVG), the European AI Act and the Dutch Telecommunications Act.</p>
-      </div>
-      <div class="fx-pagehead__art" data-parallax="0.04" aria-hidden="true">
-        <svg class="fx-art" viewBox="0 0 360 300" role="presentation" focusable="false">
-          <circle class="fx-art__halo fx-art__pulse" cx="180" cy="150" r="114"/>
-          <g class="fx-art__float">
-          <rect class="fx-art__panel" x="76" y="48" width="168" height="204" rx="14"/>
-          <rect class="fx-art__line" x="100" y="78" width="88" height="8" rx="4"/>
-          <rect class="fx-art__line--soft" x="100" y="102" width="120" height="6" rx="3"/>
-          <rect class="fx-art__line--soft" x="100" y="120" width="104" height="6" rx="3"/>
-          <rect class="fx-art__line--soft" x="100" y="138" width="116" height="6" rx="3"/>
-          <rect class="fx-art__line--soft" x="100" y="156" width="80" height="6" rx="3"/>
-          </g>
-          <g class="fx-art__float fx-art__float--d2">
-          <path class="fx-art__panel" d="M226 146l54 20v40c0 31-22 56-54 65-32-9-54-34-54-65v-40z"/>
-          <path class="fx-art__accent" d="M212 208l10 10 20-20 7 7-27 27-17-17z"/>
-          </g>
-        </svg>
       </div>
     </div>
   </section>
 
-  <!-- ============================ THE STATEMENT ============================ -->
-  <section class="fx-section">
-    <div class="fx-container fx-container--narrow">
+  <!-- ============================ THE STATEMENT: contents rail beside the text ============================ -->
+  <section class="lg-doc">
+    <div class="fx-container lg-doc__grid">
 
-      <nav class="fx-toc" aria-labelledby="tocTitle" data-reveal>
-        <p class="fx-h4" id="tocTitle" data-i18n="priv.tocTitle">On this page</p>
-        <ul class="fx-mt-4">
-          <li><a href="#controller" data-i18n="priv.ctrl.t">Who the data controller is (GDPR Art. 13 and 14)</a></li>
-          <li><a href="#principles" data-i18n="priv.s1.t">How we process data</a></li>
-          <li><a href="#no-training" data-i18n="priv.s2.t">Our guarantee: no training on client data</a></li>
-          <li><a href="#legal-basis" data-i18n="priv.s3.t">What we collect, and on what legal basis (GDPR Art. 6)</a></li>
-          <li><a href="#your-rights" data-i18n="priv.s4.t">Your statutory rights (GDPR Articles 15–22)</a></li>
-          <li><a href="#supervisory-authority" data-i18n="priv.s5.t">Contacting the supervisory authority</a></li>
-        </ul>
-      </nav>
+      <aside class="lg-side">
+        <nav class="lg-toc" aria-labelledby="tocTitle">
+          <p class="lg-toc__title" id="tocTitle" data-i18n="priv.tocTitle">On this page</p>
+          <ol class="lg-toc__list">
+            <li><a href="#controller"><span class="lg-toc__label" data-i18n="priv.ctrl.t">Who the data controller is (GDPR Art. 13 and 14)</span></a></li>
+            <li><a href="#principles"><span class="lg-toc__label" data-i18n="priv.s1.t">How we process data</span></a></li>
+            <li><a href="#no-training"><span class="lg-toc__label" data-i18n="priv.s2.t">Our guarantee: no training on client data</span></a></li>
+            <li><a href="#legal-basis"><span class="lg-toc__label" data-i18n="priv.s3.t">What we collect, and on what legal basis (GDPR Art. 6)</span></a></li>
+            <li><a href="#your-rights"><span class="lg-toc__label" data-i18n="priv.s4.t">Your statutory rights (GDPR Articles 15–22)</span></a></li>
+            <li><a href="#supervisory-authority"><span class="lg-toc__label" data-i18n="priv.s5.t">Contacting the supervisory authority</span></a></li>
+          </ol>
+        </nav>
+      </aside>
 
-      <div class="fx-prose">
+      <article class="lg-prose">
 
         <h2 id="controller" data-i18n="priv.ctrl.t">Who the data controller is (GDPR Art. 13 and 14)</h2>
 
-        <div class="fx-table-wrap" data-reveal>
-          <table class="fx-table">
+        <div class="lg-register">
+          <table class="lg-register__table" role="table">
             <caption class="fx-sr" data-i18n="priv.ctrl.caption">Registration and contact details of the data controller</caption>
-            <tbody>
-              <tr>
-                <th scope="row" data-i18n="priv.ctrl.entity">Legal entity</th>
-                <td>Farvex AI</td>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th scope="row" role="rowheader" data-i18n="priv.ctrl.entity">Legal entity</th>
+                <td role="cell">Farvex AI</td>
               </tr>
-              <tr>
-                <th scope="row" data-i18n="priv.ctrl.kvk">Chamber of Commerce (KvK)</th>
-                <td><span class="fx-tnum">89412084</span> <span class="fx-dim" data-i18n="priv.ctrl.kvkv">(Rotterdam register)</span></td>
+              <tr role="row">
+                <th scope="row" role="rowheader" data-i18n="priv.ctrl.kvk">Chamber of Commerce (KvK)</th>
+                <td role="cell"><span class="fx-tnum">89412084</span> <span class="fx-dim" data-i18n="priv.ctrl.kvkv">(Rotterdam register)</span></td>
               </tr>
-              <tr>
-                <th scope="row" data-i18n="priv.ctrl.vat">VAT / BTW identification</th>
-                <td class="fx-tnum">NL864982103B01</td>
+              <tr role="row">
+                <th scope="row" role="rowheader" data-i18n="priv.ctrl.vat">VAT / BTW identification</th>
+                <td role="cell" class="fx-tnum">NL864982103B01</td>
               </tr>
-              <tr>
-                <th scope="row" data-i18n="priv.ctrl.seat">Official seat</th>
-                <td data-i18n="priv.ctrl.seatv">Vlaardingen, The Netherlands</td>
+              <tr role="row">
+                <th scope="row" role="rowheader" data-i18n="priv.ctrl.seat">Official seat</th>
+                <td role="cell" data-i18n="priv.ctrl.seatv">Vlaardingen, The Netherlands</td>
               </tr>
-              <tr>
-                <th scope="row" data-i18n="priv.ctrl.dpo">Data Protection Officer (DPO)</th>
-                <td>
-                  <a href="mailto:farvexai@gmail.com">farvexai@gmail.com</a><br>
+              <tr role="row" class="lg-register__wide">
+                <th scope="row" role="rowheader" data-i18n="priv.ctrl.dpo">Data Protection Officer (DPO)</th>
+                <td role="cell">
+                  <a href="mailto:privacy@farvex.ai">privacy@farvex.ai</a>
                   <a href="mailto:farvexai@gmail.com">farvexai@gmail.com</a>
                 </td>
               </tr>
@@ -191,10 +173,7 @@
           </table>
         </div>
 
-        <h2 id="principles">
-          <span class="fx-dim fx-tnum">01</span>
-          <span data-i18n="priv.s1.t">How we process data</span>
-        </h2>
+        <h2 id="principles" data-i18n="priv.s1.t">How we process data</h2>
         <p>
           <span data-i18n="priv.s1.p1a">Farvex AI processes enterprise data under the principles of purpose limitation, data minimisation and sovereign European data residency. We act strictly as a</span>
           <em data-i18n="priv.s1.role1">Data Processor</em>
@@ -203,32 +182,21 @@
           <span data-i18n="priv.s1.p1c">(Verwerkingsverantwoordelijke) only for our direct customer inquiries and website interactions.</span>
         </p>
 
-        <h2 id="no-training">
-          <span class="fx-dim fx-tnum">02</span>
-          <span data-i18n="priv.s2.t">Our guarantee: no training on client data</span>
-        </h2>
+        <h2 id="no-training" data-i18n="priv.s2.t">Our guarantee: no training on client data</h2>
         <p>
           <span data-i18n="priv.s2.p1a">We give a legally binding guarantee that client data, parsed OCR documents, financial ledgers and API payloads are</span>
-          <strong data-i18n="priv.s2.never">NEVER used to train, fine-tune, or calibrate public or third-party AI models.</strong>
+          <strong class="fx-mark" data-i18n="priv.s2.never">NEVER used to train, fine-tune, or calibrate public or third-party AI models.</strong>
           <span data-i18n="priv.s2.p1b">All neural inference is ephemeral or stored exclusively inside dedicated sovereign client VPCs or on-premise hardware.</span>
         </p>
 
-        <div class="fx-callout">
-          <svg class="fx-callout__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3l7.5 3v5.2c0 4.3-3.1 8.3-7.5 9.5-4.4-1.2-7.5-5.2-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/>
-          </svg>
-          <div>
-            <p data-i18n="priv.s2.note">This guarantee is written into every processing agreement we sign. The technical controls behind it are set out on the security page.</p>
-            <p class="fx-mt-4"><a href="security.html" class="fx-link" data-i18n="priv.s2.noteLink">See how we handle security</a></p>
-          </div>
+        <div class="fx-callout lg-callout">
+          <p data-i18n="priv.s2.note">This guarantee is written into every processing agreement we sign. The technical controls behind it are set out on the security page.</p>
+          <p><a href="security.html" class="fx-link" data-i18n="priv.s2.noteLink">See how we handle security</a></p>
         </div>
 
-        <h2 id="legal-basis">
-          <span class="fx-dim fx-tnum">03</span>
-          <span data-i18n="priv.s3.t">What we collect, and on what legal basis (GDPR Art. 6)</span>
-        </h2>
+        <h2 id="legal-basis" data-i18n="priv.s3.t">What we collect, and on what legal basis (GDPR Art. 6)</h2>
         <p data-i18n="priv.s3.p1">We collect and process personal and commercial data solely on the following lawful bases:</p>
-        <ul>
+        <ul class="lg-basis">
           <li>
             <strong data-i18n="priv.s3.b1t">Contractual Execution (Art. 6(1)(b)):</strong>
             <span data-i18n="priv.s3.b1d">Enterprise names, corporate emails, billing information and system telemetry necessary to deploy and maintain custom AI pipelines.</span>
@@ -243,56 +211,58 @@
           </li>
         </ul>
 
-        <h2 id="your-rights">
-          <span class="fx-dim fx-tnum">04</span>
-          <span data-i18n="priv.s4.t">Your statutory rights (GDPR Articles 15–22)</span>
-        </h2>
+        <h2 id="your-rights" data-i18n="priv.s4.t">Your statutory rights (GDPR Articles 15–22)</h2>
         <p data-i18n="priv.s4.p1">Under European law, you have the right to request access to your data, rectification of errors, immediate erasure (“Right to be Forgotten”, Art. 17), restriction of processing, data portability, and the right to object to automated individual decision-making.</p>
         <p>
           <span data-i18n="priv.s4.p2">To exercise any statutory right, send your request directly to</span>
-          <a href="mailto:farvexai@gmail.com" class="fx-mono">farvexai@gmail.com</a>.
+          <a href="mailto:farvexai@gmail.com">farvexai@gmail.com</a>.
         </p>
         <p data-i18n="priv.s4.p3">Requests are fulfilled within 30 days without fee.</p>
 
-        <h2 id="supervisory-authority">
-          <span class="fx-dim fx-tnum">05</span>
-          <span data-i18n="priv.s5.t">Contacting the supervisory authority</span>
-        </h2>
+        <h2 id="supervisory-authority" data-i18n="priv.s5.t">Contacting the supervisory authority</h2>
         <p>
           <span data-i18n="priv.s5.p1a">If you believe your personal data is being processed in breach of the GDPR, you have the right to lodge a complaint with the Dutch Data Protection Authority</span>
           (<em data-i18n="priv.s5.ap">Autoriteit Persoonsgegevens</em>)
           <span data-i18n="priv.s5.p1b">at</span>
-          <a href="https://autoriteitpersoonsgegevens.nl" target="_blank" rel="noopener noreferrer" class="fx-mono">autoriteitpersoonsgegevens.nl</a>.
+          <a href="https://autoriteitpersoonsgegevens.nl" target="_blank" rel="noopener noreferrer">autoriteitpersoonsgegevens.nl</a>.
         </p>
 
-      </div>
+      </article>
     </div>
   </section>
 
-  <!-- ============================ RELATED ============================ -->
-  <section class="fx-section fx-section--alt fx-section--tight">
-    <div class="fx-container fx-container--narrow">
-      <div class="fx-section-head">
-        <h2 class="fx-h2" data-i18n="priv.more.t">Related documents</h2>
+  <!-- ============================ RELATED: three documents as tiles ============================ -->
+  <section class="lg-close" aria-labelledby="moreTitle">
+    <div class="fx-container">
+      <div class="lg-close__top">
+        <h2 id="moreTitle" data-i18n="priv.more.t">Related documents</h2>
         <p class="fx-lead" data-i18n="priv.more.sub">The cookie notice lists what we store in your browser, the terms cover the commercial agreement, and the security page covers the technical controls behind the guarantees above.</p>
       </div>
-      <div class="fx-btn-group">
-        <a href="cookies.html" class="fx-btn fx-btn--secondary" data-i18n="priv.more.b1">Cookie notice</a>
-        <a href="terms.html" class="fx-btn fx-btn--secondary" data-i18n="priv.more.b2">Terms of service</a>
-        <a href="security.html" class="fx-btn fx-btn--secondary" data-i18n="priv.more.b3">Security</a>
-      </div>
+      <ul class="fx-mosaic lg-links">
+        <li><a href="cookies.html" class="fx-mosaic__tile" data-i18n="priv.more.b1">Cookie notice</a></li>
+        <li><a href="terms.html" class="fx-mosaic__tile" data-i18n="priv.more.b2">Terms of service</a></li>
+        <li><a href="security.html" class="fx-mosaic__tile" data-i18n="priv.more.b3">Security</a></li>
+      </ul>
     </div>
   </section>
 
 </main>
 
-<!-- ============================ FOOTER ============================ -->
+<!-- ============================ FOOTER: the contact sheet ============================ -->
 <footer class="fx-footer">
   <div class="fx-container">
+    <div class="fx-footer__top">
+      <div class="fx-footer__reach">
+        <a href="mailto:farvexai@gmail.com">farvexai@gmail.com</a>
+        <a href="tel:+31639760295">+31 6 39760295</a>
+      </div>
+      <p class="fx-footer__about" data-i18n="footer.desc">Enterprise AI systems engineering: document parsing, workflow automation and agents built for European operations.</p>
+    </div>
+
     <div class="fx-footer__grid">
       <div>
-        <a href="index.html" class="fx-brand">
-          <svg class="fx-brand__mark" viewBox="0 0 600 600" role="img" aria-label="Farvex AI">
+        <a href="index.html" class="fx-footer__brand" aria-label="Farvex AI, home">
+          <svg viewBox="0 0 600 600" aria-hidden="true">
             <rect class="fx-mark-body" x="133.6" y="108" width="70.4" height="384"/>
             <rect class="fx-mark-body" x="133.6" y="108" width="152" height="62.4"/>
             <rect class="fx-mark-body" x="133.6" y="269.28" width="136" height="62.4"/>
@@ -302,9 +272,7 @@
           </svg>
           <span>Farvex<span class="fx-brand__dot">.ai</span></span>
         </a>
-        <p class="fx-footer__about fx-mt-4" data-i18n="footer.desc">
-          Enterprise AI systems engineering — document parsing, workflow automation and agents built for European operations.
-        </p>
+        <p class="fx-mt-4">Vlaardingen, Netherlands</p>
       </div>
 
       <div>
@@ -331,18 +299,17 @@
 
       <div>
         <h2 data-i18n="footer.col3">Details</h2>
-        <p class="fx-small fx-dim">KvK 89412084</p>
-        <p class="fx-small fx-dim">BTW NL864982103B01</p>
-        <p class="fx-small fx-dim">Vlaardingen, Netherlands</p>
-        <p class="fx-small fx-mt-4"><a href="mailto:farvexai@gmail.com">farvexai@gmail.com</a></p>
-        <p class="fx-small"><a href="tel:+31639760295">+31 6 39760295</a></p>
+        <p>KvK 89412084</p>
+        <p>btw NL864982103B01</p>
       </div>
     </div>
+  </div>
 
-    <div class="fx-footer__bottom">
+  <div class="fx-footer__bottom">
+    <div class="fx-container fx-footer__bottom-inner">
       <span>© <span data-year>2026</span> Farvex AI. <span data-i18n="footer.rights">All rights reserved.</span></span>
       <div class="fx-footer__legal">
-        <a href="privacy.html" data-i18n="footer.privacy">Privacy</a>
+        <a href="privacy.html" aria-current="page" data-i18n="footer.privacy">Privacy</a>
         <a href="terms.html" data-i18n="footer.terms">Terms</a>
         <a href="cookies.html" data-i18n="footer.cookies">Cookies</a>
         <a href="dashboard.html" data-i18n="footer.admin">Admin</a>
@@ -359,7 +326,7 @@
   </p>
   <div class="fx-row">
     <button type="button" class="fx-btn fx-btn--primary fx-btn--sm" data-consent-choice="all" data-i18n="ck.popAccept">Accept</button>
-    <button type="button" class="fx-btn fx-btn--quiet fx-btn--sm" data-consent-choice="essential" data-i18n="ck.popEssential">Essential only</button>
+    <button type="button" class="fx-btn fx-btn--secondary fx-btn--sm" data-consent-choice="essential" data-i18n="ck.popEssential">Essential only</button>
     <a href="cookies.html" class="fx-small" data-i18n="ck.popManage">Details</a>
   </div>
 </div>
@@ -379,12 +346,9 @@ window.FARVEX_I18N = {
     "nav.contact": "Contact",
     "nav.checklist": "Pre-deployment checklist",
     "nav.cta": "Request a briefing",
-
-    "priv.badge": "Privacy statement and data controller",
     "priv.title": "Privacy and data protection",
     "priv.sub": "Farvex AI complies with the European General Data Protection Regulation (GDPR / AVG), the European AI Act and the Dutch Telecommunications Act.",
     "priv.tocTitle": "On this page",
-
     "priv.ctrl.t": "Who the data controller is (GDPR Art. 13 and 14)",
     "priv.ctrl.caption": "Registration and contact details of the data controller",
     "priv.ctrl.entity": "Legal entity",
@@ -394,21 +358,18 @@ window.FARVEX_I18N = {
     "priv.ctrl.seat": "Official seat",
     "priv.ctrl.seatv": "Vlaardingen, The Netherlands",
     "priv.ctrl.dpo": "Data Protection Officer (DPO)",
-
     "priv.s1.t": "How we process data",
     "priv.s1.p1a": "Farvex AI processes enterprise data under the principles of purpose limitation, data minimisation and sovereign European data residency. We act strictly as a",
     "priv.s1.role1": "Data Processor",
     "priv.s1.p1b": "(Verwerker) for enterprise clients and as a",
     "priv.s1.role2": "Data Controller",
     "priv.s1.p1c": "(Verwerkingsverantwoordelijke) only for our direct customer inquiries and website interactions.",
-
     "priv.s2.t": "Our guarantee: no training on client data",
     "priv.s2.p1a": "We give a legally binding guarantee that client data, parsed OCR documents, financial ledgers and API payloads are",
     "priv.s2.never": "NEVER used to train, fine-tune, or calibrate public or third-party AI models.",
     "priv.s2.p1b": "All neural inference is ephemeral or stored exclusively inside dedicated sovereign client VPCs or on-premise hardware.",
     "priv.s2.note": "This guarantee is written into every processing agreement we sign. The technical controls behind it are set out on the security page.",
     "priv.s2.noteLink": "See how we handle security",
-
     "priv.s3.t": "What we collect, and on what legal basis (GDPR Art. 6)",
     "priv.s3.p1": "We collect and process personal and commercial data solely on the following lawful bases:",
     "priv.s3.b1t": "Contractual Execution (Art. 6(1)(b)):",
@@ -417,24 +378,20 @@ window.FARVEX_I18N = {
     "priv.s3.b2d": "Maintaining cybersecurity, preventing DDoS and fraudulent API usage, and meeting uptime SLAs.",
     "priv.s3.b3t": "Explicit Consent (Art. 6(1)(a)):",
     "priv.s3.b3d": "For scheduling consultations, newsletter subscriptions and optional functional analytics.",
-
     "priv.s4.t": "Your statutory rights (GDPR Articles 15–22)",
     "priv.s4.p1": "Under European law, you have the right to request access to your data, rectification of errors, immediate erasure (“Right to be Forgotten”, Art. 17), restriction of processing, data portability, and the right to object to automated individual decision-making.",
     "priv.s4.p2": "To exercise any statutory right, send your request directly to",
     "priv.s4.p3": "Requests are fulfilled within 30 days without fee.",
-
     "priv.s5.t": "Contacting the supervisory authority",
     "priv.s5.p1a": "If you believe your personal data is being processed in breach of the GDPR, you have the right to lodge a complaint with the Dutch Data Protection Authority",
     "priv.s5.ap": "Autoriteit Persoonsgegevens",
     "priv.s5.p1b": "at",
-
     "priv.more.t": "Related documents",
     "priv.more.sub": "The cookie notice lists what we store in your browser, the terms cover the commercial agreement, and the security page covers the technical controls behind the guarantees above.",
     "priv.more.b1": "Cookie notice",
     "priv.more.b2": "Terms of service",
     "priv.more.b3": "Security",
-
-    "footer.desc": "Enterprise AI systems engineering — document parsing, workflow automation and agents built for European operations.",
+    "footer.desc": "Enterprise AI systems engineering: document parsing, workflow automation and agents built for European operations.",
     "footer.col1": "Solutions",
     "footer.col2": "Company",
     "footer.col3": "Details",
@@ -453,7 +410,6 @@ window.FARVEX_I18N = {
     "footer.terms": "Terms",
     "footer.cookies": "Cookies",
     "footer.admin": "Admin",
-
     "ck.popTitle": "Cookies",
     "ck.popText": "Your theme and language choice are kept on your own device. No advertising or profiling trackers.",
     "ck.popAccept": "Accept",
@@ -469,12 +425,9 @@ window.FARVEX_I18N = {
     "nav.contact": "Contact",
     "nav.checklist": "Checklist voor livegang",
     "nav.cta": "Vraag een gesprek aan",
-
-    "priv.badge": "Privacyverklaring en verwerkingsverantwoordelijke",
     "priv.title": "Privacy en gegevensbescherming",
     "priv.sub": "Farvex AI houdt zich aan de Europese Algemene verordening gegevensbescherming (AVG / GDPR), de Europese AI Act en de Nederlandse Telecommunicatiewet.",
     "priv.tocTitle": "Op deze pagina",
-
     "priv.ctrl.t": "Wie de verwerkingsverantwoordelijke is (AVG art. 13 en 14)",
     "priv.ctrl.caption": "Registratie- en contactgegevens van de verwerkingsverantwoordelijke",
     "priv.ctrl.entity": "Rechtspersoon",
@@ -484,21 +437,18 @@ window.FARVEX_I18N = {
     "priv.ctrl.seat": "Statutaire vestigingsplaats",
     "priv.ctrl.seatv": "Vlaardingen, Nederland",
     "priv.ctrl.dpo": "Functionaris voor gegevensbescherming (FG)",
-
     "priv.s1.t": "Hoe wij gegevens verwerken",
     "priv.s1.p1a": "Farvex AI verwerkt bedrijfsgegevens volgens de beginselen van doelbinding, dataminimalisatie en soevereine Europese dataopslag. Wij treden uitsluitend op als",
     "priv.s1.role1": "Verwerker",
     "priv.s1.p1b": "(Data Processor) voor zakelijke klanten en als",
     "priv.s1.role2": "Verwerkingsverantwoordelijke",
     "priv.s1.p1c": "(Data Controller) uitsluitend voor onze directe klantvragen en website-interacties.",
-
     "priv.s2.t": "Onze garantie: niet trainen op klantgegevens",
     "priv.s2.p1a": "Wij geven een juridisch bindende garantie dat klantgegevens, uitgelezen OCR-documenten, financiële grootboeken en API-payloads",
     "priv.s2.never": "NOOIT worden gebruikt om publieke AI-modellen of AI-modellen van derden te trainen, te finetunen of te kalibreren.",
     "priv.s2.p1b": "Alle neurale inferentie is vluchtig of wordt uitsluitend opgeslagen binnen toegewijde soevereine VPC's van de klant of op on-premise hardware.",
     "priv.s2.note": "Deze garantie staat in elke verwerkersovereenkomst die wij tekenen. De technische maatregelen erachter staan op de beveiligingspagina.",
     "priv.s2.noteLink": "Bekijk hoe we beveiliging aanpakken",
-
     "priv.s3.t": "Wat we verzamelen, en op welke grondslag (AVG art. 6)",
     "priv.s3.p1": "Wij verzamelen en verwerken persoons- en bedrijfsgegevens uitsluitend op de volgende rechtmatige grondslagen:",
     "priv.s3.b1t": "Uitvoering van de overeenkomst (art. 6(1)(b)):",
@@ -507,24 +457,20 @@ window.FARVEX_I18N = {
     "priv.s3.b2d": "Het waarborgen van cyberveiligheid, het voorkomen van DDoS en frauduleus API-gebruik, en het nakomen van uptime-SLA's.",
     "priv.s3.b3t": "Uitdrukkelijke toestemming (art. 6(1)(a)):",
     "priv.s3.b3d": "Voor het inplannen van gesprekken, nieuwsbriefinschrijvingen en optionele functionele analyse.",
-
     "priv.s4.t": "Uw wettelijke rechten (AVG artikelen 15–22)",
     "priv.s4.p1": "Op grond van het Europees recht heeft u het recht om inzage in uw gegevens te vragen, onjuistheden te laten corrigeren, gegevens onmiddellijk te laten wissen (“recht op vergetelheid”, art. 17), de verwerking te laten beperken, uw gegevens over te dragen en bezwaar te maken tegen geautomatiseerde individuele besluitvorming.",
     "priv.s4.p2": "Om een wettelijk recht uit te oefenen, stuurt u uw verzoek rechtstreeks naar",
     "priv.s4.p3": "Verzoeken worden binnen 30 dagen en zonder kosten afgehandeld.",
-
     "priv.s5.t": "Contact met de toezichthouder",
     "priv.s5.p1a": "Als u van mening bent dat uw persoonsgegevens in strijd met de AVG worden verwerkt, hebt u het recht een klacht in te dienen bij de Nederlandse toezichthouder, de",
     "priv.s5.ap": "Autoriteit Persoonsgegevens",
     "priv.s5.p1b": "via",
-
     "priv.more.t": "Gerelateerde documenten",
     "priv.more.sub": "De cookieverklaring somt op wat we in uw browser bewaren, de voorwaarden dekken de commerciële afspraak, en de beveiligingspagina behandelt de technische maatregelen achter bovenstaande garanties.",
     "priv.more.b1": "Cookieverklaring",
     "priv.more.b2": "Algemene voorwaarden",
     "priv.more.b3": "Beveiliging",
-
-    "footer.desc": "Enterprise AI-systeembouw — documentherkenning, workflow-automatisering en agents gebouwd voor Europese operaties.",
+    "footer.desc": "Enterprise AI-systeembouw: documentherkenning, workflow-automatisering en agents gebouwd voor Europese operaties.",
     "footer.col1": "Oplossingen",
     "footer.col2": "Bedrijf",
     "footer.col3": "Gegevens",
@@ -543,7 +489,6 @@ window.FARVEX_I18N = {
     "footer.terms": "Voorwaarden",
     "footer.cookies": "Cookies",
     "footer.admin": "Beheer",
-
     "ck.popTitle": "Cookies",
     "ck.popText": "Uw thema- en taalkeuze blijven op uw eigen apparaat staan. Geen advertentie- of profileringstrackers.",
     "ck.popAccept": "Accepteren",

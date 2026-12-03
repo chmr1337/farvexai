@@ -1,0 +1,223 @@
+/* Hallmark · page: / · idea: the handover, three real documents crossing from the white into the blue and coming out done · hero: a full-width headline on the paper over a full-bleed blue field where FX-9842, TK-802 and TB-44 are handed over, each with its result and time · signature: the handover band, every row a document in, a navy track, the result and the milliseconds out */
+/* Hallmark · sections: hero and handover · figures set large · status quo as white against blue · worked example as two stacked tracks, by hand on paper, by pipeline on blue · six systems as a mosaic whose tiles fill blue on hover · pipeline workbench on the navy core · extraction on the blue field · the arithmetic, the result on a blue panel · questions · the close, the last blue field · contact-sheet footer */
+/* Hallmark · dropped the v2 FX-9842 table hero, its column heads (hero.colField, hero.colBill, hero.colPayload) and four field rows (hero.f2 to hero.f6) · the handover shows one field per document instead, and the full bill still opens in the extraction demo */
+/* Hallmark · dropped the eyebrows above every section head · 54 names them; each heading already says what the eyebrow did */
+/* Hallmark · reworded "94ms" to "94 ms" in the figures · a space before the unit, as everywhere else on the page */
+/* Hallmark · dismissed 49 · the FAQ questions are the owner's full sentences on a 7/12 column; they wrap only on phones, where a question on two lines reads better than one cut short */
+/* Hallmark · dismissed F4 · the hero pair is one filled blue primary and one outlined secondary; the checker reads the secondary's transparent fill as a second filled button */
+/* Hallmark · dismissed 59 · eleven sections because the page keeps every section the owner had; the blue fields and the paper alternate so no two neighbours share a ground and a composition */
+
+/* --------------------------------------------------------------------------
+   Hero: the headline on the paper
+   -------------------------------------------------------------------------- */
+.hm-hero__top { display: grid; gap: var(--space-xl); padding-block: var(--space-xl) var(--space-2xl); }
+.hm-hero__title { font-size: var(--text-hero); line-height: 0.94; letter-spacing: -0.018em; max-width: 20ch; color: var(--color-ink); }
+.hm-hero__side { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--gap-columns); align-items: end; }
+.hm-hero__lead { max-width: 34ch; color: var(--color-ink); }
+.hm-hero__act { display: grid; gap: var(--space-sm); justify-items: end; }
+.hm-hero__note { font-size: var(--text-sm); color: var(--color-muted); }
+
+/* --------------------------------------------------------------------------
+   The handover: a full-bleed blue field
+   -------------------------------------------------------------------------- */
+.hm-hand { padding-block: var(--space-xl) var(--space-2xl); }
+.hm-hand__heads { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 2fr) minmax(0, 5fr); gap: var(--gap-columns); padding-bottom: var(--space-sm); font-weight: 600; font-size: var(--text-sm); color: var(--color-field-ink); }
+.hm-hand__heads span:last-child { grid-column: 3; }
+.hm-hand__list { list-style: none; display: grid; gap: var(--space-md); }
+.hm-hand__row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 2fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: center; }
+.hm-doc, #extraction .fx-doc { --color-ink: var(--color-sheet-ink); --color-ink-2: var(--color-sheet-ink); --color-muted: var(--color-sheet-muted); --color-rule: var(--color-sheet-rule); background: var(--color-sheet); color: var(--color-sheet-ink); border: var(--rule-bold) solid var(--color-field-ink); }
+.hm-doc { display: grid; gap: var(--space-2xs); padding: var(--space-md) var(--space-lg); }
+.hm-doc__title { font-family: var(--font-display); font-weight: 800; font-size: var(--text-lg); letter-spacing: -0.02em; line-height: 1.2; }
+.hm-doc__field { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+.hm-doc__val { color: var(--color-ink); font-weight: 600; }
+.hm-hand__track { position: relative; height: var(--rule-heavy); background: var(--color-field-ink); transform-origin: 0 50%; }
+.hm-hand__track::after { content: ""; position: absolute; right: calc(-1 * var(--space-3xs)); top: 50%; width: 16px; height: 22px; background: var(--color-field-ink); clip-path: polygon(0 0, 100% 50%, 0 100%); transform: translateY(-50%); }
+.hm-out { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-md); color: var(--color-field-ink); }
+.hm-out__what { font-family: var(--font-display); font-weight: 800; font-size: var(--text-2xl); letter-spacing: -0.03em; line-height: 1.05; text-wrap: balance; }
+.hm-out__time { flex: none; }
+.hm-out__time code { display: inline-block; padding: var(--space-2xs) var(--space-xs); background: var(--color-field-ink); color: var(--color-field); font-size: var(--text-md); font-weight: 500; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hm-hand__row .hm-doc { animation: hm-in var(--dur-long) var(--ease-out) both; }
+  .hm-hand__row .hm-hand__track { animation: hm-track var(--dur-long) var(--ease-out) both; }
+  .hm-hand__row .hm-out { animation: hm-done var(--dur-long) var(--ease-out) both; }
+  .hm-hand__row:nth-child(1) > * { animation-delay: 0.1s; }
+  .hm-hand__row:nth-child(1) .hm-hand__track { animation-delay: 0.35s; }
+  .hm-hand__row:nth-child(1) .hm-out { animation-delay: 0.6s; }
+  .hm-hand__row:nth-child(2) > * { animation-delay: 0.45s; }
+  .hm-hand__row:nth-child(2) .hm-hand__track { animation-delay: 0.7s; }
+  .hm-hand__row:nth-child(2) .hm-out { animation-delay: 0.95s; }
+  .hm-hand__row:nth-child(3) > * { animation-delay: 0.8s; }
+  .hm-hand__row:nth-child(3) .hm-hand__track { animation-delay: 1.05s; }
+  .hm-hand__row:nth-child(3) .hm-out { animation-delay: 1.3s; }
+}
+@keyframes hm-in { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+@keyframes hm-track { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes hm-done { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+
+/* --------------------------------------------------------------------------
+   Figures, set large
+   -------------------------------------------------------------------------- */
+.hm-figures { padding-block: var(--section-gap-s); }
+.hm-figures__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); }
+.hm-figures__item { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--space-sm); padding-top: var(--space-md); border-top: var(--rule-heavy) solid var(--color-field); }
+.hm-figures__item dd { font-family: var(--font-display); font-weight: 800; font-size: var(--text-figure); letter-spacing: -0.035em; line-height: 0.9; color: var(--color-ink); white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; }
+.hm-figures__item dt { font-size: var(--text-md); font-weight: 600; color: var(--color-ink-2); max-width: 18ch; }
+
+/* --------------------------------------------------------------------------
+   Status quo: white against blue
+   -------------------------------------------------------------------------- */
+.hm-versus { padding-bottom: 0; }
+.hm-versus__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.hm-versus__col { padding: var(--space-2xl) var(--space-2xl) var(--space-3xl) 0; border-top: var(--rule-heavy) solid var(--color-ink); }
+.hm-versus__col--new { position: relative; padding-left: var(--space-2xl); padding-right: 0; border-top-color: var(--color-field-ink); }
+.hm-versus__col--new::before { content: ""; position: absolute; inset: calc(-1 * var(--rule-heavy)) -100vmax 0 0; background: var(--color-field); z-index: -1; }
+.hm-versus__col--new { isolation: auto; }
+.hm-versus { position: relative; z-index: 0; }
+.hm-versus__title { font-size: var(--text-3xl); margin-bottom: var(--space-xl); }
+.hm-versus__list { list-style: none; display: grid; gap: var(--space-lg); }
+.hm-versus__list li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--space-md); align-items: start; font-size: var(--text-lg); line-height: 1.45; }
+.hm-versus__icon { width: 24px; height: 24px; margin-top: var(--space-2xs); }
+.hm-versus__col:not(.hm-versus__col--new) .hm-versus__icon { color: var(--color-error); }
+
+/* --------------------------------------------------------------------------
+   Worked example: two stacked tracks
+   -------------------------------------------------------------------------- */
+.hm-both { padding-top: var(--section-gap); }
+.hm-both__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: end; margin-bottom: var(--space-2xl); }
+.hm-both__track { padding-block: var(--space-2xl); }
+.hm-both__track--hand { background: var(--color-paper-2); }
+.hm-both__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: start; }
+.hm-both__title { font-size: var(--text-3xl); margin-bottom: var(--space-lg); }
+.hm-both__notes { list-style: none; display: grid; gap: var(--space-md); }
+.hm-both__notes p { color: var(--color-ink-2); }
+.hm-both__note-t { font-weight: 600; color: var(--color-ink) !important; }
+.hm-both__metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
+.hm-both__metrics > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--space-xs); padding-top: var(--space-md); border-top: var(--rule-bold) solid var(--color-rule-strong); }
+.hm-both__metrics dd { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 2.6vw + 0.75rem, 3.5rem); letter-spacing: -0.04em; line-height: 0.95; color: var(--color-ink); }
+.hm-both__metrics dt { font-size: var(--text-sm); font-weight: 600; color: var(--color-ink-2); }
+.hm-both__track--hand .hm-both__metrics dd { color: var(--color-error); }
+
+/* --------------------------------------------------------------------------
+   Six systems: a mosaic whose tiles fill blue
+   -------------------------------------------------------------------------- */
+.hm-mosaic { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--rule-bold); background: var(--color-rule-strong); border: var(--rule-bold) solid var(--color-rule-strong); }
+.hm-mosaic > li { display: flex; }
+.hm-mosaic__tile { display: flex; flex-direction: column; gap: var(--space-md); width: 100%; min-height: 300px; padding: var(--space-xl); background: var(--color-paper); color: var(--color-ink); text-decoration: none; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.hm-mosaic__title { font-size: var(--text-2xl); letter-spacing: -0.03em; }
+.hm-mosaic__text { color: var(--color-ink-2); max-width: 45ch; }
+.hm-mosaic__tags { margin-top: auto; }
+.hm-mosaic__tile:hover, .hm-mosaic__tile:focus-visible { background: var(--color-field); color: var(--color-field-ink); }
+.hm-mosaic__tile:hover .hm-mosaic__text, .hm-mosaic__tile:focus-visible .hm-mosaic__text { color: var(--color-field-ink); }
+.hm-mosaic__tile:hover .fx-chip, .hm-mosaic__tile:focus-visible .fx-chip { background: var(--color-field-ink); color: var(--color-field); }
+.hm-mosaic__tile:focus-visible { outline: 3px solid var(--color-field-ink); outline-offset: -6px; }
+.hm-mosaic__tile:active { transform: translateY(1px); }
+
+/* --------------------------------------------------------------------------
+   Pipeline workbench
+   -------------------------------------------------------------------------- */
+.builder { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 4fr); gap: var(--gap-columns); align-items: stretch; }
+.builder__side { display: grid; align-content: start; gap: var(--space-md); }
+.builder__col-title { font-size: var(--text-xl); letter-spacing: -0.02em; }
+.builder__list { display: grid; gap: var(--space-xs); }
+.builder__option { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); width: 100%; min-height: 52px; padding: var(--space-xs) var(--space-md); border: var(--rule-bold) solid var(--color-rule-strong); background: var(--color-paper); color: var(--color-ink); font-weight: 600; font-size: var(--text-sm); text-align: left; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.builder__option:hover { background: color-mix(in oklab, var(--color-field) 22%, var(--color-paper)); }
+.builder__option:active { transform: translateY(1px); }
+.builder__option[aria-pressed="true"] { background: var(--color-field); color: var(--color-field-ink); border-color: var(--color-field-ink); }
+.builder__option[aria-pressed="true"] .fx-chip { background: var(--color-field-ink); color: var(--color-field); }
+.builder__option > span:first-child { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.builder__core { display: grid; grid-template-rows: auto 1fr auto; gap: var(--space-md); padding: var(--space-lg); min-width: 0; }
+.builder__core-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); }
+.builder__core .fx-badge--ok { color: var(--color-deep-ok); }
+.builder__core .fx-badge--neutral { color: var(--color-deep-muted); }
+.builder__diagram svg { width: 100%; height: auto; max-height: 140px; }
+.builder__wire { fill: none; stroke: var(--color-deep-rule); stroke-width: 3; transition: stroke var(--dur-short) var(--ease-out); }
+.builder__wire.is-live { stroke: var(--color-field); }
+.builder__node { fill: var(--color-field); }
+.builder__node-core { fill: var(--color-deep); }
+.builder__log { margin: 0; min-height: 9rem; padding: var(--space-md); background: var(--color-deep-2); color: var(--color-deep-ink); font-family: var(--font-outlier); font-size: 0.8125rem; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.builder__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-lg); margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: var(--rule-bold) solid var(--color-rule-strong); }
+.builder__summary { display: block; margin-top: var(--space-2xs); font-family: var(--font-display); font-weight: 800; font-size: var(--text-xl); letter-spacing: -0.02em; color: var(--color-ink); }
+
+/* --------------------------------------------------------------------------
+   Extraction on the blue
+   -------------------------------------------------------------------------- */
+.docdemo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: start; }
+.docdemo__row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-md); align-items: baseline; padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.docdemo__key { font-size: var(--text-sm); color: var(--color-muted); }
+#extraction .fx-doc .fx-dim { color: var(--color-muted); }
+#extraction .fx-code { border: var(--rule-bold) solid var(--color-field-ink); }
+.hm-code-foot { border-top: var(--rule-hair) solid var(--color-deep-rule); border-bottom: 0; }
+
+/* --------------------------------------------------------------------------
+   The arithmetic: the result on a blue panel
+   -------------------------------------------------------------------------- */
+.roi { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-3xl); align-items: start; }
+.roi__inputs { display: grid; gap: var(--space-lg); }
+.roi__inputs .fx-section-head { margin-bottom: var(--space-md); }
+.roi__dial { display: grid; gap: var(--space-2xs); }
+.roi__dial-top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-md); }
+.roi__dial-value { font-family: var(--font-display); font-weight: 800; font-size: var(--text-xl); letter-spacing: -0.02em; color: var(--color-ink); font-variant-numeric: tabular-nums; }
+.roi__result { display: grid; gap: var(--space-md); padding: var(--space-2xl) var(--space-xl); }
+.roi__label { font-weight: 600; font-size: var(--text-lg); }
+.roi__big { font-family: var(--font-display); font-weight: 800; font-size: var(--text-figure); letter-spacing: -0.035em; line-height: 0.9; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.roi__sub { max-width: 40ch; }
+.roi__subs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); margin-block: var(--space-md); }
+.roi__subs > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--space-2xs); padding-top: var(--space-sm); border-top: var(--rule-bold) solid var(--color-field-ink); }
+.roi__subs dd { font-family: var(--font-display); font-weight: 800; font-size: var(--text-2xl); letter-spacing: -0.03em; }
+.roi__subs dt { font-size: var(--text-sm); font-weight: 600; }
+.roi__result { grid-template-columns: minmax(0, 1fr); }
+.roi__result .fx-btn { justify-self: start; }
+
+/* --------------------------------------------------------------------------
+   Questions and the close
+   -------------------------------------------------------------------------- */
+.hm-faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: start; }
+.hm-faq__head { position: sticky; top: calc(var(--header-h) + var(--space-xl)); }
+.hm-close__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: end; }
+.hm-close__head { font-size: var(--text-display); max-width: 14ch; line-height: 0.96; letter-spacing: -0.018em; }
+.hm-close__side { display: grid; gap: var(--space-lg); }
+.hm-close__side .fx-lead { color: var(--color-field-ink); }
+
+/* --------------------------------------------------------------------------
+   Smaller screens
+   -------------------------------------------------------------------------- */
+@media (max-width: 68rem) {
+  .builder { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .builder__core { grid-column: 1 / -1; grid-row: 2; }
+  .hm-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 60rem) {
+  .hm-hero__side { grid-template-columns: minmax(0, 1fr); }
+  .hm-hero__act { justify-items: start; }
+  .hm-hand__heads { display: none; }
+  .hm-hand__row { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
+  .hm-hand__track { width: var(--rule-heavy); height: 28px; margin-left: var(--space-lg); transform-origin: 50% 0; }
+  .hm-hand__track::after { right: auto; left: 50%; top: auto; bottom: calc(-1 * var(--space-sm)); width: 22px; height: 16px; clip-path: polygon(0 0, 100% 0, 50% 100%); transform: translateX(-50%); }
+  .hm-hand__list { gap: var(--space-xl); }
+  .hm-figures__list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-xl); }
+  .hm-versus__grid { grid-template-columns: minmax(0, 1fr); }
+  .hm-versus__col { padding-right: 0; }
+  .hm-versus__col--new { padding: var(--space-2xl) 0 var(--space-3xl); }
+  .hm-versus__col--new::before { inset: calc(-1 * var(--rule-heavy)) -100vmax 0 -100vmax; }
+  .hm-both__head, .hm-both__grid { grid-template-columns: minmax(0, 1fr); }
+  .docdemo, .roi, .hm-faq, .hm-close__grid { grid-template-columns: minmax(0, 1fr); }
+  .roi { gap: var(--space-2xl); }
+  .hm-faq__head { position: static; }
+}
+@media (max-width: 40rem) {
+  .hm-mosaic { grid-template-columns: minmax(0, 1fr); }
+  .hm-mosaic__tile { min-height: 0; padding: var(--space-lg); }
+  .builder { grid-template-columns: minmax(0, 1fr); }
+  .builder__core { grid-row: auto; }
+  .hm-both__metrics { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+  .hm-out { flex-direction: column; align-items: flex-start; gap: var(--space-xs); }
+  .hm-out__what { font-size: var(--text-xl); }
+  .roi__result { padding: var(--space-xl) var(--space-lg); }
+  .roi__result { padding-inline: var(--space-md); }
+  .roi__result .fx-btn { justify-self: stretch; padding-inline: var(--space-md); font-size: var(--text-sm); }
+  .hm-figures__item dd { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hm-mosaic__tile, .builder__option, .builder__wire { transition: none; }
+}

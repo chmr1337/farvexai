@@ -1,0 +1,105 @@
+/* Hallmark · page: /security.html · idea: a security review answered on one sheet, where blue marks what Farvex operates or has in place and paper marks what stays yours or is only built to meet · hero: a blue field with the title and the four headline facts under heavy navy rules · signature: the controls sheet, a white document laid on the blue with six controls and their blue status badges */
+/* Hallmark · sections: blue head with the four facts · a jump strip · the two places as unequal plates, the blue one operated by Farvex and the outlined one operated by you, then the four commitments in a callout · the six controls on a white sheet over a blue field · the compliance table with blue badges for what is in place and outlined badges for built to meet · the one navy band for disclosure · the last blue field */
+/* Hallmark · dropped the contents rail beside the clauses, the dt and dd rows of commitments, the two columns of option text with a hairline between, the green status badges and the centred close (v2) · each is recomposed above; no copy was removed */
+/* Hallmark · dropped the data-reveal and data-stagger hooks · the sections are visible without them */
+/* Hallmark · reworded nothing: every status, control and claim is the owner's and stays word for word */
+/* Hallmark · waive 59 · every seam under 120px sits where the ground changes (blue to paper to navy), which the gate allows from 64px · the page keeps every section the owner had */
+
+/* --------------------------------------------------------------------------
+   Head: the field, the four facts
+   -------------------------------------------------------------------------- */
+.se-head { padding-block: var(--space-2xl) var(--space-xl); }
+.se-head .fx-pagehead__side { align-self: end; }
+.se-places { padding-top: var(--section-gap-s); }
+.se-head h1 { max-width: 20ch; }
+.se-facts { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); margin-top: var(--space-2xl); }
+.se-facts li { padding-top: var(--space-md); border-top: var(--rule-heavy) solid var(--color-field-ink); font-family: var(--font-display); font-weight: 800; font-size: var(--text-xl); letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums lining-nums; }
+
+/* The jump links, in the head's side column */
+.se-jump ul { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); }
+.se-jump a { position: relative; display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-sm); font-weight: 600; text-decoration: none; }
+.se-jump a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 3px; background: var(--color-field-ink); transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--dur-short) var(--ease-out); }
+.se-jump a:hover::after, .se-jump a:focus-visible::after { transform: scaleX(1); }
+.se-jump a:active { transform: translateY(1px); }
+
+/* --------------------------------------------------------------------------
+   The two places: unequal plates, then the commitments
+   -------------------------------------------------------------------------- */
+.se-plates { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: stretch; }
+.se-plate { display: grid; align-content: space-between; gap: var(--space-lg); min-height: 320px; padding: var(--space-xl); }
+.se-plate h3 { font-size: var(--text-2xl); line-height: 1.02; letter-spacing: -0.03em; max-width: 16ch; text-wrap: balance; }
+.se-plate p:not(.se-plate__who) { max-width: 46ch; font-size: var(--text-lg); line-height: 1.45; }
+.se-plate__who { padding-top: var(--space-md); border-top: var(--rule-heavy) solid var(--color-ink); font-family: var(--font-display); font-weight: 800; font-size: var(--text-xl); letter-spacing: -0.02em; line-height: 1.1; }
+.se-plate--yours { border: var(--rule-bold) solid var(--color-rule-strong); }
+.se-plate--yours .se-plate__who { border-top-color: var(--color-rule-strong); }
+
+.se-pledge { margin-top: var(--space-xl); padding: var(--space-xl); }
+.se-pledge dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); }
+.se-pledge dt { margin-bottom: var(--space-xs); font-family: var(--font-display); font-weight: 800; font-size: var(--text-lg); letter-spacing: -0.02em; line-height: 1.15; text-wrap: balance; }
+.se-pledge dd { color: var(--color-ink-2); }
+
+/* --------------------------------------------------------------------------
+   The controls: a white sheet on the blue
+   -------------------------------------------------------------------------- */
+.se-controls__head { display: grid; gap: var(--space-lg); margin-bottom: var(--space-2xl); }
+.se-controls__head h2 { max-width: 18ch; text-wrap: balance; }
+.se-sheet { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--rule-bold); background: var(--color-sheet-rule); border: var(--rule-bold) solid var(--color-field-ink); --color-ink: var(--color-sheet-ink); --color-ink-2: var(--color-sheet-ink); --color-muted: var(--color-sheet-muted); --color-rule: var(--color-sheet-rule); --color-rule-strong: var(--color-sheet-ink); color: var(--color-sheet-ink); }
+.se-sheet li { display: grid; align-content: start; gap: var(--space-sm); padding: var(--space-xl); background: var(--color-sheet); }
+.se-sheet h3 { font-size: var(--text-xl); line-height: 1.12; letter-spacing: -0.02em; max-width: 26ch; }
+.se-sheet p:not(.se-sheet__state) { max-width: 54ch; color: var(--color-sheet-ink); }
+.se-sheet__state { margin-top: var(--space-xs); }
+.se-sheet .fx-badge, .se-table .fx-badge { min-height: 36px; padding: var(--space-xs) var(--space-sm); font-size: var(--text-sm); }
+
+/* --------------------------------------------------------------------------
+   Compliance: the table, set larger than a table usually is
+   -------------------------------------------------------------------------- */
+.se-table { min-width: 44rem; }
+.se-table thead th { padding: 0 var(--space-lg) var(--space-md) 0; border-bottom: var(--rule-heavy) solid var(--color-rule-strong); color: var(--color-muted); }
+.se-table tbody th[scope="row"], .se-table tbody td { padding-block: var(--space-lg); border-bottom: var(--rule-bold) solid var(--color-rule-strong); vertical-align: middle; }
+.se-table tbody th[scope="row"] { width: 34%; font-family: var(--font-display); font-weight: 800; font-size: var(--text-xl); letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums lining-nums; }
+.se-table tbody td:nth-child(2) { width: 46%; font-size: var(--text-lg); line-height: 1.4; color: var(--color-ink-2); }
+.se-table .fx-badge--neutral { color: var(--color-ink-2); }
+.se-note { margin-top: var(--space-2xl); padding: var(--space-xl); }
+.se-note p { max-width: 70ch; font-size: var(--text-lg); line-height: 1.5; }
+
+/* --------------------------------------------------------------------------
+   Disclosure: the one navy band
+   -------------------------------------------------------------------------- */
+.se-disclose__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-xl) var(--gap-columns); align-items: end; }
+.se-disclose h2 { max-width: 12ch; }
+.se-disclose__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); justify-items: start; }
+.se-disclose .fx-lead { color: var(--color-deep-ink); }
+.se-disclose .fx-btn--secondary:hover { --btn-bg: var(--color-deep-ink); --btn-ink: var(--color-deep); --btn-edge: var(--color-deep-ink); }
+.se-disclose .fx-btn--quiet:hover { text-decoration-color: var(--color-field); }
+
+/* --------------------------------------------------------------------------
+   The close
+   -------------------------------------------------------------------------- */
+.se-close__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-xl) var(--gap-columns); align-items: end; }
+.se-close h2 { font-size: var(--text-display); max-width: 12ch; }
+.se-close__side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); justify-items: start; }
+
+/* --------------------------------------------------------------------------
+   Narrow screens
+   -------------------------------------------------------------------------- */
+@media (max-width: 24rem) {
+  .fx-footer__reach a { font-size: 1.25rem; white-space: nowrap; }
+  .se-close .fx-btn--lg { font-size: var(--text-md); padding-inline: var(--space-md); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .se-jump a::after { transition: none; }
+}
+@media (max-width: 68rem) {
+  .se-pledge dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .se-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); margin-top: var(--space-xl); }
+}
+@media (max-width: 60rem) {
+  .se-plates, .se-sheet, .se-disclose__grid, .se-close__grid { grid-template-columns: minmax(0, 1fr); }
+  .se-plate { min-height: 0; }
+}
+@media (max-width: 40rem) {
+  .se-pledge dl { grid-template-columns: minmax(0, 1fr); }
+  .se-plate, .se-pledge, .se-note, .se-sheet li { padding: var(--space-lg); }
+  .se-facts li { font-size: var(--text-lg); }
+  .se-table tbody th[scope="row"] { position: sticky; left: 0; background: var(--color-paper); font-size: var(--text-lg); }
+}

@@ -1,0 +1,134 @@
+/* Hallmark · page: /case-studies.html · idea: two handovers, each told as work done by hand on paper and the same work taken over in blue · hero: a paper title with the four totals laid straight under it as a blue band of heavy-ruled figures · signature: the swap, a full-width split where the by-hand list sits on the paper and the Farvex list sits on the blue */
+/* Hallmark · sections: title · four totals on blue · the two deployments in one table whose "after" row is the blue · EuroFreight story with its figures on a blue panel · before and after as a paper half and a blue half · Nexus intro, then figures and the four-step run on a blue band, then the quote · the three shared decisions · the last blue field */
+/* Hallmark · dropped the totals grid beside the title, the six-column engagement table, the ledger cards, the slab band of three rows and the numbered strip of four tiles (v2) · each is recomposed above; no copy was removed */
+/* Hallmark · dropped the data-reveal and data-stagger hooks and the eyebrow keys cs.badge, eng.eyebrow, c1.eyebrow, c2.eyebrow, com.eyebrow · the sections are visible without them */
+/* Hallmark · reworded nothing: the quotes, names and every figure are the owner's and stay word for word */
+/* Hallmark · waive 59 · every seam under 120px sits where the ground changes (paper to blue to paper-2), which the gate allows from 64px · the page keeps every section the owner had and the grounds alternate */
+/* Hallmark · dismissed 25 · the 45 to 75ch warning on the Nexus quote: a two-sentence pull quote set at 44px in a 9/12 column; wider lines would run past the column */
+
+/* --------------------------------------------------------------------------
+   Head and the four totals
+   -------------------------------------------------------------------------- */
+.cs-head { padding-block: var(--space-2xl) var(--space-xl); }
+.cs-head .fx-pagehead__side { padding-bottom: var(--space-xs); }
+.cs-totals { padding-block: var(--space-2xl); }
+.cs-totals .fx-figures dd { font-size: clamp(2.5rem, 3.7vw + 0.25rem, 5rem); font-variant-numeric: tabular-nums lining-nums; }
+
+/* --------------------------------------------------------------------------
+   The two deployments in one table: the "after" row is the blue
+   -------------------------------------------------------------------------- */
+.cs-index .fx-table-wrap { overflow-x: auto; }
+.cs-table { min-width: 40rem; table-layout: fixed; }
+.cs-table thead th { padding: 0 var(--space-lg) var(--space-md) 0; border-bottom: var(--rule-heavy) solid var(--color-rule-strong); vertical-align: bottom; }
+.cs-table__corner { width: 20%; padding-left: var(--space-md); font-weight: 600; color: var(--color-muted); }
+.cs-table__case { display: grid; gap: var(--space-3xs); text-decoration: none; }
+.cs-table__case:hover .cs-table__name, .cs-table__case:focus-visible .cs-table__name { text-decoration: underline; text-decoration-color: var(--color-field); text-decoration-thickness: 6px; text-underline-offset: 0.12em; }
+.cs-table__name { font-family: var(--font-display); font-weight: 800; font-size: var(--text-2xl); letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums lining-nums; }
+.cs-table__place { font-size: var(--text-sm); font-weight: 400; color: var(--color-muted); }
+.cs-table tbody th[scope="row"] { position: sticky; left: 0; padding-block: var(--space-lg); padding-left: var(--space-md); padding-right: var(--space-lg); border-bottom: var(--rule-bold) solid var(--color-rule-strong); background: var(--color-paper-2); color: var(--color-muted); font-size: var(--text-sm); }
+.cs-table tbody td { padding: var(--space-lg) var(--space-lg) var(--space-lg) 0; border-bottom: var(--rule-bold) solid var(--color-rule-strong); font-size: var(--text-lg); line-height: 1.35; }
+.cs-table__before td { color: var(--color-ink-2); }
+.cs-table__after th[scope="row"], .cs-table__after td { background: var(--color-field); color: var(--color-field-ink); font-weight: 600; border-bottom-color: var(--color-field-ink); }
+.cs-table__after td { padding-left: var(--space-md); }
+.cs-table__after td:last-child { padding-right: var(--space-md); }
+
+/* --------------------------------------------------------------------------
+   Case 1: the story, with its figures on a blue panel
+   -------------------------------------------------------------------------- */
+.cs-case1 { padding-bottom: var(--section-gap-s); }
+.cs-case__title { max-width: 22ch; margin-bottom: var(--space-2xl); text-wrap: balance; }
+.cs-story { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl) var(--gap-columns); align-items: stretch; }
+.cs-lead { font-size: var(--text-lead); line-height: 1.5; max-width: 54ch; color: var(--color-ink-2); }
+.cs-story__text { display: grid; align-content: space-between; gap: var(--space-2xl); }
+.cs-facts { display: grid; align-content: space-between; padding: var(--space-xl); }
+.cs-facts .fx-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--space-lg); height: 100%; align-content: space-between; }
+.cs-facts .fx-figures dd { font-size: clamp(2.25rem, 3.2vw + 0.25rem, 4.25rem); font-variant-numeric: tabular-nums lining-nums; }
+
+.cs-quote { display: grid; gap: var(--space-md); padding-top: var(--space-lg); border-top: var(--rule-heavy) solid var(--color-ink); quotes: "\201C" "\201D"; }
+.cs-quote blockquote p { max-width: 46ch; font-family: var(--font-display); font-weight: 800; font-size: var(--text-xl); line-height: 1.3; letter-spacing: -0.02em; text-wrap: balance; }
+.cs-quote blockquote p::before { content: open-quote; }
+.cs-quote blockquote p::after { content: close-quote; }
+.cs-quote figcaption { display: grid; gap: var(--space-3xs); font-size: var(--text-sm); color: var(--color-muted); }
+.cs-quote figcaption strong { font-size: var(--text-md); font-weight: 600; color: var(--color-ink); }
+
+/* --------------------------------------------------------------------------
+   Case 1, the swap: paper half, blue half, edge to edge
+   -------------------------------------------------------------------------- */
+.cs-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.cs-half { display: grid; align-content: start; gap: var(--space-xl); padding-block: var(--space-3xl); }
+.cs-half--before { background: var(--color-paper-2); padding-left: max(var(--gutter), calc(100% - var(--container) / 2 + var(--gutter))); padding-right: var(--space-2xl); }
+.cs-half--after { padding-right: max(var(--gutter), calc(100% - var(--container) / 2 + var(--gutter))); padding-left: var(--space-2xl); }
+.cs-half h3 { font-size: var(--text-2xl); line-height: 1.02; letter-spacing: -0.03em; max-width: 20ch; }
+.cs-half__cta { justify-self: start; }
+.cs-list { list-style: none; display: grid; gap: var(--space-lg); }
+.cs-list li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--space-md); align-items: start; font-size: var(--text-lg); line-height: 1.4; max-width: 44ch; }
+.cs-list__icon { width: 28px; height: 28px; margin-top: var(--space-3xs); flex: none; color: var(--color-field-ink); }
+.cs-list__icon--no { color: var(--color-error); }
+.cs-table__case:active .cs-table__name { transform: translateY(1px); }
+.cs-half--before .cs-list li { color: var(--color-ink-2); }
+.cs-half--after .cs-list li { font-weight: 600; }
+
+/* --------------------------------------------------------------------------
+   Case 2: intro, then the run on a blue band, then the quote
+   -------------------------------------------------------------------------- */
+.cs-case2__head { padding-bottom: var(--section-gap-s); }
+.cs-case2__intro { margin-bottom: 0; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl) var(--gap-columns); }
+.cs-case2__intro h2 { grid-column: 1 / -1; max-width: 30ch; text-wrap: balance; }
+.cs-case2__intro .cs-lead { grid-column: 2; max-width: 56ch; }
+.cs-run { padding-block: var(--section-gap-s); }
+.cs-run__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl) var(--gap-columns); align-items: start; }
+.cs-run__metrics { display: grid; }
+.cs-run__metrics > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--space-2xs); padding-block: var(--space-md) var(--space-lg); border-top: var(--rule-heavy) solid var(--color-field-ink); }
+.cs-run__metrics dd { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.5rem, 3.4vw + 0.5rem, 4.5rem); line-height: 0.95; letter-spacing: -0.03em; font-variant-numeric: tabular-nums lining-nums; }
+.cs-run__metrics dt { font-weight: 600; }
+.cs-run__steps { gap: var(--space-xl); }
+.cs-run__steps > li::before { background: var(--color-field-ink); color: var(--color-field); }
+.cs-run__steps h3 { max-width: 24ch; }
+.cs-run__steps p { color: var(--color-field-ink); max-width: 52ch; }
+.cs-voice { padding-block: var(--section-gap-s); }
+.cs-voice__grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--gap-columns); align-items: end; }
+.cs-voice__grid .fx-btn { justify-self: end; }
+.cs-quote--wide blockquote p { max-width: 32ch; font-size: var(--text-3xl); line-height: 1.3; letter-spacing: -0.03em; }
+
+/* --------------------------------------------------------------------------
+   The three shared decisions
+   -------------------------------------------------------------------------- */
+.cs-common__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl) var(--gap-columns); align-items: start; }
+.cs-common__head { display: grid; gap: var(--space-lg); }
+.cs-common__list { list-style: none; display: grid; gap: var(--space-xl); }
+.cs-common__list li { display: grid; gap: var(--space-xs); padding-top: var(--space-md); border-top: var(--rule-heavy) solid var(--color-field); }
+.cs-common__list h3 { font-size: var(--text-2xl); line-height: 1.05; letter-spacing: -0.03em; max-width: 24ch; }
+.cs-common__list p { max-width: 54ch; color: var(--color-ink-2); }
+
+/* --------------------------------------------------------------------------
+   The close
+   -------------------------------------------------------------------------- */
+.cs-close__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-xl) var(--gap-columns); align-items: end; }
+.cs-close h2 { max-width: 14ch; }
+.cs-close__side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); justify-items: start; }
+
+/* --------------------------------------------------------------------------
+   Narrow screens
+   -------------------------------------------------------------------------- */
+@media (max-width: 24rem) {
+  .fx-footer__reach a { font-size: 1.25rem; white-space: nowrap; }
+}
+@media (max-width: 68rem) {
+  .cs-case2__intro { grid-template-columns: minmax(0, 1fr); }
+  .cs-case2__intro .cs-lead { grid-column: 1; }
+  .cs-story, .cs-run__grid, .cs-common__grid, .cs-close__grid, .cs-voice__grid { grid-template-columns: minmax(0, 1fr); }
+  .cs-voice__grid .fx-btn { justify-self: start; }
+}
+@media (max-width: 60rem) {
+  .cs-split { grid-template-columns: minmax(0, 1fr); }
+  .cs-half { padding-block: var(--space-2xl); }
+  .cs-half--before, .cs-half--after { padding-inline: var(--gutter); }
+}
+@media (max-width: 40rem) {
+  .cs-totals .fx-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-totals .fx-figures dd { font-size: clamp(2rem, 9vw, 3rem); }
+  .cs-facts { padding: var(--space-lg); }
+  .cs-facts .fx-figures dd { font-size: clamp(1.75rem, 8vw, 2.5rem); }
+  .cs-list li { font-size: var(--text-md); }
+  .cs-quote--wide blockquote p { font-size: var(--text-2xl); }
+}

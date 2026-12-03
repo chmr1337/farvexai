@@ -3,106 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Pre-deployment checklist — Farvex AI</title>
-<meta name="description" content="The five security checks we run before a release goes live: authorization, reset-token expiry, input validation, CORS and rate limiting — each with a sandbox.">
+<title>Pre-deployment checklist | Farvex AI</title>
+<meta name="description" content="The five security checks we run before a release goes live: authorization, reset-token expiry, input validation, CORS and rate limiting, each with a sandbox.">
 <meta name="keywords" content="pre-deployment checklist, IDOR, password reset token, SQL injection, XSS, CORS, rate limiting, production readiness">
 <meta name="author" content="Farvex AI">
-<link rel="canonical" href="https://www.farvexai.com/pre-deployment-checklist.html">
+<link rel="canonical" href="https://farvex.ai/pre-deployment-checklist.html">
 
 <!-- Open Graph / Social Sharing -->
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://www.farvexai.com/pre-deployment-checklist.html">
-<meta property="og:title" content="Pre-deployment checklist — Farvex AI">
+<meta property="og:url" content="https://farvex.ai/pre-deployment-checklist.html">
+<meta property="og:title" content="Pre-deployment checklist | Farvex AI">
 <meta property="og:description" content="Five security checks we run before a release goes live, each with a sandbox that shows the failure next to the fix.">
-<meta property="og:image" content="https://www.farvexai.com/farvex-logo-kit/social/farvex-og-1200x630.png">
+<meta property="og:image" content="https://farvex.ai/farvex-logo-kit/social/farvex-og-1200x630.png">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Pre-deployment checklist — Farvex AI">
-<meta name="twitter:description" content="Authorization, reset tokens, input validation, CORS and rate limiting — verified before every release.">
-<meta name="twitter:image" content="https://www.farvexai.com/farvex-logo-kit/social/farvex-og-1200x630.png">
+<meta name="twitter:title" content="Pre-deployment checklist | Farvex AI">
+<meta name="twitter:description" content="Authorization, reset tokens, input validation, CORS and rate limiting, verified before every release.">
+<meta name="twitter:image" content="https://farvex.ai/farvex-logo-kit/social/farvex-og-1200x630.png">
 
 <link rel="icon" type="image/svg+xml" href="assets/farvex-mark.svg">
-<link rel="icon" type="image/png" sizes="48x48" href="farvex-logo-kit/app-icon/farvex-icon-48.png">
-<link rel="apple-touch-icon" href="farvex-logo-kit/app-icon/farvex-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/farvex.css">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&family=Red+Hat+Mono:wght@400;500&family=Rethink+Sans:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site/site.css">
+<link rel="stylesheet" href="assets/pages/pre-deployment-checklist.css">
 
-<!-- Set the theme before first paint so there is no flash. -->
+<!-- Set the theme before first paint so there is no flash; mark that scripting runs. -->
 <script>
 (function () {
+  document.documentElement.classList.add('js');
   try {
     var t = localStorage.getItem('farvex_theme_v2');
-    if (t !== 'light' && t !== 'dark') {
-      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
+    if (t !== 'light' && t !== 'dark') t = 'light';
     document.documentElement.setAttribute('data-theme', t);
   } catch (e) {
     document.documentElement.setAttribute('data-theme', 'light');
   }
 })();
 </script>
-
-<style>
-  /* Page-local: a tick control, a progress meter and a scrolling console —
-     three things the shared design system does not provide. */
-  .pdc-check {
-    display: inline-flex;
-    align-items: flex-start;
-    gap: 10px;
-    cursor: pointer;
-  }
-  .pdc-check input {
-    width: 18px; height: 18px;
-    flex: none;
-    margin: 2px 0 0;
-    accent-color: var(--fx-accent);
-    cursor: pointer;
-  }
-  .pdc-check__label { font-size: .9375rem; font-weight: 600; color: var(--fx-text); }
-  .pdc-check__hint { display: block; font-size: .8125rem; font-weight: 400; color: var(--fx-text-muted); margin-top: 2px; }
-
-  .pdc-check--box {
-    display: flex;
-    width: 100%;
-    padding: var(--fx-s-4) var(--fx-s-5);
-    border: 1px solid var(--fx-border);
-    border-radius: var(--fx-r-sm);
-    background: var(--fx-surface-2);
-    transition: border-color var(--fx-t-fast) var(--fx-ease), background-color var(--fx-t-fast) var(--fx-ease);
-  }
-  .pdc-check--box:hover { border-color: var(--fx-border-strong); }
-  .pdc-check--box.is-active { border-color: var(--fx-ok); background: var(--fx-ok-tint); }
-
-  .pdc-meter {
-    height: 8px;
-    border-radius: var(--fx-r-pill);
-    background: var(--fx-surface-2);
-    border: 1px solid var(--fx-border);
-    overflow: hidden;
-  }
-  .pdc-meter__bar {
-    height: 100%;
-    width: 0;
-    background: var(--fx-accent);
-    transition: width var(--fx-t) var(--fx-ease);
-  }
-
-  .pdc-console {
-    min-height: 120px;
-    max-height: 280px;
-    overflow-y: auto;
-    white-space: pre-wrap;
-    word-break: break-word;
-    color: var(--fx-text-muted);
-  }
-  .pdc-console b { font-weight: 600; }
-
-  /* Current-page marker in the mobile drawer. */
-  .pdc-here { color: var(--fx-accent-strong); font-weight: 600; }
-</style>
 </head>
 <body>
 
@@ -172,510 +111,475 @@
 <main id="main">
 
   <!-- ============================ PAGE HEAD ============================ -->
-  <section class="fx-pagehead">
-    <div class="fx-container">
-      <div class="fx-pagehead__inner">
-        <span class="fx-eyebrow" data-i18n="ph.eyebrow">Release readiness</span>
-        <h1 class="fx-h1" data-i18n="ph.title">Five checks before you ship</h1>
-        <p class="fx-lead" data-i18n="ph.sub">Five checks we run before any release goes out. Each one explains what it means, what skipping it costs you, and gives you a sandbox that puts the failure next to the fix.</p>
-        <p class="fx-small fx-dim" data-i18n="ph.saved">Your ticks stay in this browser. Nothing is sent to us.</p>
-      </div>
-      <div class="fx-pagehead__art" data-parallax="0.04" aria-hidden="true">
-        <svg class="fx-art" viewBox="0 0 360 300" role="presentation" focusable="false">
-          <circle class="fx-art__halo fx-art__pulse" cx="180" cy="150" r="118"/>
-          <g class="fx-art__float"><rect class="fx-art__panel" x="52" y="40" width="256" height="46" rx="12"/><circle class="fx-art__ok" cx="80" cy="63" r="11"/><path d="M75 63l3.5 3.5 7-7" fill="none" stroke="var(--fx-surface)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect class="fx-art__line" x="102" y="59" width="120" height="8" rx="4"/></g>
-          <g class="fx-art__float fx-art__float--d1"><rect class="fx-art__panel" x="52" y="96" width="256" height="46" rx="12"/><circle class="fx-art__ok" cx="80" cy="119" r="11"/><path d="M75 119l3.5 3.5 7-7" fill="none" stroke="var(--fx-surface)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect class="fx-art__line" x="102" y="115" width="146" height="8" rx="4"/></g>
-          <g class="fx-art__float fx-art__float--d2"><rect class="fx-art__panel" x="52" y="152" width="256" height="46" rx="12"/><circle class="fx-art__ok" cx="80" cy="175" r="11"/><path d="M75 175l3.5 3.5 7-7" fill="none" stroke="var(--fx-surface)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect class="fx-art__line" x="102" y="171" width="108" height="8" rx="4"/></g>
-          <g class="fx-art__float"><rect class="fx-art__panel" x="52" y="208" width="256" height="46" rx="12"/><circle class="fx-art__ok" cx="80" cy="231" r="11"/><path d="M75 231l3.5 3.5 7-7" fill="none" stroke="var(--fx-surface)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect class="fx-art__line" x="102" y="227" width="132" height="8" rx="4"/></g>
-          <g class="fx-art__float fx-art__float--d1"><rect class="fx-art__panel-2" x="52" y="264" width="256" height="46" rx="12"/><circle cx="80" cy="287" r="10" fill="none" stroke="var(--fx-border-strong)" stroke-width="2.5"/><rect class="fx-art__line--soft" x="102" y="283" width="96" height="8" rx="4"/></g>
-        </svg>
+  <section class="fx-pagehead pc-head" aria-labelledby="pdTitle">
+    <div class="fx-container fx-pagehead__inner">
+      <h1 id="pdTitle" data-i18n="ph.title">Five checks before you ship</h1>
+      <div class="fx-pagehead__side">
+        <p class="fx-lead" data-i18n="ph.sub">Each check comes with a sandbox: the failure next to the fix.</p>
       </div>
     </div>
   </section>
 
-  <!-- ============================ READINESS ============================ -->
-  <section class="fx-section" id="readiness">
-    <div class="fx-container">
-      <div class="fx-section-head">
-        <span class="fx-eyebrow" data-i18n="sum.eyebrow">Progress</span>
-        <h2 class="fx-h2" data-i18n="sum.h2">Where this release currently stands</h2>
+  <!-- ============================ THE HANDOVER SHEET ============================ -->
+  <section class="pc-sheet" id="readiness" aria-labelledby="readyTitle">
+    <div class="fx-container pc-sheet__grid">
+      <div class="pc-sheet__intro">
+        <h2 class="fx-h2" id="readyTitle" data-i18n="sum.h2">Where this release currently stands</h2>
         <p class="fx-lead" data-i18n="sum.sub">Tick a check once you have verified it in your own environment. The sandboxes below explain each one, but they never tick anything for you.</p>
+        <p class="pc-sheet__saved" data-i18n="ph.saved">Your ticks stay in this browser. Nothing is sent to us.</p>
       </div>
 
-      <div class="fx-grid fx-grid--3" data-reveal data-stagger>
-        <div class="fx-stat">
-          <span class="fx-stat__value fx-stat__value--accent fx-tnum" id="statChecked">0 / 5</span>
-          <span class="fx-stat__label" data-i18n="sum.stat1">Signed off</span>
-        </div>
-        <div class="fx-stat">
-          <span class="fx-stat__value fx-stat__value--accent fx-tnum" id="statPercent">0%</span>
-          <span class="fx-stat__label" data-i18n="sum.stat2">Readiness</span>
-        </div>
-        <div class="fx-stat">
-          <span class="fx-stat__value fx-tnum" id="statOpen">5</span>
-          <span class="fx-stat__label" data-i18n="sum.stat3">Still open</span>
-        </div>
-      </div>
-
-      <div class="fx-card fx-card--pad-lg fx-mt-6" data-reveal>
-        <div class="fx-row fx-row--between">
-          <h3 class="fx-h3" id="statusHeading" data-i18n="sum.cardTitle">Release status</h3>
-          <span class="fx-badge fx-badge--bad" id="readinessStatusBadge">0 of 5 verified — not ready</span>
+      <aside class="pc-slip">
+        <div class="pc-slip__head">
+          <h3 class="pc-slip__title" id="statusHeading" data-i18n="sum.cardTitle">Release status</h3>
+          <span class="fx-badge fx-badge--bad" id="readinessStatusBadge">0 of 5 verified: not ready</span>
         </div>
 
-        <div class="pdc-meter fx-mt-4" id="readinessMeter" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-labelledby="statusHeading">
-          <div class="pdc-meter__bar" id="readinessBar"></div>
+        <div class="pc-meter" id="readinessMeter" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-labelledby="statusHeading">
+          <div class="pc-meter__bar" id="readinessBar"></div>
         </div>
 
         <h4 class="fx-sr" id="pillsHeading" data-i18n="sum.pills">Status of each check</h4>
-        <div class="fx-row fx-mt-6">
-          <span class="fx-badge fx-badge--neutral" id="pillAuth">Authorization: pending</span>
-          <span class="fx-badge fx-badge--neutral" id="pillToken">Reset tokens: pending</span>
-          <span class="fx-badge fx-badge--neutral" id="pillInput">Input validation: pending</span>
-          <span class="fx-badge fx-badge--neutral" id="pillCors">CORS: pending</span>
-          <span class="fx-badge fx-badge--neutral" id="pillRate">Rate limits: pending</span>
-        </div>
+        <ol class="pc-slip__list" aria-labelledby="pillsHeading">
+          <li><a class="pc-slip__row" href="#authorization"><span class="fx-badge fx-badge--neutral" id="pillAuth">Authorization: pending</span></a></li>
+          <li><a class="pc-slip__row" href="#reset-tokens"><span class="fx-badge fx-badge--neutral" id="pillToken">Reset tokens: pending</span></a></li>
+          <li><a class="pc-slip__row" href="#input-validation"><span class="fx-badge fx-badge--neutral" id="pillInput">Input validation: pending</span></a></li>
+          <li><a class="pc-slip__row" href="#cors"><span class="fx-badge fx-badge--neutral" id="pillCors">CORS: pending</span></a></li>
+          <li><a class="pc-slip__row" href="#rate-limiting"><span class="fx-badge fx-badge--neutral" id="pillRate">Rate limits: pending</span></a></li>
+        </ol>
 
-        <div class="fx-btn-group fx-mt-6">
-          <button type="button" class="fx-btn fx-btn--secondary" id="btnVerifyAll" data-i18n="sum.btnAll">Mark all five verified</button>
-          <button type="button" class="fx-btn fx-btn--quiet" id="btnResetAll" data-i18n="sum.btnReset">Clear the checklist</button>
-          <a href="#sign-off" class="fx-btn fx-btn--ghost" data-i18n="sum.btnExport">Export the result</a>
+        <div class="pc-slip__actions">
+          <button type="button" class="fx-btn fx-btn--secondary fx-btn--sm" id="btnVerifyAll" data-i18n="sum.btnAll">Mark all five verified</button>
+          <button type="button" class="fx-btn fx-btn--quiet fx-btn--sm" id="btnResetAll" data-i18n="sum.btnReset">Clear the checklist</button>
+          <a href="#sign-off" class="fx-btn fx-btn--ghost fx-btn--sm" data-i18n="sum.btnExport">Export the result</a>
         </div>
 
         <p class="fx-formnote" id="checklistNote" role="status"></p>
-      </div>
+      </aside>
+
+      <dl class="fx-figures pc-figures">
+        <div>
+          <dt data-i18n="sum.stat1">Signed off</dt>
+          <dd class="fx-tnum" id="statChecked">0 / 5</dd>
+        </div>
+        <div>
+          <dt data-i18n="sum.stat2">Readiness</dt>
+          <dd class="fx-tnum" id="statPercent">0%</dd>
+        </div>
+        <div>
+          <dt data-i18n="sum.stat3">Still open</dt>
+          <dd class="fx-tnum" id="statOpen">5</dd>
+        </div>
+      </dl>
     </div>
   </section>
 
-  <!-- ==================== 1. AUTHORIZATION ==================== -->
-  <section class="fx-section fx-section--alt" id="authorization">
-    <div class="fx-container">
-      <div class="fx-section-head">
-        <span class="fx-eyebrow" data-i18n="p1.eyebrow">Check 1 of 5 — access control</span>
-        <h2 class="fx-h2" data-i18n="p1.title">Users can only reach records they own</h2>
-      </div>
+  <!-- ============================ THE FIVE CHECKS ============================ -->
+  <ol class="pc-checks">
 
-      <div class="fx-card fx-card--pad-lg" id="cardPillar1" data-reveal>
-        <div class="fx-grid fx-grid--2" data-reveal data-stagger>
-          <div class="fx-stack">
-            <h3 class="fx-h3" data-i18n="lbl.means">What it means</h3>
-            <p class="fx-body">
-              <strong data-i18n="p1.means.a">Authentication proves who you are.</strong>
-              <span data-i18n="p1.means.b">Authorization decides what you may open.</span>
-            </p>
-            <p class="fx-body" data-i18n="p1.means.c">Every protected endpoint has to confirm the caller actually owns the record being requested, normally by matching the record's owner ID against the signed-in user's ID.</p>
-          </div>
+          <!-- ==================== 1. AUTHORIZATION ==================== -->
+          <li class="pc-checks__item">
+            <section class="pc-check" id="authorization" aria-labelledby="p1Title">
+              <div class="fx-container pc-check__inner" id="cardPillar1">
+                <h2 class="pc-check__title" id="p1Title" data-i18n="p1.title">Users can only reach records they own</h2>
 
-          <div class="fx-stack">
-            <h3 class="fx-h3" data-i18n="lbl.why">Why it matters before you ship</h3>
-            <p class="fx-body" data-i18n="p1.why.a">The failure has a name: an insecure direct object reference, usually shortened to IDOR. It is the most common serious bug we find in web applications.</p>
-            <p class="fx-body">
-              <span data-i18n="p1.why.b">If</span>
-              <code class="fx-mono">/api/orders/123</code>
-              <span data-i18n="p1.why.c">hands back the order without checking who asked, anyone can walk the ID range and read other customers' data.</span>
-            </p>
-            <p class="fx-body" data-i18n="p1.why.d">Random UUIDs make guessing harder, but a UUID is not an authorization check. You still need an explicit ownership test on every request.</p>
-          </div>
-        </div>
+                <div class="pc-more-set">
+                  <details class="pc-more">
+                    <summary class="pc-more__sum"><h3 class="pc-more__title" data-i18n="lbl.means">What it means</h3><span class="pc-more__icon" aria-hidden="true"></span></summary>
+                    <div class="pc-more__body">
+                      <p>
+                        <strong data-i18n="p1.means.a">Authentication proves who you are.</strong>
+                        <span data-i18n="p1.means.b">Authorization decides what you may open.</span>
+                      </p>
+                      <p data-i18n="p1.means.c">Every protected endpoint has to confirm the caller actually owns the record being requested, normally by matching the record’s owner ID against the signed-in user’s ID.</p>
+                    </div>
+                  </details>
+                  <details class="pc-more">
+                    <summary class="pc-more__sum"><h3 class="pc-more__title" data-i18n="lbl.why">Why it matters before you ship</h3><span class="pc-more__icon" aria-hidden="true"></span></summary>
+                    <div class="pc-more__body">
+                      <p data-i18n="p1.why.a">The failure has a name: an insecure direct object reference, usually shortened to IDOR. It is the most common serious bug we find in web applications.</p>
+                      <p>
+                        <span data-i18n="p1.why.b">If</span>
+                        <code class="fx-mono">/api/orders/123</code>
+                        <span data-i18n="p1.why.c">hands back the order without checking who asked, anyone can walk the ID range and read other customers’ data.</span>
+                      </p>
+                      <p data-i18n="p1.why.d">Random UUIDs make guessing harder, but a UUID is not an authorization check. You still need an explicit ownership test on every request.</p>
+                    </div>
+                  </details>
+                </div>
 
-        <hr class="fx-divider">
+                <label class="pc-tick" for="chkPillar1" id="toggleLabel1">
+                  <input type="checkbox" id="chkPillar1">
+                  <span>
+                    <span class="pc-tick__label" data-i18n="lbl.verified">Verified in our environment</span>
+                    <span class="pc-tick__hint" data-i18n="p1.hint">Every protected endpoint asserts ownership, not merely a valid session.</span>
+                  </span>
+                </label>
 
-        <label class="pdc-check pdc-check--box" for="chkPillar1" id="toggleLabel1">
-          <input type="checkbox" id="chkPillar1">
-          <span>
-            <span class="pdc-check__label" data-i18n="lbl.verified">Verified in our environment</span>
-            <span class="pdc-check__hint" data-i18n="p1.hint">Every protected endpoint asserts ownership, not merely a valid session.</span>
-          </span>
-        </label>
+                <div class="pc-lab">
+                  <h3 class="pc-lab__title" data-i18n="p1.labTitle">Try it: one request, with the check and without</h3>
+                  <div class="pc-lab__split">
+                    <div class="pc-lab__controls">
+                      <div class="fx-field-group">
+                        <label class="fx-label" for="simCallerUuid" data-i18n="p1.labCaller">Signed-in user</label>
+                        <select id="simCallerUuid" class="fx-select">
+                          <option value="usr_userA_9918" data-i18n="p1.optUserA">User A (usr_userA_9918)</option>
+                          <option value="usr_userB_4402" data-i18n="p1.optUserB">User B (usr_userB_4402)</option>
+                          <option value="usr_outsider_666" data-i18n="p1.optOther">Unrelated account (usr_outsider_666)</option>
+                        </select>
+                      </div>
+                      <div class="fx-field-group">
+                        <label class="fx-label" for="simTargetResource" data-i18n="p1.labTarget">Record requested</label>
+                        <select id="simTargetResource" class="fx-select">
+                          <option value="ord_101_userA" data-i18n="p1.optOrd101">Order 101, owned by User A</option>
+                          <option value="ord_102_userB" data-i18n="p1.optOrd102">Order 102, owned by User B</option>
+                          <option value="inv_908_userB" data-i18n="p1.optInv908">Invoice 908, owned by User B</option>
+                        </select>
+                      </div>
+                      <label class="pc-tick pc-tick--inline" for="simEnforceOwnership">
+                        <input type="checkbox" id="simEnforceOwnership" checked>
+                        <span class="pc-tick__label" data-i18n="p1.labEnforce">Enforce the ownership check</span>
+                      </label>
+                      <div class="pc-lab__run">
+                        <button type="button" class="fx-btn fx-btn--secondary fx-btn--sm" id="btnSimAuth" data-i18n="p1.labRun">Send the request</button>
+                      </div>
+                    </div>
 
-        <div class="fx-mt-8">
-          <div class="fx-row fx-row--between">
-            <h3 class="fx-h3" data-i18n="p1.labTitle">Try it: one request, with the check and without</h3>
-            <span class="fx-badge fx-badge--neutral" data-i18n="lbl.sandbox">Sandbox</span>
-          </div>
-
-          <div class="fx-grid fx-grid--2 fx-mt-6" data-reveal data-stagger>
-            <div class="fx-field">
-              <label class="fx-label" for="simCallerUuid" data-i18n="p1.labCaller">Signed-in user</label>
-              <select id="simCallerUuid" class="fx-select">
-                <option value="usr_userA_9918" data-i18n="p1.optUserA">User A — usr_userA_9918</option>
-                <option value="usr_userB_4402" data-i18n="p1.optUserB">User B — usr_userB_4402</option>
-                <option value="usr_outsider_666" data-i18n="p1.optOther">Unrelated account — usr_outsider_666</option>
-              </select>
-            </div>
-            <div class="fx-field">
-              <label class="fx-label" for="simTargetResource" data-i18n="p1.labTarget">Record requested</label>
-              <select id="simTargetResource" class="fx-select">
-                <option value="ord_101_userA" data-i18n="p1.optOrd101">Order 101 — owned by User A</option>
-                <option value="ord_102_userB" data-i18n="p1.optOrd102">Order 102 — owned by User B</option>
-                <option value="inv_908_userB" data-i18n="p1.optInv908">Invoice 908 — owned by User B</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="fx-row fx-mt-6">
-            <label class="pdc-check" for="simEnforceOwnership">
-              <input type="checkbox" id="simEnforceOwnership" checked>
-              <span class="pdc-check__label" data-i18n="p1.labEnforce">Enforce the ownership check</span>
-            </label>
-            <button type="button" class="fx-btn fx-btn--secondary fx-btn--sm" id="btnSimAuth" data-i18n="p1.labRun">Send the request</button>
-          </div>
-
-          <div class="fx-code fx-mt-6">
-            <div class="fx-code__bar">
-              <span data-i18n="p1.labBar">Server response</span>
-              <span class="fx-mono">GET /api/resources/:id</span>
-            </div>
-            <pre class="fx-code__body pdc-console" id="consoleAuth" tabindex="0" aria-live="polite"></pre>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 2. RESET TOKENS ==================== -->
-  <section class="fx-section" id="reset-tokens">
-    <div class="fx-container">
-      <div class="fx-section-head">
-        <span class="fx-eyebrow" data-i18n="p2.eyebrow">Check 2 of 5 — account recovery</span>
-        <h2 class="fx-h2" data-i18n="p2.title">Reset links expire, and work exactly once</h2>
-      </div>
-
-      <div class="fx-card fx-card--pad-lg" id="cardPillar2" data-reveal>
-        <div class="fx-grid fx-grid--2" data-reveal data-stagger>
-          <div class="fx-stack">
-            <h3 class="fx-h3" data-i18n="lbl.means">What it means</h3>
-            <p class="fx-body" data-i18n="p2.means.a">A reset link carries a single-use token. That token needs a short lifetime — fifteen to sixty minutes is normal — and must stop working the moment it is used or a newer one is issued.</p>
-          </div>
-
-          <div class="fx-stack">
-            <h3 class="fx-h3" data-i18n="lbl.why">Why it matters before you ship</h3>
-            <p class="fx-body" data-i18n="p2.why.a">Reset links land in mailboxes. Mailboxes get forwarded, screenshotted, left open on shared machines and turn up in breach dumps.</p>
-            <p class="fx-body" data-i18n="p2.why.b">A token with no expiry is a permanent back door into the account. A short lifetime shrinks that window from forever down to minutes.</p>
-          </div>
-        </div>
-
-        <hr class="fx-divider">
-
-        <label class="pdc-check pdc-check--box" for="chkPillar2" id="toggleLabel2">
-          <input type="checkbox" id="chkPillar2">
-          <span>
-            <span class="pdc-check__label" data-i18n="lbl.verified">Verified in our environment</span>
-            <span class="pdc-check__hint" data-i18n="p2.hint">Tokens expire, work once, and die when a newer one is issued.</span>
-          </span>
-        </label>
-
-        <div class="fx-mt-8">
-          <div class="fx-row fx-row--between">
-            <h3 class="fx-h3" data-i18n="p2.labTitle">Try it: the life of a single reset token</h3>
-            <span class="fx-badge fx-badge--neutral" data-i18n="lbl.sandbox">Sandbox</span>
-          </div>
-
-          <ol class="fx-steps fx-steps--connected fx-mt-6">
-            <li class="fx-step">
-              <span class="fx-step__num">1</span>
-              <div>
-                <div class="fx-step__title" data-i18n="p2.s1t">Issue the reset link</div>
-                <p class="fx-step__text" data-i18n="p2.s1d">Creates a single-use token with a fifteen-minute lifetime.</p>
-                <p class="fx-mt-4"><button type="button" class="fx-btn fx-btn--secondary fx-btn--sm" id="btnTokenIssue" data-i18n="p2.s1b">Issue token</button></p>
+                    <div class="fx-code pc-lab__out">
+                      <div class="fx-code__bar">
+                        <span data-i18n="p1.labBar">Server response</span>
+                        <span class="fx-mono">GET /api/resources/:id</span>
+                      </div>
+                      <pre class="fx-code__body pc-console" id="consoleAuth" tabindex="0" aria-live="polite"></pre>
+                    </div>
+                  </div>
+                </div>
               </div>
-            </li>
-            <li class="fx-step">
-              <span class="fx-step__num">2</span>
-              <div>
-                <div class="fx-step__title" data-i18n="p2.s2t">Let time pass</div>
-                <p class="fx-step__text" data-i18n="p2.s2d">Moves the clock twenty minutes on, past the token's lifetime.</p>
-                <p class="fx-mt-4"><button type="button" class="fx-btn fx-btn--secondary fx-btn--sm" id="btnTokenAdvance" data-i18n="p2.s2b">Skip forward 20 minutes</button></p>
+            </section>
+          </li>
+
+          <!-- ==================== 2. RESET TOKENS ==================== -->
+          <li class="pc-checks__item">
+            <section class="pc-check" id="reset-tokens" aria-labelledby="p2Title">
+              <div class="fx-container pc-check__inner" id="cardPillar2">
+                <h2 class="pc-check__title" id="p2Title" data-i18n="p2.title">Reset links expire, and work exactly once</h2>
+
+                <div class="pc-more-set">
+                  <details class="pc-more">
+                    <summary class="pc-more__sum"><h3 class="pc-more__title" data-i18n="lbl.means">What it means</h3><span class="pc-more__icon" aria-hidden="true"></span></summary>
+                    <div class="pc-more__body">
+                      <p data-i18n="p2.means.a">A reset link carries a single-use token. That token needs a short lifetime (fifteen to sixty minutes is normal) and must stop working the moment it is used or a newer one is issued.</p>
+                    </div>
+                  </details>
+                  <details class="pc-more">
+                    <summary class="pc-more__sum"><h3 class="pc-more__title" data-i18n="lbl.why">Why it matters before you ship</h3><span class="pc-more__icon" aria-hidden="true"></span></summary>
+                    <div class="pc-more__body">
+                      <p data-i18n="p2.why.a">Reset links land in mailboxes. Mailboxes get forwarded, screenshotted, left open on shared machines and turn up in breach dumps.</p>
+                      <p data-i18n="p2.why.b">A token with no expiry is a permanent back door into the account. A short lifetime shrinks that window from forever down to minutes.</p>
+                    </div>
+                  </details>
+                </div>
+
+                <label class="pc-tick" for="chkPillar2" id="toggleLabel2">
+                  <input type="checkbox" id="chkPillar2">
+                  <span>
+                    <span class="pc-tick__label" data-i18n="lbl.verified">Verified in our environment</span>
+                    <span class="pc-tick__hint" data-i18n="p2.hint">Tokens expire, work once, and die when a newer one is issued.</span>
+                  </span>
+                </label>
+
+                <div class="pc-lab">
+                  <h3 class="pc-lab__title" data-i18n="p2.labTitle">Try it: the life of a single reset token</h3>
+                  <div class="pc-lab__split pc-lab__split--steps">
+                    <ol class="pc-tokensteps">
+                      <li class="pc-tokensteps__item">
+                        <span class="pc-tokensteps__num">1</span>
+                        <div class="pc-tokensteps__body">
+                          <div class="pc-tokensteps__title" data-i18n="p2.s1t">Issue the reset link</div>
+                          <p class="pc-tokensteps__text" data-i18n="p2.s1d">Creates a single-use token with a fifteen-minute lifetime.</p>
+                        </div>
+                        <button type="button" class="fx-btn fx-btn--secondary fx-btn--sm" id="btnTokenIssue" data-i18n="p2.s1b">Issue token</button>
+                      </li>
+                      <li class="pc-tokensteps__item">
+                        <span class="pc-tokensteps__num">2</span>
+                        <div class="pc-tokensteps__body">
+                          <div class="pc-tokensteps__title" data-i18n="p2.s2t">Let time pass</div>
+                          <p class="pc-tokensteps__text" data-i18n="p2.s2d">Moves the clock twenty minutes on, past the token’s lifetime.</p>
+                        </div>
+                        <button type="button" class="fx-btn fx-btn--secondary fx-btn--sm" id="btnTokenAdvance" data-i18n="p2.s2b">Skip forward 20 minutes</button>
+                      </li>
+                      <li class="pc-tokensteps__item">
+                        <span class="pc-tokensteps__num">3</span>
+                        <div class="pc-tokensteps__body">
+                          <div class="pc-tokensteps__title" data-i18n="p2.s3t">Redeem the token</div>
+                          <p class="pc-tokensteps__text" data-i18n="p2.s3d">A live token sets the password once. An expired or spent token is refused.</p>
+                        </div>
+                        <button type="button" class="fx-btn fx-btn--secondary fx-btn--sm" id="btnTokenRedeem" data-i18n="p2.s3b">Redeem token</button>
+                      </li>
+                      <li class="pc-tokensteps__item">
+                        <span class="pc-tokensteps__num">4</span>
+                        <div class="pc-tokensteps__body">
+                          <div class="pc-tokensteps__title" data-i18n="p2.s4t">Request another reset</div>
+                          <p class="pc-tokensteps__text" data-i18n="p2.s4d">Issuing a new token has to kill the previous one immediately.</p>
+                        </div>
+                        <button type="button" class="fx-btn fx-btn--secondary fx-btn--sm" id="btnTokenReissue" data-i18n="p2.s4b">Request a new token</button>
+                      </li>
+                    </ol>
+
+                    <div class="fx-code pc-lab__out">
+                      <div class="fx-code__bar">
+                        <span data-i18n="p2.labBar">Token store</span>
+                        <span class="fx-mono">POST /auth/reset</span>
+                      </div>
+                      <pre class="fx-code__body pc-console" id="consoleToken" tabindex="0" aria-live="polite"></pre>
+                    </div>
+                  </div>
+                </div>
               </div>
-            </li>
-            <li class="fx-step">
-              <span class="fx-step__num">3</span>
-              <div>
-                <div class="fx-step__title" data-i18n="p2.s3t">Redeem the token</div>
-                <p class="fx-step__text" data-i18n="p2.s3d">A live token sets the password once. An expired or spent token is refused.</p>
-                <p class="fx-mt-4"><button type="button" class="fx-btn fx-btn--secondary fx-btn--sm" id="btnTokenRedeem" data-i18n="p2.s3b">Redeem token</button></p>
+            </section>
+          </li>
+
+          <!-- ==================== 3. INPUT VALIDATION ==================== -->
+          <li class="pc-checks__item">
+            <section class="pc-check" id="input-validation" aria-labelledby="p3Title">
+              <div class="fx-container pc-check__inner" id="cardPillar3">
+                <h2 class="pc-check__title" id="p3Title" data-i18n="p3.title">Treat every value from the client as hostile</h2>
+
+                <div class="pc-more-set">
+                  <details class="pc-more">
+                    <summary class="pc-more__sum"><h3 class="pc-more__title" data-i18n="lbl.means">What it means</h3><span class="pc-more__icon" aria-hidden="true"></span></summary>
+                    <div class="pc-more__body">
+                      <p>
+                        <strong data-i18n="p3.means.a">Assume everything the client sends is hostile.</strong>
+                        <span data-i18n="p3.means.b">Validate types, lengths and formats before anything else runs.</span>
+                      </p>
+                      <p>
+                        <span data-i18n="p3.means.c">Use parameterised queries or an ORM so input can never change the shape of a SQL statement, and escape anything rendered back into a page so an injected</span>
+                        <code class="fx-mono">&lt;script&gt;</code>
+                        <span data-i18n="p3.means.d">tag cannot run in somebody else’s browser.</span>
+                      </p>
+                    </div>
+                  </details>
+                  <details class="pc-more">
+                    <summary class="pc-more__sum"><h3 class="pc-more__title" data-i18n="lbl.why">Why it matters before you ship</h3><span class="pc-more__icon" aria-hidden="true"></span></summary>
+                    <div class="pc-more__body">
+                      <p data-i18n="p3.why.a">SQL injection can read or drop an entire database. Cross-site scripting can steal a session and become account takeover.</p>
+                      <p data-i18n="p3.why.b">Both have sat in the OWASP Top 10 for over a decade because they keep working, usually on the one field somebody forgot.</p>
+                    </div>
+                  </details>
+                </div>
+
+                <label class="pc-tick" for="chkPillar3" id="toggleLabel3">
+                  <input type="checkbox" id="chkPillar3">
+                  <span>
+                    <span class="pc-tick__label" data-i18n="lbl.verified">Verified in our environment</span>
+                    <span class="pc-tick__hint" data-i18n="p3.hint">Every query is parameterised and every rendered output is escaped.</span>
+                  </span>
+                </label>
+
+                <div class="pc-lab pc-lab--stacked">
+                  <h3 class="pc-lab__title" data-i18n="p3.labTitle">Try it: the same payload, raw and handled</h3>
+                  <div class="pc-lab__payload">
+                    <div class="fx-field-group">
+                      <label class="fx-label" for="simPayloadInput" data-i18n="p3.labInput">Value submitted by the client</label>
+                      <input type="text" id="simPayloadInput" class="fx-input fx-mono" value="admin' OR '1'='1' -- &lt;script&gt;alert(document.cookie)&lt;/script&gt;">
+                      <span class="fx-help" data-i18n="p3.labHelp">Edit it if you like. Nothing leaves this page.</span>
+                    </div>
+                    <button type="button" class="fx-btn fx-btn--secondary pc-lab__go" id="btnSimSanitize" data-i18n="p3.labRun">Run the checks</button>
+                  </div>
+
+                  <div class="fx-code pc-lab__out">
+                    <div class="fx-code__bar">
+                      <span data-i18n="p3.labBar">Handling result</span>
+                      <span class="fx-mono">POST /api/login</span>
+                    </div>
+                    <pre class="fx-code__body pc-console" id="consoleSanitize" tabindex="0" aria-live="polite"></pre>
+                  </div>
+                </div>
               </div>
-            </li>
-            <li class="fx-step">
-              <span class="fx-step__num">4</span>
-              <div>
-                <div class="fx-step__title" data-i18n="p2.s4t">Request another reset</div>
-                <p class="fx-step__text" data-i18n="p2.s4d">Issuing a new token has to kill the previous one immediately.</p>
-                <p class="fx-mt-4"><button type="button" class="fx-btn fx-btn--secondary fx-btn--sm" id="btnTokenReissue" data-i18n="p2.s4b">Request a new token</button></p>
+            </section>
+          </li>
+
+          <!-- ==================== 4. CORS ==================== -->
+          <li class="pc-checks__item">
+            <section class="pc-check" id="cors" aria-labelledby="p4Title">
+              <div class="fx-container pc-check__inner" id="cardPillar4">
+                <h2 class="pc-check__title" id="p4Title" data-i18n="p4.title">The API answers your own domains only</h2>
+
+                <div class="pc-more-set">
+                  <details class="pc-more">
+                    <summary class="pc-more__sum"><h3 class="pc-more__title" data-i18n="lbl.means">What it means</h3><span class="pc-more__icon" aria-hidden="true"></span></summary>
+                    <div class="pc-more__body">
+                      <p>
+                        <strong data-i18n="p4.means.a">CORS, or cross-origin resource sharing, tells browsers which sites may call your API.</strong>
+                        <span data-i18n="p4.means.b">In production that list holds your own domains: not a wildcard, not localhost, not whatever was convenient while developing.</span>
+                      </p>
+                      <div class="fx-callout pc-more__note">
+                        <p>
+                          <strong data-i18n="p4.note.a">CORS is a browser protection.</strong>
+                          <span data-i18n="p4.note.b">It does nothing about server-to-server requests. Authentication and authorization still do the real work.</span>
+                        </p>
+                      </div>
+                    </div>
+                  </details>
+                  <details class="pc-more">
+                    <summary class="pc-more__sum"><h3 class="pc-more__title" data-i18n="lbl.why">Why it matters before you ship</h3><span class="pc-more__icon" aria-hidden="true"></span></summary>
+                    <div class="pc-more__body">
+                      <p data-i18n="p4.why.a">A wide-open policy lets a malicious site make authenticated calls to your API from a victim’s browser, leaking data or acting on that person’s behalf.</p>
+                      <p>
+                        <span data-i18n="p4.why.b">Teams ship</span>
+                        <code class="fx-mono">Access-Control-Allow-Origin: *</code>
+                        <span data-i18n="p4.why.c">out of a development config more often than anyone would like, and usually notice only once something abuses it.</span>
+                      </p>
+                    </div>
+                  </details>
+                </div>
+
+                <label class="pc-tick" for="chkPillar4" id="toggleLabel4">
+                  <input type="checkbox" id="chkPillar4">
+                  <span>
+                    <span class="pc-tick__label" data-i18n="lbl.verified">Verified in our environment</span>
+                    <span class="pc-tick__hint" data-i18n="p4.hint">The production allow-list holds our own origins and nothing else.</span>
+                  </span>
+                </label>
+
+                <div class="pc-lab">
+                  <h3 class="pc-lab__title" data-i18n="p4.labTitle">Try it: which origins get through</h3>
+                  <div class="pc-lab__split pc-lab__split--flip">
+                    <div class="pc-lab__controls">
+                      <div class="fx-field-group">
+                        <label class="fx-label" for="simCorsOrigin" data-i18n="p4.labOrigin">Origin header on the request</label>
+                        <select id="simCorsOrigin" class="fx-select">
+                          <option value="https://farvex.ai" data-i18n="p4.opt1">https://farvex.ai (production)</option>
+                          <option value="https://www.farvex.ai" data-i18n="p4.opt2">https://www.farvex.ai (production subdomain)</option>
+                          <option value="http://localhost:3000" data-i18n="p4.opt3">http://localhost:3000 (a development machine)</option>
+                          <option value="https://phishing-clone.example" data-i18n="p4.opt4">https://phishing-clone.example (unknown third party)</option>
+                          <option value="*" data-i18n="p4.opt5">* (a wildcard left over from development)</option>
+                        </select>
+                      </div>
+                      <div class="pc-lab__run">
+                        <button type="button" class="fx-btn fx-btn--secondary fx-btn--sm" id="btnSimCors" data-i18n="p4.labRun">Check the preflight</button>
+                      </div>
+                    </div>
+
+                    <div class="fx-code pc-lab__out">
+                      <div class="fx-code__bar">
+                        <span data-i18n="p4.labBar">Preflight result</span>
+                        <span class="fx-mono">OPTIONS /api/</span>
+                      </div>
+                      <pre class="fx-code__body pc-console" id="consoleCors" tabindex="0" aria-live="polite"></pre>
+                    </div>
+                  </div>
+                </div>
               </div>
-            </li>
-          </ol>
+            </section>
+          </li>
 
-          <div class="fx-code fx-mt-6">
-            <div class="fx-code__bar">
-              <span data-i18n="p2.labBar">Token store</span>
-              <span class="fx-mono">POST /auth/reset</span>
-            </div>
-            <pre class="fx-code__body pdc-console" id="consoleToken" tabindex="0" aria-live="polite"></pre>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+          <!-- ==================== 5. RATE LIMITING ==================== -->
+          <li class="pc-checks__item">
+            <section class="pc-check" id="rate-limiting" aria-labelledby="p5Title">
+              <div class="fx-container pc-check__inner" id="cardPillar5">
+                <h2 class="pc-check__title" id="p5Title" data-i18n="p5.title">Expensive endpoints need a ceiling</h2>
 
-  <!-- ==================== 3. INPUT VALIDATION ==================== -->
-  <section class="fx-section fx-section--alt" id="input-validation">
-    <div class="fx-container">
-      <div class="fx-section-head">
-        <span class="fx-eyebrow" data-i18n="p3.eyebrow">Check 3 of 5 — untrusted input</span>
-        <h2 class="fx-h2" data-i18n="p3.title">Treat every value from the client as hostile</h2>
-      </div>
+                <div class="pc-more-set">
+                  <details class="pc-more">
+                    <summary class="pc-more__sum"><h3 class="pc-more__title" data-i18n="lbl.means">What it means</h3><span class="pc-more__icon" aria-hidden="true"></span></summary>
+                    <div class="pc-more__body">
+                      <p data-i18n="p5.means.a">Cap how many requests one client (identified by IP address, account or API key) can make inside a time window.</p>
+                      <p data-i18n="p5.means.b">Put tighter limits on the expensive and abusable routes: sign-in, password reset, sign-up, search, and anything that sends email or SMS.</p>
+                    </div>
+                  </details>
+                  <details class="pc-more">
+                    <summary class="pc-more__sum"><h3 class="pc-more__title" data-i18n="lbl.why">Why it matters before you ship</h3><span class="pc-more__icon" aria-hidden="true"></span></summary>
+                    <div class="pc-more__body">
+                      <p data-i18n="p5.why.a">Without a ceiling, four things are on the table:</p>
+                      <ul class="pc-risks">
+                        <li>
+                          <span><strong data-i18n="p5.r1a">Brute force</strong> <span data-i18n="p5.r1b">against sign-in and password-reset endpoints.</span></span>
+                        </li>
+                        <li>
+                          <span><strong data-i18n="p5.r2a">Credential stuffing</strong> <span data-i18n="p5.r2b">run at the scale of a leaked password list.</span></span>
+                        </li>
+                        <li>
+                          <span><strong data-i18n="p5.r3a">Denial of service</strong> <span data-i18n="p5.r3b">from one noisy client, deliberate or not.</span></span>
+                        </li>
+                        <li>
+                          <span><strong data-i18n="p5.r4a">A surprise cloud bill</strong> <span data-i18n="p5.r4b">when something loops your costliest route overnight.</span></span>
+                        </li>
+                      </ul>
+                    </div>
+                  </details>
+                </div>
 
-      <div class="fx-card fx-card--pad-lg" id="cardPillar3" data-reveal>
-        <div class="fx-grid fx-grid--2" data-reveal data-stagger>
-          <div class="fx-stack">
-            <h3 class="fx-h3" data-i18n="lbl.means">What it means</h3>
-            <p class="fx-body">
-              <strong data-i18n="p3.means.a">Assume everything the client sends is hostile.</strong>
-              <span data-i18n="p3.means.b">Validate types, lengths and formats before anything else runs.</span>
-            </p>
-            <p class="fx-body">
-              <span data-i18n="p3.means.c">Use parameterised queries or an ORM so input can never change the shape of a SQL statement, and escape anything rendered back into a page so an injected</span>
-              <code class="fx-mono">&lt;script&gt;</code>
-              <span data-i18n="p3.means.d">tag cannot run in somebody else's browser.</span>
-            </p>
-          </div>
+                <label class="pc-tick" for="chkPillar5" id="toggleLabel5">
+                  <input type="checkbox" id="chkPillar5">
+                  <span>
+                    <span class="pc-tick__label" data-i18n="lbl.verified">Verified in our environment</span>
+                    <span class="pc-tick__hint" data-i18n="p5.hint">Limits are set per route and answer with 429 and a Retry-After header.</span>
+                  </span>
+                </label>
 
-          <div class="fx-stack">
-            <h3 class="fx-h3" data-i18n="lbl.why">Why it matters before you ship</h3>
-            <p class="fx-body" data-i18n="p3.why.a">SQL injection can read or drop an entire database. Cross-site scripting can steal a session and become account takeover.</p>
-            <p class="fx-body" data-i18n="p3.why.b">Both have sat in the OWASP Top 10 for over a decade because they keep working, usually on the one field somebody forgot.</p>
-          </div>
-        </div>
+                <div class="pc-lab">
+                  <h3 class="pc-lab__title" data-i18n="p5.labTitle">Try it: burst past the limit</h3>
+                  <div class="pc-lab__split">
+                    <div class="pc-lab__controls">
+                      <p class="pc-lab__window fx-tnum" id="rateLimitMeter">Window: 0 of 5 requests used</p>
+                      <div class="pc-lab__run">
+                        <button type="button" class="fx-btn fx-btn--secondary fx-btn--sm" id="btnSimBurst" data-i18n="p5.labRun">Send a request</button>
+                        <button type="button" class="fx-btn fx-btn--quiet fx-btn--sm" id="btnSimRateReset" data-i18n="p5.labReset">Empty the bucket</button>
+                      </div>
+                    </div>
 
-        <hr class="fx-divider">
+                    <div class="fx-code pc-lab__out">
+                      <div class="fx-code__bar">
+                        <span data-i18n="p5.labBar">Gateway log</span>
+                        <span class="fx-mono">5 requests / 8 s</span>
+                      </div>
+                      <pre class="fx-code__body pc-console" id="consoleRate" tabindex="0" aria-live="polite"></pre>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </li>
+        </ol>
 
-        <label class="pdc-check pdc-check--box" for="chkPillar3" id="toggleLabel3">
-          <input type="checkbox" id="chkPillar3">
-          <span>
-            <span class="pdc-check__label" data-i18n="lbl.verified">Verified in our environment</span>
-            <span class="pdc-check__hint" data-i18n="p3.hint">Every query is parameterised and every rendered output is escaped.</span>
-          </span>
-        </label>
-
-        <div class="fx-mt-8">
-          <div class="fx-row fx-row--between">
-            <h3 class="fx-h3" data-i18n="p3.labTitle">Try it: the same payload, raw and handled</h3>
-            <span class="fx-badge fx-badge--neutral" data-i18n="lbl.sandbox">Sandbox</span>
-          </div>
-
-          <div class="fx-field fx-mt-6">
-            <label class="fx-label" for="simPayloadInput" data-i18n="p3.labInput">Value submitted by the client</label>
-            <input type="text" id="simPayloadInput" class="fx-input fx-mono" value="admin' OR '1'='1' -- &lt;script&gt;alert(document.cookie)&lt;/script&gt;">
-            <span class="fx-help" data-i18n="p3.labHelp">Edit it if you like. Nothing leaves this page.</span>
-          </div>
-
-          <div class="fx-row fx-mt-4">
-            <button type="button" class="fx-btn fx-btn--secondary fx-btn--sm" id="btnSimSanitize" data-i18n="p3.labRun">Run the checks</button>
-          </div>
-
-          <div class="fx-code fx-mt-6">
-            <div class="fx-code__bar">
-              <span data-i18n="p3.labBar">Handling result</span>
-              <span class="fx-mono">POST /api/login</span>
-            </div>
-            <pre class="fx-code__body pdc-console" id="consoleSanitize" tabindex="0" aria-live="polite"></pre>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 4. CORS ==================== -->
-  <section class="fx-section" id="cors">
-    <div class="fx-container">
-      <div class="fx-section-head">
-        <span class="fx-eyebrow" data-i18n="p4.eyebrow">Check 4 of 5 — cross-origin access</span>
-        <h2 class="fx-h2" data-i18n="p4.title">The API answers your own domains only</h2>
-      </div>
-
-      <div class="fx-card fx-card--pad-lg" id="cardPillar4" data-reveal>
-        <div class="fx-grid fx-grid--2" data-reveal data-stagger>
-          <div class="fx-stack">
-            <h3 class="fx-h3" data-i18n="lbl.means">What it means</h3>
-            <p class="fx-body">
-              <strong data-i18n="p4.means.a">CORS, or cross-origin resource sharing, tells browsers which sites may call your API.</strong>
-              <span data-i18n="p4.means.b">In production that list holds your own domains — not a wildcard, not localhost, not whatever was convenient while developing.</span>
-            </p>
-          </div>
-
-          <div class="fx-stack">
-            <h3 class="fx-h3" data-i18n="lbl.why">Why it matters before you ship</h3>
-            <p class="fx-body" data-i18n="p4.why.a">A wide-open policy lets a malicious site make authenticated calls to your API from a victim's browser, leaking data or acting on that person's behalf.</p>
-            <p class="fx-body">
-              <span data-i18n="p4.why.b">Teams ship</span>
-              <code class="fx-mono">Access-Control-Allow-Origin: *</code>
-              <span data-i18n="p4.why.c">out of a development config more often than anyone would like, and usually notice only once something abuses it.</span>
-            </p>
-          </div>
-        </div>
-
-        <div class="fx-callout fx-mt-6">
-          <svg class="fx-callout__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/>
-          </svg>
-          <p>
-            <strong data-i18n="p4.note.a">CORS is a browser protection.</strong>
-            <span data-i18n="p4.note.b">It does nothing about server-to-server requests. Authentication and authorization still do the real work.</span>
-          </p>
-        </div>
-
-        <hr class="fx-divider">
-
-        <label class="pdc-check pdc-check--box" for="chkPillar4" id="toggleLabel4">
-          <input type="checkbox" id="chkPillar4">
-          <span>
-            <span class="pdc-check__label" data-i18n="lbl.verified">Verified in our environment</span>
-            <span class="pdc-check__hint" data-i18n="p4.hint">The production allow-list holds our own origins and nothing else.</span>
-          </span>
-        </label>
-
-        <div class="fx-mt-8">
-          <div class="fx-row fx-row--between">
-            <h3 class="fx-h3" data-i18n="p4.labTitle">Try it: which origins get through</h3>
-            <span class="fx-badge fx-badge--neutral" data-i18n="lbl.sandbox">Sandbox</span>
-          </div>
-
-          <div class="fx-field fx-mt-6">
-            <label class="fx-label" for="simCorsOrigin" data-i18n="p4.labOrigin">Origin header on the request</label>
-            <select id="simCorsOrigin" class="fx-select">
-              <option value="https://farvexai.com" data-i18n="p4.opt1">https://farvexai.com — production</option>
-              <option value="https://www.farvexai.com" data-i18n="p4.opt2">https://www.farvexai.com — production subdomain</option>
-              <option value="http://localhost:3000" data-i18n="p4.opt3">http://localhost:3000 — a development machine</option>
-              <option value="https://phishing-clone.example" data-i18n="p4.opt4">https://phishing-clone.example — unknown third party</option>
-              <option value="*" data-i18n="p4.opt5">* — a wildcard left over from development</option>
-            </select>
-          </div>
-
-          <div class="fx-row fx-mt-4">
-            <button type="button" class="fx-btn fx-btn--secondary fx-btn--sm" id="btnSimCors" data-i18n="p4.labRun">Check the preflight</button>
-          </div>
-
-          <div class="fx-code fx-mt-6">
-            <div class="fx-code__bar">
-              <span data-i18n="p4.labBar">Preflight result</span>
-              <span class="fx-mono">OPTIONS /api/</span>
-            </div>
-            <pre class="fx-code__body pdc-console" id="consoleCors" tabindex="0" aria-live="polite"></pre>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 5. RATE LIMITING ==================== -->
-  <section class="fx-section fx-section--alt" id="rate-limiting">
-    <div class="fx-container">
-      <div class="fx-section-head">
-        <span class="fx-eyebrow" data-i18n="p5.eyebrow">Check 5 of 5 — request volume</span>
-        <h2 class="fx-h2" data-i18n="p5.title">Expensive endpoints need a ceiling</h2>
-      </div>
-
-      <div class="fx-card fx-card--pad-lg" id="cardPillar5" data-reveal>
-        <div class="fx-grid fx-grid--2" data-reveal data-stagger>
-          <div class="fx-stack">
-            <h3 class="fx-h3" data-i18n="lbl.means">What it means</h3>
-            <p class="fx-body" data-i18n="p5.means.a">Cap how many requests one client — identified by IP address, account or API key — can make inside a time window.</p>
-            <p class="fx-body" data-i18n="p5.means.b">Put tighter limits on the expensive and abusable routes: sign-in, password reset, sign-up, search, and anything that sends email or SMS.</p>
-          </div>
-
-          <div class="fx-stack">
-            <h3 class="fx-h3" data-i18n="lbl.why">Why it matters before you ship</h3>
-            <p class="fx-body" data-i18n="p5.why.a">Without a ceiling, four things are on the table:</p>
-            <ul class="fx-checklist fx-checklist--bad">
-              <li>
-                <svg class="fx-checklist__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-                <span><strong data-i18n="p5.r1a">Brute force</strong> <span data-i18n="p5.r1b">against sign-in and password-reset endpoints.</span></span>
-              </li>
-              <li>
-                <svg class="fx-checklist__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-                <span><strong data-i18n="p5.r2a">Credential stuffing</strong> <span data-i18n="p5.r2b">run at the scale of a leaked password list.</span></span>
-              </li>
-              <li>
-                <svg class="fx-checklist__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-                <span><strong data-i18n="p5.r3a">Denial of service</strong> <span data-i18n="p5.r3b">from one noisy client, deliberate or not.</span></span>
-              </li>
-              <li>
-                <svg class="fx-checklist__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-                <span><strong data-i18n="p5.r4a">A surprise cloud bill</strong> <span data-i18n="p5.r4b">when something loops your costliest route overnight.</span></span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <hr class="fx-divider">
-
-        <label class="pdc-check pdc-check--box" for="chkPillar5" id="toggleLabel5">
-          <input type="checkbox" id="chkPillar5">
-          <span>
-            <span class="pdc-check__label" data-i18n="lbl.verified">Verified in our environment</span>
-            <span class="pdc-check__hint" data-i18n="p5.hint">Limits are set per route and answer with 429 and a Retry-After header.</span>
-          </span>
-        </label>
-
-        <div class="fx-mt-8">
-          <div class="fx-row fx-row--between">
-            <h3 class="fx-h3" data-i18n="p5.labTitle">Try it: burst past the limit</h3>
-            <span class="fx-badge fx-badge--neutral" data-i18n="lbl.sandbox">Sandbox</span>
-          </div>
-
-          <div class="fx-row fx-mt-6">
-            <button type="button" class="fx-btn fx-btn--secondary fx-btn--sm" id="btnSimBurst" data-i18n="p5.labRun">Send a request</button>
-            <button type="button" class="fx-btn fx-btn--quiet fx-btn--sm" id="btnSimRateReset" data-i18n="p5.labReset">Empty the bucket</button>
-            <span class="fx-small fx-dim fx-tnum" id="rateLimitMeter">Window: 0 of 5 requests used</span>
-          </div>
-
-          <div class="fx-code fx-mt-6">
-            <div class="fx-code__bar">
-              <span data-i18n="p5.labBar">Gateway log</span>
-              <span class="fx-mono">5 requests / 8 s</span>
-            </div>
-            <pre class="fx-code__body pdc-console" id="consoleRate" tabindex="0" aria-live="polite"></pre>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== SIGN-OFF ==================== -->
-  <section class="fx-section" id="sign-off">
-    <div class="fx-container">
-      <div class="fx-section-head">
-        <span class="fx-eyebrow" data-i18n="exp.eyebrow">Sign-off</span>
-        <h2 class="fx-h2" data-i18n="exp.h2">Export the result</h2>
+  <!-- ============================ SIGN-OFF: the blue field ============================ -->
+  <section class="fx-section--field pc-signoff" id="sign-off" aria-labelledby="expTitle">
+    <div class="fx-container pc-signoff__grid">
+      <div class="pc-signoff__head">
+        <h2 class="fx-h2" id="expTitle" data-i18n="exp.h2">Export the result</h2>
         <p class="fx-lead" data-i18n="exp.sub">Copy your status as Markdown for a pull request, or as JSON for a pipeline step. The report is generated in English so it reads the same in any repository.</p>
       </div>
 
-      <div class="fx-card fx-card--pad-lg" data-reveal>
+      <div class="pc-signoff__act">
         <div class="fx-btn-group">
-          <button type="button" class="fx-btn fx-btn--primary" id="btnCopyMd" data-i18n="exp.btnMd">Copy the Markdown report</button>
-          <button type="button" class="fx-btn fx-btn--secondary" id="btnCopyJson" data-i18n="exp.btnJson">Copy the JSON</button>
+          <button type="button" class="fx-btn fx-btn--primary fx-btn--lg" id="btnCopyMd" data-i18n="exp.btnMd">Copy the Markdown report</button>
+          <button type="button" class="fx-btn fx-btn--secondary fx-btn--lg" id="btnCopyJson" data-i18n="exp.btnJson">Copy the JSON</button>
         </div>
-
         <p class="fx-formnote" id="exportNote" role="status"></p>
-
-        <div class="fx-code fx-mt-6" id="exportPreviewWrap" hidden>
-          <div class="fx-code__bar">
-            <span data-i18n="exp.previewBar">Report</span>
-            <span class="fx-mono" id="exportFormat">markdown</span>
-          </div>
-          <pre class="fx-code__body pdc-console" id="exportPreview" tabindex="0"></pre>
-        </div>
-
-        <p class="fx-small fx-dim fx-mt-6" data-i18n="exp.note">Ticks live in this browser under a single local storage entry. Clearing site data clears the checklist.</p>
+        <p class="pc-signoff__note" data-i18n="exp.note">Ticks live in this browser under a single local storage entry. Clearing site data clears the checklist.</p>
       </div>
 
-      <div class="fx-card fx-card--pad-lg fx-mt-6" data-reveal>
-        <h3 class="fx-h3" data-i18n="exp.ctaTitle">Want us to run this against your stack?</h3>
-        <p class="fx-body fx-measure" data-i18n="exp.ctaText">We work through these five checks, plus the rest of our review, on every system we build and on systems we inherit. A briefing takes half an hour.</p>
-        <div class="fx-btn-group fx-mt-4">
-          <a href="book.html" class="fx-btn fx-btn--primary" data-i18n="exp.ctaBtn">Request a briefing</a>
-          <a href="security.html" class="fx-btn fx-btn--secondary" data-i18n="exp.ctaAlt">How we handle security</a>
+      <div class="fx-code pc-signoff__preview" id="exportPreviewWrap" hidden>
+        <div class="fx-code__bar">
+          <span data-i18n="exp.previewBar">Report</span>
+          <span class="fx-mono" id="exportFormat">markdown</span>
+        </div>
+        <pre class="fx-code__body pc-console" id="exportPreview" tabindex="0"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CLOSE: the question ============================ -->
+  <section class="pc-close" aria-labelledby="ctaTitle">
+    <div class="fx-container">
+      <h2 class="pc-close__title" id="ctaTitle" data-i18n="exp.ctaTitle">Want us to run this against your stack?</h2>
+      <div class="pc-close__row">
+        <p data-i18n="exp.ctaText">We work through these five checks, plus the rest of our review, on every system we build and on systems we inherit. A briefing takes half an hour.</p>
+        <div class="fx-btn-group">
+          <a href="book.html" class="fx-btn fx-btn--secondary" data-i18n="exp.ctaBtn">Request a briefing</a>
+          <a href="security.html" class="fx-btn fx-btn--quiet" data-i18n="exp.ctaAlt">How we handle security</a>
         </div>
       </div>
     </div>
@@ -683,13 +587,21 @@
 
 </main>
 
-<!-- ============================ FOOTER ============================ -->
+<!-- ============================ FOOTER: the contact sheet ============================ -->
 <footer class="fx-footer">
   <div class="fx-container">
+    <div class="fx-footer__top">
+      <div class="fx-footer__reach">
+        <a href="mailto:farvexai@gmail.com">farvexai@gmail.com</a>
+        <a href="tel:+31639760295">+31 6 39760295</a>
+      </div>
+      <p class="fx-footer__about" data-i18n="footer.desc">Enterprise AI systems engineering: document parsing, workflow automation and agents built for European operations.</p>
+    </div>
+
     <div class="fx-footer__grid">
       <div>
-        <a href="index.html" class="fx-brand">
-          <svg class="fx-brand__mark" viewBox="0 0 600 600" role="img" aria-label="Farvex AI">
+        <a href="index.html" class="fx-footer__brand" aria-label="Farvex AI, home">
+          <svg viewBox="0 0 600 600" aria-hidden="true">
             <rect class="fx-mark-body" x="133.6" y="108" width="70.4" height="384"/>
             <rect class="fx-mark-body" x="133.6" y="108" width="152" height="62.4"/>
             <rect class="fx-mark-body" x="133.6" y="269.28" width="136" height="62.4"/>
@@ -699,9 +611,7 @@
           </svg>
           <span>Farvex<span class="fx-brand__dot">.ai</span></span>
         </a>
-        <p class="fx-footer__about fx-mt-4" data-i18n="footer.desc">
-          Enterprise AI systems engineering — document parsing, workflow automation and agents built for European operations.
-        </p>
+        <p class="fx-mt-4">Vlaardingen, Netherlands</p>
       </div>
 
       <div>
@@ -728,15 +638,14 @@
 
       <div>
         <h2 data-i18n="footer.col3">Details</h2>
-        <p class="fx-small fx-dim">KvK 89412084</p>
-        <p class="fx-small fx-dim">BTW NL864982103B01</p>
-        <p class="fx-small fx-dim">Vlaardingen, Netherlands</p>
-        <p class="fx-small fx-mt-4"><a href="mailto:farvexai@gmail.com">farvexai@gmail.com</a></p>
-        <p class="fx-small"><a href="tel:+31639760295">+31 6 39760295</a></p>
+        <p>KvK 89412084</p>
+        <p>btw NL864982103B01</p>
       </div>
     </div>
+  </div>
 
-    <div class="fx-footer__bottom">
+  <div class="fx-footer__bottom">
+    <div class="fx-container fx-footer__bottom-inner">
       <span>© <span data-year>2026</span> Farvex AI. <span data-i18n="footer.rights">All rights reserved.</span></span>
       <div class="fx-footer__legal">
         <a href="privacy.html" data-i18n="footer.privacy">Privacy</a>
@@ -756,7 +665,7 @@
   </p>
   <div class="fx-row">
     <button type="button" class="fx-btn fx-btn--primary fx-btn--sm" data-consent-choice="all" data-i18n="ck.popAccept">Accept</button>
-    <button type="button" class="fx-btn fx-btn--quiet fx-btn--sm" data-consent-choice="essential" data-i18n="ck.popEssential">Essential only</button>
+    <button type="button" class="fx-btn fx-btn--secondary fx-btn--sm" data-consent-choice="essential" data-i18n="ck.popEssential">Essential only</button>
     <a href="cookies.html" class="fx-small" data-i18n="ck.popManage">Details</a>
   </div>
 </div>
@@ -764,7 +673,7 @@
 <script>
 /* ---------------------------------------------------------------------------
    Translations. Shared behaviour in /assets/farvex.js reads this object.
-   Values are PLAIN TEXT only — applyLang assigns textContent, so any markup
+   Values are PLAIN TEXT only: applyLang assigns textContent, so any markup
    here would render as literal visible tags. Sentences that need <strong> or
    <code> are split across sibling elements in the markup instead.
    Keys prefixed "js." are rendered by the page script below, not by applyLang;
@@ -779,13 +688,9 @@ window.FARVEX_I18N = {
     "nav.contact": "Contact",
     "nav.checklist": "Pre-deployment checklist",
     "nav.cta": "Request a briefing",
-
-    "ph.eyebrow": "Release readiness",
     "ph.title": "Five checks before you ship",
-    "ph.sub": "Five checks we run before any release goes out. Each one explains what it means, what skipping it costs you, and gives you a sandbox that puts the failure next to the fix.",
+    "ph.sub": "Each check comes with a sandbox: the failure next to the fix.",
     "ph.saved": "Your ticks stay in this browser. Nothing is sent to us.",
-
-    "sum.eyebrow": "Progress",
     "sum.h2": "Where this release currently stands",
     "sum.sub": "Tick a check once you have verified it in your own environment. The sandboxes below explain each one, but they never tick anything for you.",
     "sum.stat1": "Signed off",
@@ -796,20 +701,16 @@ window.FARVEX_I18N = {
     "sum.btnAll": "Mark all five verified",
     "sum.btnReset": "Clear the checklist",
     "sum.btnExport": "Export the result",
-
     "lbl.means": "What it means",
     "lbl.why": "Why it matters before you ship",
     "lbl.verified": "Verified in our environment",
-    "lbl.sandbox": "Sandbox",
-
-    "p1.eyebrow": "Check 1 of 5 — access control",
     "p1.title": "Users can only reach records they own",
     "p1.means.a": "Authentication proves who you are.",
     "p1.means.b": "Authorization decides what you may open.",
-    "p1.means.c": "Every protected endpoint has to confirm the caller actually owns the record being requested, normally by matching the record's owner ID against the signed-in user's ID.",
+    "p1.means.c": "Every protected endpoint has to confirm the caller actually owns the record being requested, normally by matching the record’s owner ID against the signed-in user’s ID.",
     "p1.why.a": "The failure has a name: an insecure direct object reference, usually shortened to IDOR. It is the most common serious bug we find in web applications.",
     "p1.why.b": "If",
-    "p1.why.c": "hands back the order without checking who asked, anyone can walk the ID range and read other customers' data.",
+    "p1.why.c": "hands back the order without checking who asked, anyone can walk the ID range and read other customers’ data.",
     "p1.why.d": "Random UUIDs make guessing harder, but a UUID is not an authorization check. You still need an explicit ownership test on every request.",
     "p1.hint": "Every protected endpoint asserts ownership, not merely a valid session.",
     "p1.labTitle": "Try it: one request, with the check and without",
@@ -818,16 +719,14 @@ window.FARVEX_I18N = {
     "p1.labEnforce": "Enforce the ownership check",
     "p1.labRun": "Send the request",
     "p1.labBar": "Server response",
-    "p1.optUserA": "User A — usr_userA_9918",
-    "p1.optUserB": "User B — usr_userB_4402",
-    "p1.optOther": "Unrelated account — usr_outsider_666",
-    "p1.optOrd101": "Order 101 — owned by User A",
-    "p1.optOrd102": "Order 102 — owned by User B",
-    "p1.optInv908": "Invoice 908 — owned by User B",
-
-    "p2.eyebrow": "Check 2 of 5 — account recovery",
+    "p1.optUserA": "User A (usr_userA_9918)",
+    "p1.optUserB": "User B (usr_userB_4402)",
+    "p1.optOther": "Unrelated account (usr_outsider_666)",
+    "p1.optOrd101": "Order 101, owned by User A",
+    "p1.optOrd102": "Order 102, owned by User B",
+    "p1.optInv908": "Invoice 908, owned by User B",
     "p2.title": "Reset links expire, and work exactly once",
-    "p2.means.a": "A reset link carries a single-use token. That token needs a short lifetime — fifteen to sixty minutes is normal — and must stop working the moment it is used or a newer one is issued.",
+    "p2.means.a": "A reset link carries a single-use token. That token needs a short lifetime (fifteen to sixty minutes is normal) and must stop working the moment it is used or a newer one is issued.",
     "p2.why.a": "Reset links land in mailboxes. Mailboxes get forwarded, screenshotted, left open on shared machines and turn up in breach dumps.",
     "p2.why.b": "A token with no expiry is a permanent back door into the account. A short lifetime shrinks that window from forever down to minutes.",
     "p2.hint": "Tokens expire, work once, and die when a newer one is issued.",
@@ -836,7 +735,7 @@ window.FARVEX_I18N = {
     "p2.s1d": "Creates a single-use token with a fifteen-minute lifetime.",
     "p2.s1b": "Issue token",
     "p2.s2t": "Let time pass",
-    "p2.s2d": "Moves the clock twenty minutes on, past the token's lifetime.",
+    "p2.s2d": "Moves the clock twenty minutes on, past the token’s lifetime.",
     "p2.s2b": "Skip forward 20 minutes",
     "p2.s3t": "Redeem the token",
     "p2.s3d": "A live token sets the password once. An expired or spent token is refused.",
@@ -845,13 +744,11 @@ window.FARVEX_I18N = {
     "p2.s4d": "Issuing a new token has to kill the previous one immediately.",
     "p2.s4b": "Request a new token",
     "p2.labBar": "Token store",
-
-    "p3.eyebrow": "Check 3 of 5 — untrusted input",
     "p3.title": "Treat every value from the client as hostile",
     "p3.means.a": "Assume everything the client sends is hostile.",
     "p3.means.b": "Validate types, lengths and formats before anything else runs.",
     "p3.means.c": "Use parameterised queries or an ORM so input can never change the shape of a SQL statement, and escape anything rendered back into a page so an injected",
-    "p3.means.d": "tag cannot run in somebody else's browser.",
+    "p3.means.d": "tag cannot run in somebody else’s browser.",
     "p3.why.a": "SQL injection can read or drop an entire database. Cross-site scripting can steal a session and become account takeover.",
     "p3.why.b": "Both have sat in the OWASP Top 10 for over a decade because they keep working, usually on the one field somebody forgot.",
     "p3.hint": "Every query is parameterised and every rendered output is escaped.",
@@ -860,12 +757,10 @@ window.FARVEX_I18N = {
     "p3.labHelp": "Edit it if you like. Nothing leaves this page.",
     "p3.labRun": "Run the checks",
     "p3.labBar": "Handling result",
-
-    "p4.eyebrow": "Check 4 of 5 — cross-origin access",
     "p4.title": "The API answers your own domains only",
     "p4.means.a": "CORS, or cross-origin resource sharing, tells browsers which sites may call your API.",
-    "p4.means.b": "In production that list holds your own domains — not a wildcard, not localhost, not whatever was convenient while developing.",
-    "p4.why.a": "A wide-open policy lets a malicious site make authenticated calls to your API from a victim's browser, leaking data or acting on that person's behalf.",
+    "p4.means.b": "In production that list holds your own domains: not a wildcard, not localhost, not whatever was convenient while developing.",
+    "p4.why.a": "A wide-open policy lets a malicious site make authenticated calls to your API from a victim’s browser, leaking data or acting on that person’s behalf.",
     "p4.why.b": "Teams ship",
     "p4.why.c": "out of a development config more often than anyone would like, and usually notice only once something abuses it.",
     "p4.note.a": "CORS is a browser protection.",
@@ -875,15 +770,13 @@ window.FARVEX_I18N = {
     "p4.labOrigin": "Origin header on the request",
     "p4.labRun": "Check the preflight",
     "p4.labBar": "Preflight result",
-    "p4.opt1": "https://farvexai.com — production",
-    "p4.opt2": "https://www.farvexai.com — production subdomain",
-    "p4.opt3": "http://localhost:3000 — a development machine",
-    "p4.opt4": "https://phishing-clone.example — unknown third party",
-    "p4.opt5": "* — a wildcard left over from development",
-
-    "p5.eyebrow": "Check 5 of 5 — request volume",
+    "p4.opt1": "https://farvex.ai (production)",
+    "p4.opt2": "https://www.farvex.ai (production subdomain)",
+    "p4.opt3": "http://localhost:3000 (a development machine)",
+    "p4.opt4": "https://phishing-clone.example (unknown third party)",
+    "p4.opt5": "* (a wildcard left over from development)",
     "p5.title": "Expensive endpoints need a ceiling",
-    "p5.means.a": "Cap how many requests one client — identified by IP address, account or API key — can make inside a time window.",
+    "p5.means.a": "Cap how many requests one client (identified by IP address, account or API key) can make inside a time window.",
     "p5.means.b": "Put tighter limits on the expensive and abusable routes: sign-in, password reset, sign-up, search, and anything that sends email or SMS.",
     "p5.why.a": "Without a ceiling, four things are on the table:",
     "p5.r1a": "Brute force",
@@ -899,8 +792,6 @@ window.FARVEX_I18N = {
     "p5.labRun": "Send a request",
     "p5.labReset": "Empty the bucket",
     "p5.labBar": "Gateway log",
-
-    "exp.eyebrow": "Sign-off",
     "exp.h2": "Export the result",
     "exp.sub": "Copy your status as Markdown for a pull request, or as JSON for a pipeline step. The report is generated in English so it reads the same in any repository.",
     "exp.btnMd": "Copy the Markdown report",
@@ -911,8 +802,7 @@ window.FARVEX_I18N = {
     "exp.ctaText": "We work through these five checks, plus the rest of our review, on every system we build and on systems we inherit. A briefing takes half an hour.",
     "exp.ctaBtn": "Request a briefing",
     "exp.ctaAlt": "How we handle security",
-
-    "footer.desc": "Enterprise AI systems engineering — document parsing, workflow automation and agents built for European operations.",
+    "footer.desc": "Enterprise AI systems engineering: document parsing, workflow automation and agents built for European operations.",
     "footer.col1": "Solutions",
     "footer.col2": "Company",
     "footer.col3": "Details",
@@ -931,13 +821,11 @@ window.FARVEX_I18N = {
     "footer.terms": "Terms",
     "footer.cookies": "Cookies",
     "footer.admin": "Admin",
-
     "ck.popTitle": "Cookies",
     "ck.popText": "Your theme and language choice are kept on your own device. No advertising or profiling trackers.",
     "ck.popAccept": "Accept",
     "ck.popEssential": "Essential only",
     "ck.popManage": "Details",
-
     "js.name1": "Authorization",
     "js.name2": "Reset tokens",
     "js.name3": "Input validation",
@@ -945,23 +833,21 @@ window.FARVEX_I18N = {
     "js.name5": "Rate limits",
     "js.pillPending": "{name}: pending",
     "js.pillDone": "{name}: verified",
-    "js.badgeNone": "0 of 5 verified — not ready",
-    "js.badgeSome": "{n} of 5 verified — in progress",
-    "js.badgeAll": "5 of 5 verified — ready to deploy",
+    "js.badgeNone": "0 of 5 verified: not ready",
+    "js.badgeSome": "{n} of 5 verified: in progress",
+    "js.badgeAll": "5 of 5 verified: ready to deploy",
     "js.noteAll": "All five checks are now marked as verified.",
     "js.noteCleared": "The checklist has been cleared.",
-
     "js.p1.idle": "Pick a user and a record, then send the request.",
     "js.p1.req": "GET /api/resources/{id}",
     "js.p1.caller": "Signed-in user: {caller}",
     "js.p1.owner": "Record owner: {owner}",
     "js.p1.openHead": "No ownership check. This is the IDOR bug.",
-    "js.p1.openBody": "200 OK — the record is handed to a caller who does not own it.",
+    "js.p1.openBody": "200 OK: the record is handed to a caller who does not own it.",
     "js.p1.okHead": "Ownership check passed.",
-    "js.p1.okBody": "200 OK — the caller owns this record.",
+    "js.p1.okBody": "200 OK: the caller owns this record.",
     "js.p1.denyHead": "Ownership check failed.",
-    "js.p1.denyBody": "403 Forbidden — the record is never read from the database.",
-
+    "js.p1.denyBody": "403 Forbidden: the record is never read from the database.",
     "js.p2.idle": "No token yet. Start with step one.",
     "js.p2.issued": "Token issued: {token}",
     "js.p2.window": "Created {created}, expires {expires}. Lifetime 15 minutes, single use.",
@@ -969,35 +855,32 @@ window.FARVEX_I18N = {
     "js.p2.shift": "Clock moved forward {mins} minutes.",
     "js.p2.nowExpired": "The token has expired.",
     "js.p2.stillValid": "The token is still valid.",
-    "js.p2.reuse": "Refused — this token has already been used.",
-    "js.p2.expired": "Refused — this token expired at {time}.",
-    "js.p2.redeemed": "Accepted — the password was reset and the token is now dead.",
+    "js.p2.reuse": "Refused: this token has already been used.",
+    "js.p2.expired": "Refused: this token expired at {time}.",
+    "js.p2.redeemed": "Accepted: the password was reset and the token is now dead.",
     "js.p2.reissued": "A new token was issued. Every earlier token was invalidated.",
-
     "js.p3.idle": "Enter a value and run the checks to see the raw input next to the handled version.",
     "js.p3.raw": "Raw input from the client:",
-    "js.p3.sqlHead": "1. Parameterised query — SQL injection blocked",
+    "js.p3.sqlHead": "1. Parameterised query: SQL injection blocked",
     "js.p3.sqlNote": "The database compiles the statement first. The payload arrives as a value, never as syntax.",
-    "js.p3.xssHead": "2. HTML escaping — cross-site scripting blocked",
+    "js.p3.xssHead": "2. HTML escaping: cross-site scripting blocked",
     "js.p3.xssNote": "Angle brackets become entities, so the tag is printed as text instead of executed.",
-
     "js.p4.idle": "Pick an origin to see how the production policy answers it.",
     "js.p4.origin": "Origin: {origin}",
-    "js.p4.allowHead": "Allowed — this origin is on the production list.",
-    "js.p4.denyHead": "Blocked — this origin is not on the production list.",
+    "js.p4.allowHead": "Allowed: this origin is on the production list.",
+    "js.p4.denyHead": "Blocked: this origin is not on the production list.",
     "js.p4.denyBody": "The browser refuses to hand the response to the calling page.",
-    "js.p4.wildHead": "Rejected — a wildcard cannot be combined with credentials.",
+    "js.p4.wildHead": "Rejected: a wildcard cannot be combined with credentials.",
     "js.p4.wildBody": "Replace it with the exact origins you own.",
-
     "js.p5.idle": "Send more than five requests in a window to see the limiter take over.",
     "js.p5.meter": "Window: {n} of {max} requests used",
-    "js.p5.ok": "200 OK — request {n} served, {left} left in this window.",
-    "js.p5.blocked": "429 Too Many Requests — request {n} throttled. Retry-After: 8 seconds.",
-    "js.p5.reset": "Bucket emptied — 0 of {max} requests used.",
-
+    "js.p5.ok": "200 OK: request {n} served, {left} left in this window.",
+    "js.p5.blocked": "429 Too Many Requests: request {n} throttled. Retry-After: 8 seconds.",
+    "js.p5.reset": "Bucket emptied: 0 of {max} requests used.",
     "js.exp.copied": "Copied to the clipboard.",
     "js.exp.blocked": "Your browser blocked clipboard access. Select the text below and copy it by hand."
   },
+
   nl: {
     "nav.solutions": "Oplossingen",
     "nav.cases": "Praktijkvoorbeelden",
@@ -1006,13 +889,9 @@ window.FARVEX_I18N = {
     "nav.contact": "Contact",
     "nav.checklist": "Checklist voor livegang",
     "nav.cta": "Vraag een gesprek aan",
-
-    "ph.eyebrow": "Klaar voor livegang",
     "ph.title": "Vijf controles voordat u live gaat",
-    "ph.sub": "Vijf controles die we uitvoeren voordat een release naar buiten gaat. Elke controle legt uit wat die inhoudt, wat overslaan u kost, en geeft u een speelomgeving waarin de fout naast de oplossing staat.",
+    "ph.sub": "Elke controle heeft een speelomgeving: de fout naast de oplossing.",
     "ph.saved": "Uw vinkjes blijven in deze browser. Er wordt niets naar ons verstuurd.",
-
-    "sum.eyebrow": "Voortgang",
     "sum.h2": "Hoe deze release er nu voor staat",
     "sum.sub": "Vink een controle af zodra u die in uw eigen omgeving hebt geverifieerd. De speelomgevingen hieronder leggen elke controle uit, maar vinken nooit iets voor u af.",
     "sum.stat1": "Afgetekend",
@@ -1023,21 +902,17 @@ window.FARVEX_I18N = {
     "sum.btnAll": "Vink alle vijf af als geverifieerd",
     "sum.btnReset": "Wis de checklist",
     "sum.btnExport": "Exporteer het resultaat",
-
     "lbl.means": "Wat het inhoudt",
     "lbl.why": "Waarom het telt voordat u live gaat",
     "lbl.verified": "Geverifieerd in onze omgeving",
-    "lbl.sandbox": "Speelomgeving",
-
-    "p1.eyebrow": "Controle 1 van 5 — toegangscontrole",
     "p1.title": "Gebruikers kunnen alleen bij records die van hen zijn",
     "p1.means.a": "Authenticatie bewijst wie u bent.",
     "p1.means.b": "Autorisatie bepaalt wat u mag openen.",
     "p1.means.c": "Elk beveiligd endpoint moet bevestigen dat de aanroeper het opgevraagde record daadwerkelijk bezit, meestal door het eigenaars-ID van het record te vergelijken met het ID van de ingelogde gebruiker.",
     "p1.why.a": "Deze fout heeft een naam: een insecure direct object reference, meestal afgekort tot IDOR. Het is de meest voorkomende ernstige fout die we in webapplicaties tegenkomen.",
     "p1.why.b": "Als",
-    "p1.why.c": "de order teruggeeft zonder te controleren wie het vroeg, kan iedereen de reeks ID's aflopen en gegevens van andere klanten lezen.",
-    "p1.why.d": "Willekeurige UUID's maken raden lastiger, maar een UUID is geen autorisatiecontrole. U hebt nog steeds bij elk verzoek een expliciete eigendomstoets nodig.",
+    "p1.why.c": "de order teruggeeft zonder te controleren wie het vroeg, kan iedereen de reeks ID’s aflopen en gegevens van andere klanten lezen.",
+    "p1.why.d": "Willekeurige UUID’s maken raden lastiger, maar een UUID is geen autorisatiecontrole. U hebt nog steeds bij elk verzoek een expliciete eigendomstoets nodig.",
     "p1.hint": "Elk beveiligd endpoint toetst eigendom, niet alleen een geldige sessie.",
     "p1.labTitle": "Probeer het: één verzoek, met en zonder de controle",
     "p1.labCaller": "Ingelogde gebruiker",
@@ -1045,16 +920,14 @@ window.FARVEX_I18N = {
     "p1.labEnforce": "Dwing de eigendomscontrole af",
     "p1.labRun": "Verstuur het verzoek",
     "p1.labBar": "Antwoord van de server",
-    "p1.optUserA": "Gebruiker A — usr_userA_9918",
-    "p1.optUserB": "Gebruiker B — usr_userB_4402",
-    "p1.optOther": "Onbekend account — usr_outsider_666",
-    "p1.optOrd101": "Order 101 — eigendom van gebruiker A",
-    "p1.optOrd102": "Order 102 — eigendom van gebruiker B",
-    "p1.optInv908": "Factuur 908 — eigendom van gebruiker B",
-
-    "p2.eyebrow": "Controle 2 van 5 — accountherstel",
+    "p1.optUserA": "Gebruiker A (usr_userA_9918)",
+    "p1.optUserB": "Gebruiker B (usr_userB_4402)",
+    "p1.optOther": "Onbekend account (usr_outsider_666)",
+    "p1.optOrd101": "Order 101, eigendom van gebruiker A",
+    "p1.optOrd102": "Order 102, eigendom van gebruiker B",
+    "p1.optInv908": "Factuur 908, eigendom van gebruiker B",
     "p2.title": "Herstellinks verlopen en werken precies één keer",
-    "p2.means.a": "Een herstellink bevat een token voor eenmalig gebruik. Dat token heeft een korte levensduur nodig — vijftien tot zestig minuten is gebruikelijk — en moet stoppen met werken zodra het is gebruikt of er een nieuwer token is uitgegeven.",
+    "p2.means.a": "Een herstellink bevat een token voor eenmalig gebruik. Dat token heeft een korte levensduur nodig (vijftien tot zestig minuten is gebruikelijk) en moet stoppen met werken zodra het is gebruikt of er een nieuwer token is uitgegeven.",
     "p2.why.a": "Herstellinks komen in mailboxen terecht. Mailboxen worden doorgestuurd, gefotografeerd, open gelaten op gedeelde computers en duiken op in gelekte databases.",
     "p2.why.b": "Een token zonder vervaltijd is een permanente achterdeur naar het account. Een korte levensduur krimpt dat venster van altijd naar minuten.",
     "p2.hint": "Tokens verlopen, werken één keer en vervallen zodra er een nieuwer token wordt uitgegeven.",
@@ -1072,8 +945,6 @@ window.FARVEX_I18N = {
     "p2.s4d": "Een nieuw token uitgeven moet het vorige onmiddellijk ongeldig maken.",
     "p2.s4b": "Vraag een nieuw token aan",
     "p2.labBar": "Tokenopslag",
-
-    "p3.eyebrow": "Controle 3 van 5 — onvertrouwde invoer",
     "p3.title": "Behandel elke waarde van de client als vijandig",
     "p3.means.a": "Ga ervan uit dat alles wat de client stuurt vijandig is.",
     "p3.means.b": "Controleer typen, lengtes en formaten voordat er iets anders draait.",
@@ -1087,11 +958,9 @@ window.FARVEX_I18N = {
     "p3.labHelp": "Pas het gerust aan. Er verlaat niets deze pagina.",
     "p3.labRun": "Voer de controles uit",
     "p3.labBar": "Resultaat van de afhandeling",
-
-    "p4.eyebrow": "Controle 4 van 5 — cross-origin toegang",
     "p4.title": "De API antwoordt alleen uw eigen domeinen",
     "p4.means.a": "CORS, oftewel cross-origin resource sharing, vertelt browsers welke sites uw API mogen aanroepen.",
-    "p4.means.b": "In productie bevat die lijst uw eigen domeinen — geen wildcard, geen localhost, niet wat tijdens het ontwikkelen handig was.",
+    "p4.means.b": "In productie bevat die lijst uw eigen domeinen: geen wildcard, geen localhost, niet wat tijdens het ontwikkelen handig was.",
     "p4.why.a": "Een wagenwijd beleid laat een kwaadwillende site geauthenticeerde aanroepen naar uw API doen vanuit de browser van een slachtoffer, waardoor gegevens weglekken of er namens die persoon wordt gehandeld.",
     "p4.why.b": "Teams zetten",
     "p4.why.c": "vaker live vanuit een ontwikkelconfiguratie dan iemand zou willen, en merken het meestal pas als iets er misbruik van maakt.",
@@ -1102,15 +971,13 @@ window.FARVEX_I18N = {
     "p4.labOrigin": "Origin-header op het verzoek",
     "p4.labRun": "Controleer de preflight",
     "p4.labBar": "Resultaat van de preflight",
-    "p4.opt1": "https://farvexai.com — productie",
-    "p4.opt2": "https://www.farvexai.com — subdomein van productie",
-    "p4.opt3": "http://localhost:3000 — een ontwikkelmachine",
-    "p4.opt4": "https://phishing-clone.example — onbekende derde partij",
-    "p4.opt5": "* — een wildcard uit de ontwikkelfase",
-
-    "p5.eyebrow": "Controle 5 van 5 — aantal verzoeken",
+    "p4.opt1": "https://farvex.ai (productie)",
+    "p4.opt2": "https://www.farvex.ai (subdomein van productie)",
+    "p4.opt3": "http://localhost:3000 (een ontwikkelmachine)",
+    "p4.opt4": "https://phishing-clone.example (onbekende derde partij)",
+    "p4.opt5": "* (een wildcard uit de ontwikkelfase)",
     "p5.title": "Dure endpoints hebben een bovengrens nodig",
-    "p5.means.a": "Begrens hoeveel verzoeken één client — herkend aan IP-adres, account of API-sleutel — binnen een tijdvenster mag doen.",
+    "p5.means.a": "Begrens hoeveel verzoeken één client (herkend aan IP-adres, account of API-sleutel) binnen een tijdvenster mag doen.",
     "p5.means.b": "Zet strakkere grenzen op de dure en misbruikgevoelige routes: inloggen, wachtwoordherstel, registreren, zoeken en alles wat e-mail of sms verstuurt.",
     "p5.why.a": "Zonder bovengrens liggen er vier dingen op tafel:",
     "p5.r1a": "Brute force",
@@ -1120,14 +987,12 @@ window.FARVEX_I18N = {
     "p5.r3a": "Denial of service",
     "p5.r3b": "door één luidruchtige client, bedoeld of niet.",
     "p5.r4a": "Een onverwachte cloudrekening",
-    "p5.r4b": "wanneer iets 's nachts uw duurste route in een lus draait.",
+    "p5.r4b": "wanneer iets ’s nachts uw duurste route in een lus draait.",
     "p5.hint": "Limieten staan per route ingesteld en antwoorden met 429 en een Retry-After-header.",
     "p5.labTitle": "Probeer het: ga in één keer over de limiet heen",
     "p5.labRun": "Verstuur een verzoek",
     "p5.labReset": "Leeg de emmer",
     "p5.labBar": "Gateway-logboek",
-
-    "exp.eyebrow": "Aftekenen",
     "exp.h2": "Exporteer het resultaat",
     "exp.sub": "Kopieer uw status als Markdown voor een pull request, of als JSON voor een stap in een pipeline. Het rapport wordt in het Engels gegenereerd zodat het in elke repository hetzelfde leest.",
     "exp.btnMd": "Kopieer het Markdown-rapport",
@@ -1138,8 +1003,7 @@ window.FARVEX_I18N = {
     "exp.ctaText": "We lopen deze vijf controles door, plus de rest van onze review, bij elk systeem dat we bouwen en bij systemen die we overnemen. Een gesprek duurt een half uur.",
     "exp.ctaBtn": "Vraag een gesprek aan",
     "exp.ctaAlt": "Hoe wij beveiliging aanpakken",
-
-    "footer.desc": "Enterprise AI-systeembouw — documentherkenning, workflow-automatisering en agents gebouwd voor Europese operaties.",
+    "footer.desc": "Enterprise AI-systeembouw: documentherkenning, workflow-automatisering en agents gebouwd voor Europese operaties.",
     "footer.col1": "Oplossingen",
     "footer.col2": "Bedrijf",
     "footer.col3": "Gegevens",
@@ -1158,13 +1022,11 @@ window.FARVEX_I18N = {
     "footer.terms": "Voorwaarden",
     "footer.cookies": "Cookies",
     "footer.admin": "Beheer",
-
     "ck.popTitle": "Cookies",
     "ck.popText": "Uw thema- en taalkeuze blijven op uw eigen apparaat staan. Geen advertentie- of profileringstrackers.",
     "ck.popAccept": "Accepteren",
     "ck.popEssential": "Alleen noodzakelijk",
     "ck.popManage": "Details",
-
     "js.name1": "Autorisatie",
     "js.name2": "Resettokens",
     "js.name3": "Invoervalidatie",
@@ -1172,23 +1034,21 @@ window.FARVEX_I18N = {
     "js.name5": "Verzoeklimieten",
     "js.pillPending": "{name}: open",
     "js.pillDone": "{name}: geverifieerd",
-    "js.badgeNone": "0 van 5 geverifieerd — nog niet klaar",
-    "js.badgeSome": "{n} van 5 geverifieerd — onderweg",
-    "js.badgeAll": "5 van 5 geverifieerd — klaar om live te gaan",
+    "js.badgeNone": "0 van 5 geverifieerd: nog niet klaar",
+    "js.badgeSome": "{n} van 5 geverifieerd: onderweg",
+    "js.badgeAll": "5 van 5 geverifieerd: klaar om live te gaan",
     "js.noteAll": "Alle vijf controles staan nu als geverifieerd gemarkeerd.",
     "js.noteCleared": "De checklist is gewist.",
-
     "js.p1.idle": "Kies een gebruiker en een record en verstuur het verzoek.",
     "js.p1.req": "GET /api/resources/{id}",
     "js.p1.caller": "Ingelogde gebruiker: {caller}",
     "js.p1.owner": "Eigenaar van het record: {owner}",
     "js.p1.openHead": "Geen eigendomscontrole. Dit is de IDOR-fout.",
-    "js.p1.openBody": "200 OK — het record gaat naar een aanroeper die er geen eigenaar van is.",
+    "js.p1.openBody": "200 OK: het record gaat naar een aanroeper die er geen eigenaar van is.",
     "js.p1.okHead": "Eigendomscontrole geslaagd.",
-    "js.p1.okBody": "200 OK — de aanroeper is eigenaar van dit record.",
+    "js.p1.okBody": "200 OK: de aanroeper is eigenaar van dit record.",
     "js.p1.denyHead": "Eigendomscontrole mislukt.",
-    "js.p1.denyBody": "403 Forbidden — het record wordt nooit uit de database gelezen.",
-
+    "js.p1.denyBody": "403 Forbidden: het record wordt nooit uit de database gelezen.",
     "js.p2.idle": "Nog geen token. Begin bij stap één.",
     "js.p2.issued": "Token uitgegeven: {token}",
     "js.p2.window": "Aangemaakt {created}, verloopt {expires}. Levensduur 15 minuten, eenmalig te gebruiken.",
@@ -1196,32 +1056,28 @@ window.FARVEX_I18N = {
     "js.p2.shift": "Klok {mins} minuten vooruitgezet.",
     "js.p2.nowExpired": "Het token is verlopen.",
     "js.p2.stillValid": "Het token is nog geldig.",
-    "js.p2.reuse": "Geweigerd — dit token is al gebruikt.",
-    "js.p2.expired": "Geweigerd — dit token is verlopen om {time}.",
-    "js.p2.redeemed": "Geaccepteerd — het wachtwoord is hersteld en het token is nu ongeldig.",
+    "js.p2.reuse": "Geweigerd: dit token is al gebruikt.",
+    "js.p2.expired": "Geweigerd: dit token is verlopen om {time}.",
+    "js.p2.redeemed": "Geaccepteerd: het wachtwoord is hersteld en het token is nu ongeldig.",
     "js.p2.reissued": "Er is een nieuw token uitgegeven. Elk eerder token is ongeldig gemaakt.",
-
     "js.p3.idle": "Voer een waarde in en start de controles om de rauwe invoer naast de afgehandelde versie te zien.",
     "js.p3.raw": "Rauwe invoer van de client:",
-    "js.p3.sqlHead": "1. Geparametriseerde query — SQL-injectie geblokkeerd",
+    "js.p3.sqlHead": "1. Geparametriseerde query: SQL-injectie geblokkeerd",
     "js.p3.sqlNote": "De database compileert het statement eerst. De invoer komt binnen als waarde, nooit als syntaxis.",
-    "js.p3.xssHead": "2. HTML-escaping — cross-site scripting geblokkeerd",
+    "js.p3.xssHead": "2. HTML-escaping: cross-site scripting geblokkeerd",
     "js.p3.xssNote": "Punthaken worden entiteiten, dus de tag wordt als tekst getoond in plaats van uitgevoerd.",
-
     "js.p4.idle": "Kies een origin om te zien hoe het productiebeleid daarop antwoordt.",
     "js.p4.origin": "Origin: {origin}",
-    "js.p4.allowHead": "Toegestaan — deze origin staat op de productielijst.",
-    "js.p4.denyHead": "Geblokkeerd — deze origin staat niet op de productielijst.",
+    "js.p4.allowHead": "Toegestaan: deze origin staat op de productielijst.",
+    "js.p4.denyHead": "Geblokkeerd: deze origin staat niet op de productielijst.",
     "js.p4.denyBody": "De browser weigert het antwoord aan de aanroepende pagina te geven.",
-    "js.p4.wildHead": "Afgewezen — een wildcard kan niet samen met credentials.",
+    "js.p4.wildHead": "Afgewezen: een wildcard kan niet samen met credentials.",
     "js.p4.wildBody": "Vervang die door de exacte origins die u bezit.",
-
     "js.p5.idle": "Verstuur meer dan vijf verzoeken binnen een venster om de begrenzer te zien ingrijpen.",
     "js.p5.meter": "Venster: {n} van {max} verzoeken gebruikt",
-    "js.p5.ok": "200 OK — verzoek {n} afgehandeld, nog {left} over in dit venster.",
-    "js.p5.blocked": "429 Too Many Requests — verzoek {n} afgeknepen. Retry-After: 8 seconden.",
-    "js.p5.reset": "Emmer geleegd — 0 van {max} verzoeken gebruikt.",
-
+    "js.p5.ok": "200 OK: verzoek {n} afgehandeld, nog {left} over in dit venster.",
+    "js.p5.blocked": "429 Too Many Requests: verzoek {n} afgeknepen. Retry-After: 8 seconden.",
+    "js.p5.reset": "Emmer geleegd: 0 van {max} verzoeken gebruikt.",
     "js.exp.copied": "Gekopieerd naar het klembord.",
     "js.exp.blocked": "Uw browser blokkeerde toegang tot het klembord. Selecteer de tekst hieronder en kopieer die met de hand."
   }
@@ -1346,7 +1202,7 @@ window.FARVEX_I18N = {
     var pct = Math.round((checked / 5) * 100);
 
     var bar = $('readinessBar');
-    if (bar) bar.style.width = pct + '%';
+    if (bar) bar.style.setProperty('--pdc-fill', String(pct / 100));
 
     var meter = $('readinessMeter');
     if (meter) meter.setAttribute('aria-valuenow', String(checked));
@@ -1358,13 +1214,13 @@ window.FARVEX_I18N = {
     var badge = $('readinessStatusBadge');
     if (badge) {
       if (checked === 5) {
-        badge.textContent = t('js.badgeAll', '5 of 5 verified — ready to deploy');
+        badge.textContent = t('js.badgeAll', '5 of 5 verified: ready to deploy');
         setBadgeState(badge, 'fx-badge--ok');
       } else if (checked > 0) {
-        badge.textContent = fill('js.badgeSome', '{n} of 5 verified — in progress', { n: checked });
+        badge.textContent = fill('js.badgeSome', '{n} of 5 verified: in progress', { n: checked });
         setBadgeState(badge, 'fx-badge--warn');
       } else {
-        badge.textContent = t('js.badgeNone', '0 of 5 verified — not ready');
+        badge.textContent = t('js.badgeNone', '0 of 5 verified: not ready');
         setBadgeState(badge, 'fx-badge--bad');
       }
     }
@@ -1511,7 +1367,7 @@ window.FARVEX_I18N = {
   }
 
   /* ---------- 4. CORS -------------------------------------------------------- */
-  var ALLOWED_ORIGINS = ['https://farvexai.com', 'https://www.farvexai.com'];
+  var ALLOWED_ORIGINS = ['https://farvex.ai', 'https://www.farvex.ai'];
 
   function runCorsSandbox() {
     var origin = $('simCorsOrigin').value;
@@ -1527,7 +1383,7 @@ window.FARVEX_I18N = {
       lines.push({ text: t('js.p4.wildBody', ''), tone: 'fx-warn' });
     } else {
       lines.push({ text: t('js.p4.denyHead', ''), tone: 'fx-warn', strong: true });
-      lines.push({ text: '  Access-Control-Allow-Origin: —' });
+      lines.push({ text: '  Access-Control-Allow-Origin: (not sent)' });
       lines.push({ text: t('js.p4.denyBody', ''), tone: 'fx-ok' });
     }
 
@@ -1592,15 +1448,15 @@ window.FARVEX_I18N = {
   function buildMarkdown() {
     var rows = statuses();
     var passed = rows.filter(function (row) { return row.verified; }).length;
-    var out = '# Farvex AI — pre-deployment checklist\n\n';
+    var out = '# Farvex AI: pre-deployment checklist\n\n';
     out += '- Generated: ' + new Date().toISOString() + '\n';
-    out += '- Result: ' + (passed === 5 ? 'ready to deploy' : 'not ready — ' + (5 - passed) + ' check(s) open') + '\n';
+    out += '- Result: ' + (passed === 5 ? 'ready to deploy' : 'not ready, ' + (5 - passed) + ' check(s) open') + '\n';
     out += '- Verified: ' + passed + ' of 5 (' + Math.round((passed / 5) * 100) + '%)\n\n';
     out += '## Checks\n\n';
     rows.forEach(function (row, index) {
       out += (index + 1) + '. [' + (row.verified ? 'x' : ' ') + '] ' + row.name + '\n';
     });
-    out += '\nSource: https://www.farvexai.com/pre-deployment-checklist.html\n';
+    out += '\nSource: https://farvex.ai/pre-deployment-checklist.html\n';
     return out;
   }
 

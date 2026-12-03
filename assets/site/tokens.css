@@ -1,0 +1,102 @@
+/* Farvex tokens, v3. The one place a colour or a face is written down.
+   Idea: blue is the work nobody has to do any more. White paper and navy ink are the by-hand world;
+   the Farvex blue (#0ea5e9) is laid down as solid fields wherever Farvex has taken the work over.
+   Light is the default (the owner's request: keep the blue, on a light ground); dark is the toggle. */
+:root {
+  color-scheme: light;
+
+  /* Scale */
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px;
+  --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.5rem; --text-2xl: 2rem; --text-3xl: 2.75rem;
+  --text-hero: clamp(3rem, 6.6vw + 0.5rem, 8rem);
+  --text-display: clamp(2.75rem, 5vw + 0.75rem, 6rem);
+  --text-section: clamp(2.25rem, 3.4vw + 0.75rem, 4.25rem);
+  --text-title: clamp(1.25rem, 0.8vw + 0.95rem, 1.75rem);
+  --text-figure: clamp(3.25rem, 5.4vw + 1rem, 7rem);
+  --text-lead: clamp(1.125rem, 0.4vw + 1rem, 1.375rem);
+  --tracking-display: -0.025em;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 520ms;
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px;
+  --section-gap-s: 96px; --section-gap: 136px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500;
+  --header-h: 76px;
+  --rule-hair: 1px; --rule-bold: 2px; --rule-heavy: 6px;
+  --radius: 0;
+
+  /* The by-hand world: white paper, navy ink. Navy is the original Farvex #0b1220. */
+  --color-paper: oklch(99.3% 0.003 240);
+  --color-paper-2: oklch(96.4% 0.009 240);
+  --color-ink: oklch(18.3% 0.031 263);
+  --color-ink-2: oklch(33% 0.035 260);
+  --color-muted: oklch(46% 0.03 258);
+  --color-rule: oklch(87% 0.013 250);
+  --color-rule-strong: oklch(18.3% 0.031 263);
+  --color-field-edge: oklch(52% 0.03 257);
+
+  /* The done world: the Farvex blue as a solid field, always carrying navy ink (white on #0ea5e9 fails contrast). */
+  --color-field: #0ea5e9;
+  --color-field-2: oklch(74% 0.13 236);
+  --color-field-ink: oklch(18.3% 0.031 263);
+  --color-field-muted: oklch(25% 0.055 252);
+  --color-field-rule: oklch(18.3% 0.031 263);
+
+  /* The blue as a control fill and as text on paper */
+  --color-accent: #0ea5e9;
+  --color-accent-ink: oklch(18.3% 0.031 263);
+  --color-accent-hover: oklch(74% 0.13 236);
+  --color-accent-text: oklch(47% 0.13 242);
+  --color-focus: oklch(18.3% 0.031 263);
+
+  /* Deep: code, the pipeline core, payloads. Navy in both modes. */
+  --color-deep: oklch(18.3% 0.031 263);
+  --color-deep-2: oklch(24% 0.042 264);
+  --color-deep-ink: oklch(96% 0.01 250);
+  --color-deep-muted: oklch(74% 0.035 255);
+  --color-deep-rule: oklch(31% 0.045 264);
+  --color-deep-key: oklch(80% 0.11 230);
+  --color-deep-ok: oklch(80% 0.14 150);
+
+  /* Sheet: a document laid on the blue. White in both modes, because a document is paper. */
+  --color-sheet: oklch(99.3% 0.003 240); --color-sheet-ink: oklch(18.3% 0.031 263); --color-sheet-muted: oklch(46% 0.03 258); --color-sheet-rule: oklch(87% 0.013 250);
+
+  /* State */
+  --color-error: oklch(50% 0.17 27); --color-success: oklch(48% 0.12 150); --color-warn: oklch(52% 0.12 70);
+  --color-error-wash: oklch(95% 0.03 27); --color-success-wash: oklch(95% 0.035 150); --color-warn-wash: oklch(95% 0.04 80);
+  --color-scrim: oklch(18.3% 0.031 263 / 0.55);
+
+  /* Faces: Rethink Sans 800 for display, Onest for reading, Red Hat Mono for payloads and code only. */
+  --font-display: "Rethink Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Onest", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: "Red Hat Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --display-weight: 800;
+
+  /* Legacy aliases: old inline styles and pages not yet rebuilt still resolve. */
+  --fx-bg: var(--color-paper); --fx-bg-alt: var(--color-paper-2); --fx-surface: var(--color-paper); --fx-surface-2: var(--color-paper-2);
+  --fx-text: var(--color-ink); --fx-text-muted: var(--color-muted); --fx-border: var(--color-rule); --fx-border-strong: var(--color-rule-strong);
+  --fx-accent: var(--color-accent); --fx-accent-ink: var(--color-accent-ink); --fx-accent-text: var(--color-accent-text);
+  --fx-ok: var(--color-success); --fx-bad: var(--color-error); --fx-warn: var(--color-warn);
+  --fx-font: var(--font-body); --fx-font-display: var(--font-display); --fx-mono: var(--font-outlier);
+  --fx-radius: var(--radius); --fx-radius-lg: var(--radius);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: oklch(18.3% 0.031 263);
+  --color-paper-2: oklch(21.6% 0.038 264);
+  --color-ink: oklch(96% 0.01 250);
+  --color-ink-2: oklch(86% 0.02 255);
+  --color-muted: oklch(74% 0.03 257);
+  --color-rule: oklch(31% 0.04 265);
+  --color-rule-strong: oklch(96% 0.01 250);
+  --color-field-edge: oklch(60% 0.035 257);
+  --color-accent-text: oklch(80% 0.11 230);
+  --color-focus: oklch(96% 0.01 250);
+  --color-deep: oklch(13% 0.026 263);
+  --color-deep-2: oklch(19% 0.035 264);
+  --color-deep-rule: oklch(27% 0.04 264);
+  --color-error: oklch(72% 0.15 27); --color-success: oklch(77% 0.14 150); --color-warn: oklch(80% 0.13 80);
+  --color-error-wash: oklch(26% 0.05 27); --color-success-wash: oklch(26% 0.05 150); --color-warn-wash: oklch(27% 0.05 80);
+  --color-scrim: oklch(8% 0.02 263 / 0.7);
+}

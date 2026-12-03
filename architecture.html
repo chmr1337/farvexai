@@ -3,41 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Architecture — from a file landing to a booked transaction</title>
-<meta name="description" content="The five layers a document passes through at Farvex: ingestion, reading the page, business rules, writing back to your systems, and monitoring — with latencies and failure behaviour for each.">
+<title>Architecture | Farvex AI</title>
+<meta name="description" content="The five layers a document passes through at Farvex: ingestion, reading the page, business rules, writing back to your systems, and monitoring, with latencies and failure behaviour for each.">
 <meta name="keywords" content="AI architecture, document pipeline, OCR latency, ERP integration, two-phase commit, OpenTelemetry, EU hosting">
 <meta name="author" content="Farvex AI">
-<link rel="canonical" href="https://www.farvexai.com/architecture.html">
+<link rel="canonical" href="https://farvex.ai/architecture.html">
 
 <!-- Open Graph / Social Sharing -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://www.farvexai.com/architecture.html">
-<meta property="og:title" content="Architecture — from a file landing to a booked transaction">
+<meta property="og:url" content="https://farvex.ai/architecture.html">
+<meta property="og:title" content="Architecture | Farvex AI">
 <meta property="og:description" content="Five layers, their latencies, and exactly what happens at each one when something breaks.">
-<meta property="og:image" content="https://www.farvexai.com/farvex-logo-kit/social/farvex-og-1200x630.png">
+<meta property="og:image" content="https://farvex.ai/farvex-logo-kit/social/farvex-og-1200x630.png">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Architecture — from a file landing to a booked transaction">
+<meta name="twitter:title" content="Architecture | Farvex AI">
 <meta name="twitter:description" content="Five layers, their latencies, and what happens at each one on a bad day.">
-<meta name="twitter:image" content="https://www.farvexai.com/farvex-logo-kit/social/farvex-og-1200x630.png">
+<meta name="twitter:image" content="https://farvex.ai/farvex-logo-kit/social/farvex-og-1200x630.png">
 
 <link rel="icon" type="image/svg+xml" href="assets/farvex-mark.svg">
-<link rel="icon" type="image/png" sizes="48x48" href="farvex-logo-kit/app-icon/farvex-icon-48.png">
-<link rel="apple-touch-icon" href="farvex-logo-kit/app-icon/farvex-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/farvex.css">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&family=Red+Hat+Mono:wght@400;500&family=Rethink+Sans:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site/site.css">
+<link rel="stylesheet" href="assets/pages/architecture.css">
 
-<!-- Set the theme before first paint so there is no flash. -->
+<!-- Set the theme before first paint so there is no flash; mark that scripting runs. -->
 <script>
 (function () {
+  document.documentElement.classList.add('js');
   try {
     var t = localStorage.getItem('farvex_theme_v2');
-    if (t !== 'light' && t !== 'dark') {
-      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
+    if (t !== 'light' && t !== 'dark') t = 'light';
     document.documentElement.setAttribute('data-theme', t);
   } catch (e) {
     document.documentElement.setAttribute('data-theme', 'light');
@@ -112,138 +110,97 @@
 
 <main id="main">
 
-  <section class="fx-pagehead">
-    <div class="fx-container">
-      <div class="fx-pagehead__inner">
-        <span class="fx-eyebrow" data-i18n="head.eyebrow">Architecture</span>
-        <h1 class="fx-h1" data-i18n="head.title">From a file landing to a booked transaction</h1>
-        <p class="fx-lead" data-i18n="head.sub">Five layers, from the moment a file reaches us to the audit record written once it is booked. This page sets out what runs at each layer, how long it takes, and what happens on a bad day.</p>
-      </div>
-
-      <nav class="fx-btn-group fx-mt-6" aria-label="Sections on this page" data-i18n-label="arch.jumpAria">
-        <a href="#overview" class="fx-btn fx-btn--quiet fx-btn--sm" data-i18n="arch.jump1">The route</a>
-        <a href="#specs" class="fx-btn fx-btn--quiet fx-btn--sm" data-i18n="arch.jump2">Specifications</a>
-        <a href="#layers" class="fx-btn fx-btn--quiet fx-btn--sm" data-i18n="arch.jump3">The five layers</a>
-        <a href="#deployment" class="fx-btn fx-btn--quiet fx-btn--sm" data-i18n="arch.jump4">Deployment</a>
-        <a href="#faq" class="fx-btn fx-btn--quiet fx-btn--sm" data-i18n="arch.jump5">Questions</a>
-      </nav>
-      <div class="fx-pagehead__art" data-parallax="0.04" aria-hidden="true">
-        <svg class="fx-art" viewBox="0 0 360 300" role="presentation" focusable="false">
-          <circle class="fx-art__halo fx-art__pulse" cx="180" cy="150" r="118"/>
-          <g class="fx-art__float">
-          <path class="fx-art__panel" d="M180 42l108 34-108 34-108-34z"/>
-          <circle class="fx-art__accent" cx="180" cy="76" r="7"/>
-          </g>
-          <g class="fx-art__float fx-art__float--d1">
-          <path class="fx-art__panel-2" d="M180 86l108 34-108 34-108-34z"/>
-          <circle class="fx-art__accent" cx="180" cy="120" r="7"/>
-          </g>
-          <g class="fx-art__float fx-art__float--d2">
-          <path class="fx-art__panel" d="M180 130l108 34-108 34-108-34z"/>
-          <circle class="fx-art__accent" cx="180" cy="164" r="7"/>
-          </g>
-          <g class="fx-art__float">
-          <path class="fx-art__panel-2" d="M180 174l108 34-108 34-108-34z"/>
-          <circle class="fx-art__accent" cx="180" cy="208" r="7"/>
-          </g>
-          <g class="fx-art__float fx-art__float--d1">
-          <path class="fx-art__panel" d="M180 218l108 34-108 34-108-34z"/>
-          <circle class="fx-art__accent" cx="180" cy="252" r="7"/>
-          </g>
-          <path class="fx-art__flow" d="M180 76v176"/>
-        </svg>
+  <!-- ============================ HEAD: the headline, the one sentence and the way round the page ============================ -->
+  <section class="fx-pagehead ar-head" aria-labelledby="archTitle">
+    <div class="fx-container fx-pagehead__inner">
+      <h1 id="archTitle" data-i18n="head.title">How a file becomes a booked transaction</h1>
+      <div class="fx-pagehead__side">
+        <p class="fx-lead" data-i18n="head.sub">Five layers, from the file reaching us to the audit record.</p>
+        <nav class="ar-jump" aria-label="Sections on this page" data-i18n-label="arch.jumpAria">
+          <a href="#overview" class="ar-jump__link" data-i18n="arch.jump1">The route</a>
+          <a href="#specs" class="ar-jump__link" data-i18n="arch.jump2">Specifications</a>
+          <a href="#layers" class="ar-jump__link" data-i18n="arch.jump3">The five layers</a>
+          <a href="#deployment" class="ar-jump__link" data-i18n="arch.jump4">Deployment</a>
+          <a href="#faq" class="ar-jump__link" data-i18n="arch.jump5">Questions</a>
+        </nav>
       </div>
     </div>
   </section>
 
-  <!-- ==================== OVERVIEW ==================== -->
-  <section class="fx-section" id="overview">
+  <!-- ============================ THE ROUTE: one long line across a blue band ============================ -->
+  <section class="fx-section fx-section--field ar-route-sec" id="overview" aria-labelledby="flowTitle">
     <div class="fx-container">
-      <div class="fx-section-head">
-        <span class="fx-eyebrow" data-i18n="flow.eyebrow">The route</span>
-        <h2 class="fx-h2" data-i18n="flow.h2">The route every document takes</h2>
+      <div class="fx-section-head fx-section-head--split">
+        <h2 id="flowTitle" data-i18n="flow.h2">The route every document takes</h2>
         <p class="fx-lead" data-i18n="flow.sub">Each job passes through the same five layers in the same order. Nothing is skipped, and every layer records what it did.</p>
       </div>
 
-      <div class="fx-grid fx-grid--sidebar">
-        <ol class="fx-steps fx-steps--connected" data-reveal>
-          <li class="fx-step">
-            <span class="fx-step__num">01</span>
-            <div>
-              <h3 class="fx-step__title" data-i18n="flow.s1t">A file lands</h3>
-              <p class="fx-step__text" data-i18n="flow.s1d">A PDF, a scan, an email or an API call reaches the gateway. Its signature is checked and it is queued before anything reads it.</p>
-            </div>
-          </li>
-          <li class="fx-step">
-            <span class="fx-step__num">02</span>
-            <div>
-              <h3 class="fx-step__title" data-i18n="flow.s2t">The page is read</h3>
-              <p class="fx-step__text" data-i18n="flow.s2d">Vision models lift fields and tables off the page, handwriting, stamps and customs codes included.</p>
-            </div>
-          </li>
-          <li class="fx-step">
-            <span class="fx-step__num">03</span>
-            <div>
-              <h3 class="fx-step__title" data-i18n="flow.s3t">Your rules decide</h3>
-              <p class="fx-step__text" data-i18n="flow.s3d">Checksums, VAT numbers and IBANs are verified against your business rules before a single value is written anywhere.</p>
-            </div>
-          </li>
-          <li class="fx-step">
-            <span class="fx-step__num">04</span>
-            <div>
-              <h3 class="fx-step__title" data-i18n="flow.s4t">The record is written</h3>
-              <p class="fx-step__text" data-i18n="flow.s4d">It lands in Exact Online, SAP or your database as one committed transaction — all of it, or none of it.</p>
-            </div>
-          </li>
-          <li class="fx-step">
-            <span class="fx-step__num">05</span>
-            <div>
-              <h3 class="fx-step__title" data-i18n="flow.s5t">The run is logged and watched</h3>
-              <p class="fx-step__text" data-i18n="flow.s5d">Throughput, latency and model drift reach your dashboards, and every step is appended to a write-once audit log.</p>
-            </div>
-          </li>
-        </ol>
-
-        <div class="fx-grid fx-grid--2" data-reveal data-stagger>
-          <div class="fx-stat">
-            <span class="fx-stat__value fx-stat__value--accent" data-count-to="10000">10,000/s</span>
-            <span class="fx-stat__label" data-i18n="flow.stat1">Requests the gateway takes</span>
-          </div>
-          <div class="fx-stat">
-            <span class="fx-stat__value fx-stat__value--accent" data-count-to="94">94ms</span>
-            <span class="fx-stat__label" data-i18n="flow.stat2">Median time to read a page</span>
-          </div>
-          <div class="fx-stat">
-            <span class="fx-stat__value fx-stat__value--accent" data-count-to="99.98" data-count-decimals="2">99.98%</span>
-            <span class="fx-stat__label" data-i18n="flow.stat3">Field-level accuracy</span>
-          </div>
-          <div class="fx-stat">
-            <span class="fx-stat__value fx-stat__value--accent" data-count-to="114">114ms</span>
-            <span class="fx-stat__label" data-i18n="flow.stat4">p99 latency, end to end</span>
-          </div>
-        </div>
-      </div>
+      <ol class="ar-route" aria-label="The five stages, in order">
+              <li class="ar-route__stage">
+                <h3 class="ar-route__title" data-i18n="flow.s1t">A file lands</h3>
+                <p class="ar-route__text" data-i18n="flow.s1d">A PDF, a scan, an email or an API call reaches the gateway. Its signature is checked and it is queued before anything reads it.</p>
+              </li>
+              <li class="ar-route__stage">
+                <h3 class="ar-route__title" data-i18n="flow.s2t">The page is read</h3>
+                <p class="ar-route__text" data-i18n="flow.s2d">Vision models lift fields and tables off the page, handwriting, stamps and customs codes included.</p>
+              </li>
+              <li class="ar-route__stage">
+                <h3 class="ar-route__title" data-i18n="flow.s3t">Your rules decide</h3>
+                <p class="ar-route__text" data-i18n="flow.s3d">Checksums, VAT numbers and IBANs are verified against your business rules before a single value is written anywhere.</p>
+              </li>
+              <li class="ar-route__stage">
+                <h3 class="ar-route__title" data-i18n="flow.s4t">The record is written</h3>
+                <p class="ar-route__text" data-i18n="flow.s4d">It lands in Exact Online, SAP or your database as one committed transaction: all of it, or none of it.</p>
+              </li>
+              <li class="ar-route__stage ar-route__stage--end">
+                <h3 class="ar-route__title" data-i18n="flow.s5t">The run is logged and watched</h3>
+                <p class="ar-route__text" data-i18n="flow.s5d">Throughput, latency and model drift reach your dashboards, and every step is appended to a write-once audit log.</p>
+              </li>
+            </ol>
     </div>
   </section>
 
-  <!-- ==================== SPEC MATRIX ==================== -->
-  <section class="fx-section fx-section--alt" id="specs">
+  <!-- ============================ THE FOUR NUMBERS ============================ -->
+  <div class="ar-figs-sec">
     <div class="fx-container">
-      <div class="fx-section-head">
-        <span class="fx-eyebrow" data-i18n="spec.eyebrow">Specifications</span>
-        <h2 class="fx-h2" data-i18n="spec.h2">What runs where, and what a bad day looks like</h2>
+      <dl class="fx-figures ar-figs">
+        <div>
+          <dt data-i18n="flow.stat1">Requests the gateway takes</dt>
+          <dd data-count-to="10000">10,000/s</dd>
+        </div>
+        <div>
+          <dt data-i18n="flow.stat2">Median time to read a page</dt>
+          <dd data-count-to="94">94 ms</dd>
+        </div>
+        <div>
+          <dt data-i18n="flow.stat3">Field-level accuracy</dt>
+          <dd data-count-to="99.98" data-count-decimals="2">99.98%</dd>
+        </div>
+        <div>
+          <dt data-i18n="flow.stat4">p99 latency, end to end</dt>
+          <dd data-count-to="114">114 ms</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <!-- ============================ SPECIFICATIONS: the failure column is the blue one ============================ -->
+  <section class="fx-section fx-section--alt ar-specs" id="specs" aria-labelledby="specTitle">
+    <div class="fx-container">
+      <div class="fx-section-head fx-section-head--split">
+        <h2 id="specTitle" data-i18n="spec.h2">What runs where, and what a bad day looks like</h2>
         <p class="fx-lead" data-i18n="spec.sub">The same five layers with the numbers we hold ourselves to, and the behaviour you get when something breaks.</p>
       </div>
 
-      <div class="fx-table-wrap" data-reveal>
-        <table class="fx-table">
+      <div class="ar-spec__wrap">
+        <table class="ar-spec">
           <caption class="fx-sr" data-i18n="spec.caption">Runtime, latency and failure behaviour for each of the five layers</caption>
           <thead>
             <tr>
               <th scope="col" data-i18n="spec.th1">Layer</th>
               <th scope="col" data-i18n="spec.th2">Runs on</th>
-              <th scope="col" data-i18n="spec.th3">Typical time</th>
-              <th scope="col" data-i18n="spec.th4">On failure</th>
+              <th scope="col" class="fx-num" data-i18n="spec.th3">Typical time</th>
+              <th scope="col" class="ar-spec__fail" data-i18n="spec.th4">On failure</th>
             </tr>
           </thead>
           <tbody>
@@ -251,31 +208,31 @@
               <th scope="row" data-i18n="spec.r1a">01 Ingestion gateway</th>
               <td data-i18n="spec.r1b">Managed edge nodes in EU regions</td>
               <td class="fx-num">6 ms</td>
-              <td data-i18n="spec.r1d">The payload stays queued and the sender gets a retry window.</td>
+              <td class="ar-spec__fail" data-i18n="spec.r1d">The payload stays queued and the sender gets a retry window.</td>
             </tr>
             <tr>
               <th scope="row" data-i18n="spec.r2a">02 Reading the page</th>
               <td data-i18n="spec.r2b">NVIDIA A100, INT8 TensorRT</td>
               <td class="fx-num">84 ms</td>
-              <td data-i18n="spec.r2d">The page goes to a review queue with the uncertain fields flagged.</td>
+              <td class="ar-spec__fail" data-i18n="spec.r2d">The page goes to a review queue with the uncertain fields flagged.</td>
             </tr>
             <tr>
               <th scope="row" data-i18n="spec.r3a">03 Business rules</th>
               <td data-i18n="spec.r3b">Stateless workers, fixed state machine</td>
               <td class="fx-num">12 ms</td>
-              <td data-i18n="spec.r3d">The circuit breaker halts the job before anything is written.</td>
+              <td class="ar-spec__fail" data-i18n="spec.r3d">The circuit breaker halts the job before anything is written.</td>
             </tr>
             <tr>
               <th scope="row" data-i18n="spec.r4a">04 Writing back</th>
               <td data-i18n="spec.r4b">Direct connectors and SQL bridges</td>
               <td class="fx-num">210 ms</td>
-              <td data-i18n="spec.r4d">The two-phase commit rolls back and the job replays from the buffer.</td>
+              <td class="ar-spec__fail" data-i18n="spec.r4d">The two-phase commit rolls back and the job replays from the buffer.</td>
             </tr>
             <tr>
               <th scope="row" data-i18n="spec.r5a">05 Monitoring and audit</th>
               <td data-i18n="spec.r5b">OpenTelemetry, Prometheus, Grafana</td>
               <td class="fx-num" data-i18n="spec.r5c">Continuous</td>
-              <td data-i18n="spec.r5d">An on-call engineer is paged inside the SLA in your contract.</td>
+              <td class="ar-spec__fail" data-i18n="spec.r5d">An on-call engineer is paged inside the SLA in your contract.</td>
             </tr>
           </tbody>
         </table>
@@ -283,304 +240,270 @@
     </div>
   </section>
 
-  <!-- ==================== THE FIVE LAYERS ==================== -->
-  <section class="fx-section" id="layers">
+  <!-- ============================ THE FIVE LAYERS: the navy core, each with its log ============================ -->
+  <section class="fx-section fx-section--deep ar-layers-sec" id="layers" aria-labelledby="layersTitle">
     <div class="fx-container">
-      <div class="fx-section-head">
-        <span class="fx-eyebrow" data-i18n="layers.eyebrow">In detail</span>
-        <h2 class="fx-h2" data-i18n="layers.h2">The five layers, one at a time</h2>
+      <div class="ar-layers__head">
+        <h2 id="layersTitle" data-i18n="layers.h2">The five layers, one at a time</h2>
         <p class="fx-lead" data-i18n="layers.sub">What each layer runs on, and a sample of what it writes to the log as a single freight invoice passes through.</p>
       </div>
 
-      <div class="fx-grid">
-        <!-- Layer 01 — ingestion -->
-        <article class="fx-card fx-card--pad-lg" id="ingestion" data-reveal>
-          <div class="fx-grid fx-grid--sidebar">
-            <div class="fx-stack">
-              <span class="fx-eyebrow" data-i18n="l1.label">Layer 01</span>
-              <h3 class="fx-h3" data-i18n="l1.h3">Ingestion gateway</h3>
-              <p class="fx-body" data-i18n="l1.p">Accepts PDFs, scanned TIFFs, IMAP mailboxes and REST calls at up to 10,000 requests a second. Every payload has its signature checked and is queued before a model sees it.</p>
+      <ol class="ar-layers">
+        <li>
+          <article class="ar-layer" id="ingestion" aria-labelledby="l1Title">
+            <div class="ar-layer__text">
+              <h3 id="l1Title" class="ar-layer__title" data-i18n="l1.h3">Ingestion gateway</h3>
+              <p class="ar-layer__body" data-i18n="l1.p">Accepts PDFs, scanned TIFFs, IMAP mailboxes and REST calls at up to 10,000 requests a second. Every payload has its signature checked and is queued before a model sees it.</p>
               <span class="fx-chip-set">
                 <span class="fx-chip">TLS 1.3</span>
                 <span class="fx-chip">Token-bucket rate limiting</span>
                 <span class="fx-chip">Kafka event bus</span>
               </span>
             </div>
-
-            <div class="fx-code">
-              <div class="fx-code__bar">
+            <figure class="fx-code ar-log" data-slot="log-ingestion" data-kind="product" data-alt="The edge router's log line for one PDF: accepted onto the Kafka burst buffer in 6.2 ms">
+              <figcaption class="fx-code__bar">
                 <span data-i18n="l1.codeLabel">Gateway log</span>
                 <span class="fx-mono">202 Accepted</span>
-              </div>
-              <pre class="fx-code__body">// EDGE INGESTION ROUTER
+              </figcaption>
+              <pre class="fx-code__body"><span class="ar-com">// EDGE INGESTION ROUTER</span>
 POST /api/v4/stream/ingest
-Host: edge.farvexai.com
-Authorization: Bearer fvx_live_994a...
-Payload-Type: application/pdf
-Event-Queue: KAFKA_BURST_BUFFER_01
-Status: 202 ACCEPTED (6.2ms)</pre>
-            </div>
-          </div>
-        </article>
+<span class="ar-key">Host</span>: edge.farvex.ai
+<span class="ar-key">Authorization</span>: Bearer fvx_live_994a...
+<span class="ar-key">Payload-Type</span>: application/pdf
+<span class="ar-key">Event-Queue</span>: KAFKA_BURST_BUFFER_01
+<span class="ar-key">Status</span>: 202 ACCEPTED (6.2ms)</pre>
+            </figure>
+          </article>
+        </li>
 
-        <!-- Layer 02 — extraction -->
-        <article class="fx-card fx-card--pad-lg" id="extraction" data-reveal>
-          <div class="fx-grid fx-grid--sidebar">
-            <div class="fx-stack">
-              <span class="fx-eyebrow" data-i18n="l2.label">Layer 02</span>
-              <h3 class="fx-h3" data-i18n="l2.h3">Reading the page</h3>
-              <p class="fx-body" data-i18n="l2.p">Transformer models tuned with TensorRT pull out tables, handwritten notes, customs HS codes and European IBANs at 99.98% validated accuracy. You never have to supply a training set.</p>
+        <li>
+          <article class="ar-layer" id="extraction" aria-labelledby="l2Title">
+            <div class="ar-layer__text">
+              <h3 id="l2Title" class="ar-layer__title" data-i18n="l2.h3">Reading the page</h3>
+              <p class="ar-layer__body" data-i18n="l2.p">Transformer models tuned with TensorRT pull out tables, handwritten notes, customs HS codes and European IBANs at 99.98% validated accuracy. You never have to supply a training set.</p>
               <span class="fx-chip-set">
                 <span class="fx-chip">TensorRT</span>
-                <span class="fx-chip">FP16 / INT8</span>
+                <code class="fx-chip ar-chip-code">FP16 / INT8</code>
                 <span class="fx-chip">Under 100 ms a page</span>
               </span>
             </div>
-
-            <div class="fx-code">
-              <div class="fx-code__bar">
+            <figure class="fx-code ar-log" data-slot="log-extraction" data-kind="product" data-alt="The model run for one page on an A100 with INT8 TensorRT: 84.2 ms, every checksum passed">
+              <figcaption class="fx-code__bar">
                 <span data-i18n="l2.codeLabel">Model run</span>
                 <span class="fx-mono">84.2 ms</span>
-              </div>
-              <pre class="fx-code__body">// DOCUMENT OCR EXECUTION
-Runtime: NVIDIA A100 Tensor Core
-Quantization: INT8 TensorRT
-Batch-Size: 1 (Realtime Stream)
-Inference-Duration: 84.2 ms
-Checksum-Verify: ALL_PASSED</pre>
-            </div>
-          </div>
-        </article>
+              </figcaption>
+              <pre class="fx-code__body"><span class="ar-com">// DOCUMENT OCR EXECUTION</span>
+<span class="ar-key">Runtime</span>: NVIDIA A100 Tensor Core
+<span class="ar-key">Quantization</span>: INT8 TensorRT
+<span class="ar-key">Batch-Size</span>: 1 (Realtime Stream)
+<span class="ar-key">Inference-Duration</span>: 84.2 ms
+<span class="ar-key">Checksum-Verify</span>: ALL_PASSED</pre>
+            </figure>
+          </article>
+        </li>
 
-        <!-- Layer 03 — business rules -->
-        <article class="fx-card fx-card--pad-lg" id="decisions" data-reveal>
-          <div class="fx-grid fx-grid--sidebar">
-            <div class="fx-stack">
-              <span class="fx-eyebrow" data-i18n="l3.label">Layer 03</span>
-              <h3 class="fx-h3" data-i18n="l3.h3">Business rules</h3>
-              <p class="fx-body" data-i18n="l3.p">Your rules run as a finite state machine: fixed transitions, no open-ended loops. When a check fails, a circuit breaker stops the job rather than letting the system guess.</p>
+        <li>
+          <article class="ar-layer" id="decisions" aria-labelledby="l3Title">
+            <div class="ar-layer__text">
+              <h3 id="l3Title" class="ar-layer__title" data-i18n="l3.h3">Business rules</h3>
+              <p class="ar-layer__body" data-i18n="l3.p">Your rules run as a finite state machine: fixed transitions, no open-ended loops. When a check fails, a circuit breaker stops the job rather than letting the system guess.</p>
               <span class="fx-chip-set">
                 <span class="fx-chip">Finite state machine</span>
                 <span class="fx-chip">Circuit breaker</span>
                 <span class="fx-chip">3 s hard timeout</span>
               </span>
             </div>
-
-            <div class="fx-code">
-              <div class="fx-code__bar">
+            <figure class="fx-code ar-log" data-slot="log-decisions" data-kind="product" data-alt="One state transition: the VAT ledger reconciled, the checksum matched, the next state is the Exact Online post">
+              <figcaption class="fx-code__bar">
                 <span data-i18n="l3.codeLabel">State transition</span>
                 <span class="fx-mono">PASS</span>
-              </div>
-              <pre class="fx-code__body">// STATE MACHINE TRANSITION
-State: RECONCILING_VAT_LEDGER
-Condition: ChecksumMatch == True
-Next-State: EXECUTE_EXACT_POST
-Failsafe-Active: True (MaxTimeout: 3000ms)</pre>
-            </div>
-          </div>
-        </article>
+              </figcaption>
+              <pre class="fx-code__body"><span class="ar-com">// STATE MACHINE TRANSITION</span>
+<span class="ar-key">State</span>: RECONCILING_VAT_LEDGER
+<span class="ar-key">Condition</span>: ChecksumMatch == True
+<span class="ar-key">Next-State</span>: EXECUTE_EXACT_POST
+<span class="ar-key">Failsafe-Active</span>: True (MaxTimeout: 3000ms)</pre>
+            </figure>
+          </article>
+        </li>
 
-        <!-- Layer 04 — write-back -->
-        <article class="fx-card fx-card--pad-lg" id="integration" data-reveal>
-          <div class="fx-grid fx-grid--sidebar">
-            <div class="fx-stack">
-              <span class="fx-eyebrow" data-i18n="l4.label">Layer 04</span>
-              <h3 class="fx-h3" data-i18n="l4.h3">Writing back to your systems</h3>
-              <p class="fx-body" data-i18n="l4.p">Two-way connectors for Exact Online, SAP S/4HANA, AFAS, Salesforce and SQL back ends. Tokens rotate by themselves and every write is a two-phase commit, so a half-finished posting cannot land.</p>
+        <li>
+          <article class="ar-layer" id="integration" aria-labelledby="l4Title">
+            <div class="ar-layer__text">
+              <h3 id="l4Title" class="ar-layer__title" data-i18n="l4.h3">Writing back to your systems</h3>
+              <p class="ar-layer__body" data-i18n="l4.p">Two-way connectors for Exact Online, SAP S/4HANA, AFAS, Salesforce and SQL back ends. Tokens rotate by themselves and every write is a two-phase commit, so a half-finished posting cannot land.</p>
               <span class="fx-chip-set">
                 <span class="fx-chip">Two-phase commit</span>
                 <span class="fx-chip">OAuth2 PKCE rotation</span>
                 <span class="fx-chip">Idempotent replay</span>
               </span>
             </div>
-
-            <div class="fx-code">
-              <div class="fx-code__bar">
+            <figure class="fx-code ar-log" data-slot="log-integration" data-kind="product" data-alt="The ERP write: a journal entry created on ledger 7100, freight costs, in Exact Online and recorded in the audit log">
+              <figcaption class="fx-code__bar">
                 <span data-i18n="l4.codeLabel">ERP write</span>
                 <span class="fx-mono">201 Created</span>
-              </div>
-              <pre class="fx-code__body">// EXACT ONLINE REST BRIDGE
+              </figcaption>
+              <pre class="fx-code__body"><span class="ar-com">// EXACT ONLINE REST BRIDGE</span>
 POST /api/v1/7100/journalentries
-X-Correlation-ID: FX-SYNC-88214
-Response: 201 Created
-GL-Account: 7100 (Freight Costs)
-Audit-Recorded: true</pre>
-            </div>
-          </div>
-        </article>
+<span class="ar-key">X-Correlation-ID</span>: FX-SYNC-88214
+<span class="ar-key">Response</span>: 201 Created
+<span class="ar-key">GL-Account</span>: 7100 (Freight Costs)
+<span class="ar-key">Audit-Recorded</span>: true</pre>
+            </figure>
+          </article>
+        </li>
 
-        <!-- Layer 05 — monitoring -->
-        <article class="fx-card fx-card--pad-lg" id="observability" data-reveal>
-          <div class="fx-grid fx-grid--sidebar">
-            <div class="fx-stack">
-              <span class="fx-eyebrow" data-i18n="l5.label">Layer 05</span>
-              <h3 class="fx-h3" data-i18n="l5.h3">Monitoring and audit</h3>
-              <p class="fx-body" data-i18n="l5.p">OpenTelemetry pushes throughput, error rates and model latency to your dashboards. Every step is hashed into a write-once log you can hand an auditor as it stands.</p>
+        <li>
+          <article class="ar-layer" id="observability" aria-labelledby="l5Title">
+            <div class="ar-layer__text">
+              <h3 id="l5Title" class="ar-layer__title" data-i18n="l5.h3">Monitoring and audit</h3>
+              <p class="ar-layer__body" data-i18n="l5.p">OpenTelemetry pushes throughput, error rates and model latency to your dashboards. Every step is hashed into a write-once log you can hand an auditor as it stands.</p>
               <span class="fx-chip-set">
                 <span class="fx-chip">OpenTelemetry</span>
                 <span class="fx-chip">Prometheus &amp; Grafana</span>
                 <span class="fx-chip">SHA-256 audit log</span>
               </span>
             </div>
-
-            <div class="fx-code">
-              <div class="fx-code__bar">
+            <figure class="fx-code ar-log" data-slot="log-observability" data-kind="product" data-alt="The metrics snapshot: p99 latency 114.2 ms, 32 worker nodes, a nominal drift score and the audit hash">
+              <figcaption class="fx-code__bar">
                 <span data-i18n="l5.codeLabel">Metrics</span>
                 <span class="fx-mono">Nominal</span>
-              </div>
-              <pre class="fx-code__body">// OBSERVABILITY METRICS
-Metric: latency_p99_ms = 114.2
-Active-Agents: 32 worker nodes
-Drift-Score: 0.002 (Nominal)
-Hash: e3b0c44298fc1c149afbf4c8...</pre>
-            </div>
-          </div>
-        </article>
-      </div>
+              </figcaption>
+              <pre class="fx-code__body"><span class="ar-com">// OBSERVABILITY METRICS</span>
+<span class="ar-key">Metric</span>: latency_p99_ms = 114.2
+<span class="ar-key">Active-Agents</span>: 32 worker nodes
+<span class="ar-key">Drift-Score</span>: 0.002 (Nominal)
+<span class="ar-key">Hash</span>: e3b0c44298fc1c149afbf4c8...</pre>
+            </figure>
+          </article>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <!-- ==================== DEPLOYMENT ==================== -->
-  <section class="fx-section fx-section--alt" id="deployment">
+  <!-- ============================ DEPLOYMENT: three grounds, one blue field ============================ -->
+  <section class="fx-section fx-section--field ar-deploy-sec" id="deployment" aria-labelledby="depTitle">
     <div class="fx-container">
-      <div class="fx-section-head">
-        <span class="fx-eyebrow" data-i18n="dep.eyebrow">Deployment</span>
-        <h2 class="fx-h2" data-i18n="dep.h2">Three places it can run</h2>
+      <div class="fx-section-head fx-section-head--split">
+        <h2 id="depTitle" data-i18n="dep.h2">Three places it can run</h2>
         <p class="fx-lead" data-i18n="dep.sub">Three options. The software is identical in all three; only the ground under it changes.</p>
       </div>
 
-      <div class="fx-grid fx-grid--3" data-reveal data-stagger>
-        <div class="fx-card" data-reveal>
-          <span class="fx-card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17.3 9.3 3.85 3.85 0 0 1 17 18z"/>
-            </svg>
-          </span>
-          <h3 class="fx-card__title" data-i18n="dep.c1t">EU managed cloud</h3>
-          <p class="fx-card__text" data-i18n="dep.c1d">We host and operate it in an EU region you pick. Your data stays in that region and we carry the on-call rota.</p>
+      <div class="ar-deploy">
+        <div class="ar-deploy__opt">
+          <h3 class="ar-deploy__title"><span data-i18n="dep.c1t">EU managed cloud</span></h3>
+          <p class="ar-deploy__text" data-i18n="dep.c1d">We host and operate it in an EU region you pick. Your data stays in that region and we carry the on-call rota.</p>
         </div>
 
-        <div class="fx-card" data-reveal>
-          <span class="fx-card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/>
-            </svg>
-          </span>
-          <h3 class="fx-card__title" data-i18n="dep.c2t">Your own cloud account</h3>
-          <p class="fx-card__text" data-i18n="dep.c2d">The same stack deployed into your AWS, Azure or GCP tenant. You hold the keys, the network rules and the bill.</p>
+        <div class="ar-deploy__opt">
+          <h3 class="ar-deploy__title"><span data-i18n="dep.c2t">Your own cloud account</span></h3>
+          <p class="ar-deploy__text" data-i18n="dep.c2d">The same stack deployed into your AWS, Azure or GCP tenant. You hold the keys, the network rules and the bill.</p>
         </div>
 
-        <div class="fx-card" data-reveal>
-          <span class="fx-card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
-            </svg>
-          </span>
-          <h3 class="fx-card__title" data-i18n="dep.c3t">On-premise</h3>
-          <p class="fx-card__text" data-i18n="dep.c3d">Runs on your own hardware, fully disconnected if that is what you need. Models ship as signed containers you install yourself.</p>
+        <div class="ar-deploy__opt">
+          <h3 class="ar-deploy__title"><span data-i18n="dep.c3t">On-premise</span></h3>
+          <p class="ar-deploy__text" data-i18n="dep.c3d">Runs on your own hardware, fully disconnected if that is what you need. Models ship as signed containers you install yourself.</p>
         </div>
       </div>
 
-      <div class="fx-callout fx-mt-8">
-        <svg class="fx-callout__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>
-        </svg>
-        <div>
-          <p data-i18n="dep.calloutText">That choice decides where the machines sit, not how the system behaves. The audit log, the monitoring and the fallback rules are identical in all three.</p>
-          <p class="fx-mt-4"><a href="security.html" class="fx-link" data-i18n="dep.calloutLink">See how we handle security</a></p>
-        </div>
+      <div class="ar-deploy__note">
+        <p class="ar-deploy__statement" data-i18n="dep.calloutText">That choice decides where the machines sit, not how the system behaves. The audit log, the monitoring and the fallback rules are identical in all three.</p>
+        <p><a href="security.html" class="fx-btn fx-btn--secondary" data-i18n="dep.calloutLink">See how we handle security</a></p>
       </div>
     </div>
   </section>
 
-  <!-- ==================== QUESTIONS ==================== -->
-  <section class="fx-section" id="faq">
-    <div class="fx-container fx-container--narrow">
-      <div class="fx-section-head fx-section-head--center">
-        <span class="fx-eyebrow" data-i18n="faq.eyebrow">Stack questions</span>
-        <h2 class="fx-h2" data-i18n="faq.h2">What engineers ask us</h2>
-      </div>
+  <!-- ============================ QUESTIONS ============================ -->
+  <section class="fx-section ar-faq" id="faq" aria-labelledby="faqTitle">
+    <div class="fx-container ar-faq__grid">
+      <h2 id="faqTitle" class="ar-faq__head" data-i18n="faq.h2">What engineers ask us</h2>
 
       <div class="fx-accordion">
-        <div class="fx-accordion__item">
-          <button type="button" class="fx-accordion__trigger" aria-expanded="false" aria-controls="archFaq1">
-            <span data-i18n="faq.q1">Do we have to rip anything out?</span>
-            <span class="fx-accordion__icon" aria-hidden="true"></span>
-          </button>
-          <div class="fx-accordion__panel" id="archFaq1" role="region">
-            <div><p data-i18n="faq.a1">No. Farvex runs beside your current systems and writes into them. Nothing has to be switched off to make room.</p></div>
-          </div>
-        </div>
-
-        <div class="fx-accordion__item">
-          <button type="button" class="fx-accordion__trigger" aria-expanded="false" aria-controls="archFaq2">
-            <span data-i18n="faq.q2">What happens when a model is not confident?</span>
-            <span class="fx-accordion__icon" aria-hidden="true"></span>
-          </button>
-          <div class="fx-accordion__panel" id="archFaq2" role="region">
-            <div><p data-i18n="faq.a2">The job halts at the business-rules layer and goes to a review queue with the uncertain fields flagged. Nothing is guessed and written.</p></div>
-          </div>
-        </div>
-
-        <div class="fx-accordion__item">
-          <button type="button" class="fx-accordion__trigger" aria-expanded="false" aria-controls="archFaq3">
-            <span data-i18n="faq.q3">Can we see exactly what the system did?</span>
-            <span class="fx-accordion__icon" aria-hidden="true"></span>
-          </button>
-          <div class="fx-accordion__panel" id="archFaq3" role="region">
-            <div><p data-i18n="faq.a3">Yes. Every step is appended to a write-once log with a hash chain, and you get read access to your own traces and metrics.</p></div>
-          </div>
-        </div>
-
-        <div class="fx-accordion__item">
-          <button type="button" class="fx-accordion__trigger" aria-expanded="false" aria-controls="archFaq4">
-            <span data-i18n="faq.q4">How do updates reach production?</span>
-            <span class="fx-accordion__icon" aria-hidden="true"></span>
-          </button>
-          <div class="fx-accordion__panel" id="archFaq4" role="region">
-            <div><p data-i18n="faq.a4">Model and connector updates ship as signed containers and run against your own traffic on a staging pipeline before they go anywhere near production.</p></div>
-          </div>
-        </div>
-
-        <div class="fx-accordion__item">
-          <button type="button" class="fx-accordion__trigger" aria-expanded="false" aria-controls="archFaq5">
-            <span data-i18n="faq.q5">Which systems work out of the box?</span>
-            <span class="fx-accordion__icon" aria-hidden="true"></span>
-          </button>
-          <div class="fx-accordion__panel" id="archFaq5" role="region">
-            <div>
-              <p data-i18n="faq.a5">Exact Online, SAP S/4HANA, AFAS, Salesforce and HubSpot, plus direct SQL. Anything else is a connector we build during the project.</p>
-              <p class="fx-mt-4"><a href="solutions.html" class="fx-link" data-i18n="faq.a5link">See what we ship</a></p>
+              <div class="fx-accordion__item">
+                <button type="button" class="fx-accordion__trigger" aria-expanded="false" aria-controls="archFaq1">
+                  <span data-i18n="faq.q1">Do we have to rip anything out?</span>
+                  <span class="fx-accordion__icon" aria-hidden="true"></span>
+                </button>
+                <div class="fx-accordion__panel" id="archFaq1" role="region">
+                  <div><p data-i18n="faq.a1">No. Farvex runs beside your current systems and writes into them. Nothing has to be switched off to make room.</p></div>
+                </div>
+              </div>
+      
+              <div class="fx-accordion__item">
+                <button type="button" class="fx-accordion__trigger" aria-expanded="false" aria-controls="archFaq2">
+                  <span data-i18n="faq.q2">What happens when a model is not confident?</span>
+                  <span class="fx-accordion__icon" aria-hidden="true"></span>
+                </button>
+                <div class="fx-accordion__panel" id="archFaq2" role="region">
+                  <div><p data-i18n="faq.a2">The job halts at the business-rules layer and goes to a review queue with the uncertain fields flagged. Nothing is guessed and written.</p></div>
+                </div>
+              </div>
+      
+              <div class="fx-accordion__item">
+                <button type="button" class="fx-accordion__trigger" aria-expanded="false" aria-controls="archFaq3">
+                  <span data-i18n="faq.q3">Can we see exactly what the system did?</span>
+                  <span class="fx-accordion__icon" aria-hidden="true"></span>
+                </button>
+                <div class="fx-accordion__panel" id="archFaq3" role="region">
+                  <div><p data-i18n="faq.a3">Yes. Every step is appended to a write-once log with a hash chain, and you get read access to your own traces and metrics.</p></div>
+                </div>
+              </div>
+      
+              <div class="fx-accordion__item">
+                <button type="button" class="fx-accordion__trigger" aria-expanded="false" aria-controls="archFaq4">
+                  <span data-i18n="faq.q4">How do updates reach production?</span>
+                  <span class="fx-accordion__icon" aria-hidden="true"></span>
+                </button>
+                <div class="fx-accordion__panel" id="archFaq4" role="region">
+                  <div><p data-i18n="faq.a4">Model and connector updates ship as signed containers and run against your own traffic on a staging pipeline before they go anywhere near production.</p></div>
+                </div>
+              </div>
+      
+              <div class="fx-accordion__item">
+                <button type="button" class="fx-accordion__trigger" aria-expanded="false" aria-controls="archFaq5">
+                  <span data-i18n="faq.q5">Which systems work out of the box?</span>
+                  <span class="fx-accordion__icon" aria-hidden="true"></span>
+                </button>
+                <div class="fx-accordion__panel" id="archFaq5" role="region">
+                  <div>
+                    <p data-i18n="faq.a5">Exact Online, SAP S/4HANA, AFAS, Salesforce and HubSpot, plus direct SQL. Anything else is a connector we build during the project.</p>
+                    <p class="fx-mt-4"><a href="solutions.html" class="fx-link" data-i18n="faq.a5link">See what we ship</a></p>
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- ==================== CTA ==================== -->
-  <section class="fx-section fx-section--tint">
-    <div class="fx-container">
-      <div class="fx-section-head fx-section-head--center" style="margin-bottom:0">
-        <h2 class="fx-h2" data-i18n="cta.h2">Want this walked through against your own systems?</h2>
-        <p class="fx-lead" data-i18n="cta.sub">A 45-minute technical briefing: we map one of your workflows onto these five layers and point out where it would break.</p>
-        <div class="fx-btn-group fx-row--center fx-mt-4">
-          <a href="book.html" class="fx-btn fx-btn--primary fx-btn--lg" data-i18n="cta.btn">Request a briefing</a>
-          <a href="case-studies.html" class="fx-btn fx-btn--secondary fx-btn--lg" data-i18n="cta.casesBtn">Read the case studies</a>
-        </div>
+  <!-- ============================ THE CLOSE ============================ -->
+  <section class="fx-section fx-section--field ar-close" aria-labelledby="closeTitle">
+    <div class="fx-container ar-close__grid">
+      <h2 id="closeTitle" class="ar-close__head" data-i18n="cta.h2">Want this walked through against your own systems?</h2>
+      <p class="fx-lead ar-close__lead" data-i18n="cta.sub">A 45-minute technical briefing: we map one of your workflows onto these five layers and point out where it would break.</p>
+      <div class="fx-btn-group ar-close__actions">
+        <a href="book.html" class="fx-btn fx-btn--primary fx-btn--lg" data-i18n="cta.btn">Request a briefing</a>
+        <a href="case-studies.html" class="fx-btn fx-btn--secondary fx-btn--lg" data-i18n="cta.casesBtn">Read the case studies</a>
       </div>
     </div>
   </section>
 
 </main>
 
-<!-- ============================ FOOTER ============================ -->
+<!-- ============================ FOOTER: the contact sheet ============================ -->
 <footer class="fx-footer">
   <div class="fx-container">
+    <div class="fx-footer__top">
+      <div class="fx-footer__reach">
+        <a href="mailto:farvexai@gmail.com">farvexai@gmail.com</a>
+        <a href="tel:+31639760295">+31 6 39760295</a>
+      </div>
+      <p class="fx-footer__about" data-i18n="footer.desc">Enterprise AI systems engineering: document parsing, workflow automation and agents built for European operations.</p>
+    </div>
+
     <div class="fx-footer__grid">
       <div>
-        <a href="index.html" class="fx-brand">
-          <svg class="fx-brand__mark" viewBox="0 0 600 600" role="img" aria-label="Farvex AI">
+        <a href="index.html" class="fx-footer__brand" aria-label="Farvex AI, home">
+          <svg viewBox="0 0 600 600" aria-hidden="true">
             <rect class="fx-mark-body" x="133.6" y="108" width="70.4" height="384"/>
             <rect class="fx-mark-body" x="133.6" y="108" width="152" height="62.4"/>
             <rect class="fx-mark-body" x="133.6" y="269.28" width="136" height="62.4"/>
@@ -590,9 +513,7 @@ Hash: e3b0c44298fc1c149afbf4c8...</pre>
           </svg>
           <span>Farvex<span class="fx-brand__dot">.ai</span></span>
         </a>
-        <p class="fx-footer__about fx-mt-4" data-i18n="footer.desc">
-          Enterprise AI systems engineering — document parsing, workflow automation and agents built for European operations.
-        </p>
+        <p class="fx-mt-4">Vlaardingen, Netherlands</p>
       </div>
 
       <div>
@@ -619,15 +540,14 @@ Hash: e3b0c44298fc1c149afbf4c8...</pre>
 
       <div>
         <h2 data-i18n="footer.col3">Details</h2>
-        <p class="fx-small fx-dim">KvK 89412084</p>
-        <p class="fx-small fx-dim">BTW NL864982103B01</p>
-        <p class="fx-small fx-dim">Vlaardingen, Netherlands</p>
-        <p class="fx-small fx-mt-4"><a href="mailto:farvexai@gmail.com">farvexai@gmail.com</a></p>
-        <p class="fx-small"><a href="tel:+31639760295">+31 6 39760295</a></p>
+        <p>KvK 89412084</p>
+        <p>btw NL864982103B01</p>
       </div>
     </div>
+  </div>
 
-    <div class="fx-footer__bottom">
+  <div class="fx-footer__bottom">
+    <div class="fx-container fx-footer__bottom-inner">
       <span>© <span data-year>2026</span> Farvex AI. <span data-i18n="footer.rights">All rights reserved.</span></span>
       <div class="fx-footer__legal">
         <a href="privacy.html" data-i18n="footer.privacy">Privacy</a>
@@ -647,11 +567,10 @@ Hash: e3b0c44298fc1c149afbf4c8...</pre>
   </p>
   <div class="fx-row">
     <button type="button" class="fx-btn fx-btn--primary fx-btn--sm" data-consent-choice="all" data-i18n="ck.popAccept">Accept</button>
-    <button type="button" class="fx-btn fx-btn--quiet fx-btn--sm" data-consent-choice="essential" data-i18n="ck.popEssential">Essential only</button>
+    <button type="button" class="fx-btn fx-btn--secondary fx-btn--sm" data-consent-choice="essential" data-i18n="ck.popEssential">Essential only</button>
     <a href="cookies.html" class="fx-small" data-i18n="ck.popManage">Details</a>
   </div>
 </div>
-
 
 <script>
 /* ---------------------------------------------------------------------------
@@ -668,8 +587,7 @@ window.FARVEX_I18N = {
     "nav.contact": "Contact",
     "nav.checklist": "Pre-deployment checklist",
     "nav.cta": "Request a briefing",
-
-    "footer.desc": "Enterprise AI systems engineering — document parsing, workflow automation and agents built for European operations.",
+    "footer.desc": "Enterprise AI systems engineering: document parsing, workflow automation and agents built for European operations.",
     "footer.col1": "Solutions",
     "footer.col2": "Company",
     "footer.col3": "Details",
@@ -688,24 +606,19 @@ window.FARVEX_I18N = {
     "footer.terms": "Terms",
     "footer.cookies": "Cookies",
     "footer.admin": "Admin",
-
     "ck.popTitle": "Cookies",
     "ck.popText": "Your theme and language choice are kept on your own device. No advertising or profiling trackers.",
     "ck.popAccept": "Accept",
     "ck.popEssential": "Essential only",
     "ck.popManage": "Details",
-
-    "head.eyebrow": "Architecture",
-    "head.title": "From a file landing to a booked transaction",
-    "head.sub": "Five layers, from the moment a file reaches us to the audit record written once it is booked. This page sets out what runs at each layer, how long it takes, and what happens on a bad day.",
+    "head.title": "How a file becomes a booked transaction",
+    "head.sub": "Five layers, from the file reaching us to the audit record.",
     "arch.jumpAria": "Sections on this page",
     "arch.jump1": "The route",
     "arch.jump2": "Specifications",
     "arch.jump3": "The five layers",
     "arch.jump4": "Deployment",
     "arch.jump5": "Questions",
-
-    "flow.eyebrow": "The route",
     "flow.h2": "The route every document takes",
     "flow.sub": "Each job passes through the same five layers in the same order. Nothing is skipped, and every layer records what it did.",
     "flow.s1t": "A file lands",
@@ -715,15 +628,13 @@ window.FARVEX_I18N = {
     "flow.s3t": "Your rules decide",
     "flow.s3d": "Checksums, VAT numbers and IBANs are verified against your business rules before a single value is written anywhere.",
     "flow.s4t": "The record is written",
-    "flow.s4d": "It lands in Exact Online, SAP or your database as one committed transaction — all of it, or none of it.",
+    "flow.s4d": "It lands in Exact Online, SAP or your database as one committed transaction: all of it, or none of it.",
     "flow.s5t": "The run is logged and watched",
     "flow.s5d": "Throughput, latency and model drift reach your dashboards, and every step is appended to a write-once audit log.",
     "flow.stat1": "Requests the gateway takes",
     "flow.stat2": "Median time to read a page",
     "flow.stat3": "Field-level accuracy",
     "flow.stat4": "p99 latency, end to end",
-
-    "spec.eyebrow": "Specifications",
     "spec.h2": "What runs where, and what a bad day looks like",
     "spec.sub": "The same five layers with the numbers we hold ourselves to, and the behaviour you get when something breaks.",
     "spec.caption": "Runtime, latency and failure behaviour for each of the five layers",
@@ -747,37 +658,23 @@ window.FARVEX_I18N = {
     "spec.r5b": "OpenTelemetry, Prometheus, Grafana",
     "spec.r5c": "Continuous",
     "spec.r5d": "An on-call engineer is paged inside the SLA in your contract.",
-
-    "layers.eyebrow": "In detail",
     "layers.h2": "The five layers, one at a time",
     "layers.sub": "What each layer runs on, and a sample of what it writes to the log as a single freight invoice passes through.",
-
-    "l1.label": "Layer 01",
     "l1.h3": "Ingestion gateway",
     "l1.p": "Accepts PDFs, scanned TIFFs, IMAP mailboxes and REST calls at up to 10,000 requests a second. Every payload has its signature checked and is queued before a model sees it.",
     "l1.codeLabel": "Gateway log",
-
-    "l2.label": "Layer 02",
     "l2.h3": "Reading the page",
     "l2.p": "Transformer models tuned with TensorRT pull out tables, handwritten notes, customs HS codes and European IBANs at 99.98% validated accuracy. You never have to supply a training set.",
     "l2.codeLabel": "Model run",
-
-    "l3.label": "Layer 03",
     "l3.h3": "Business rules",
     "l3.p": "Your rules run as a finite state machine: fixed transitions, no open-ended loops. When a check fails, a circuit breaker stops the job rather than letting the system guess.",
     "l3.codeLabel": "State transition",
-
-    "l4.label": "Layer 04",
     "l4.h3": "Writing back to your systems",
     "l4.p": "Two-way connectors for Exact Online, SAP S/4HANA, AFAS, Salesforce and SQL back ends. Tokens rotate by themselves and every write is a two-phase commit, so a half-finished posting cannot land.",
     "l4.codeLabel": "ERP write",
-
-    "l5.label": "Layer 05",
     "l5.h3": "Monitoring and audit",
     "l5.p": "OpenTelemetry pushes throughput, error rates and model latency to your dashboards. Every step is hashed into a write-once log you can hand an auditor as it stands.",
     "l5.codeLabel": "Metrics",
-
-    "dep.eyebrow": "Deployment",
     "dep.h2": "Three places it can run",
     "dep.sub": "Three options. The software is identical in all three; only the ground under it changes.",
     "dep.c1t": "EU managed cloud",
@@ -788,8 +685,6 @@ window.FARVEX_I18N = {
     "dep.c3d": "Runs on your own hardware, fully disconnected if that is what you need. Models ship as signed containers you install yourself.",
     "dep.calloutText": "That choice decides where the machines sit, not how the system behaves. The audit log, the monitoring and the fallback rules are identical in all three.",
     "dep.calloutLink": "See how we handle security",
-
-    "faq.eyebrow": "Stack questions",
     "faq.h2": "What engineers ask us",
     "faq.q1": "Do we have to rip anything out?",
     "faq.a1": "No. Farvex runs beside your current systems and writes into them. Nothing has to be switched off to make room.",
@@ -802,7 +697,6 @@ window.FARVEX_I18N = {
     "faq.q5": "Which systems work out of the box?",
     "faq.a5": "Exact Online, SAP S/4HANA, AFAS, Salesforce and HubSpot, plus direct SQL. Anything else is a connector we build during the project.",
     "faq.a5link": "See what we ship",
-
     "cta.h2": "Want this walked through against your own systems?",
     "cta.sub": "A 45-minute technical briefing: we map one of your workflows onto these five layers and point out where it would break.",
     "cta.btn": "Request a briefing",
@@ -817,8 +711,7 @@ window.FARVEX_I18N = {
     "nav.contact": "Contact",
     "nav.checklist": "Checklist voor livegang",
     "nav.cta": "Vraag een gesprek aan",
-
-    "footer.desc": "Enterprise AI-systeembouw — documentherkenning, workflow-automatisering en agents gebouwd voor Europese operaties.",
+    "footer.desc": "Enterprise AI-systeembouw: documentherkenning, workflow-automatisering en agents gebouwd voor Europese operaties.",
     "footer.col1": "Oplossingen",
     "footer.col2": "Bedrijf",
     "footer.col3": "Gegevens",
@@ -837,24 +730,19 @@ window.FARVEX_I18N = {
     "footer.terms": "Voorwaarden",
     "footer.cookies": "Cookies",
     "footer.admin": "Beheer",
-
     "ck.popTitle": "Cookies",
     "ck.popText": "Uw thema- en taalkeuze blijven op uw eigen apparaat staan. Geen advertentie- of profileringstrackers.",
     "ck.popAccept": "Accepteren",
     "ck.popEssential": "Alleen noodzakelijk",
     "ck.popManage": "Details",
-
-    "head.eyebrow": "Architectuur",
-    "head.title": "Van een binnenkomend bestand tot een geboekte transactie",
-    "head.sub": "Vijf lagen, vanaf het moment dat een bestand bij ons binnenkomt tot het auditrecord dat na het boeken wordt weggeschreven. Deze pagina beschrijft wat er in elke laag draait, hoe lang het duurt en wat er op een slechte dag gebeurt.",
+    "head.title": "Hoe een bestand een geboekte transactie wordt",
+    "head.sub": "Vijf lagen, van het binnenkomende bestand tot het auditrecord.",
     "arch.jumpAria": "Onderdelen op deze pagina",
     "arch.jump1": "De route",
     "arch.jump2": "Specificaties",
     "arch.jump3": "De vijf lagen",
     "arch.jump4": "Uitrol",
     "arch.jump5": "Vragen",
-
-    "flow.eyebrow": "De route",
     "flow.h2": "De route die elk document aflegt",
     "flow.sub": "Elke taak doorloopt dezelfde vijf lagen in dezelfde volgorde. Er wordt niets overgeslagen en elke laag legt vast wat die heeft gedaan.",
     "flow.s1t": "Een bestand komt binnen",
@@ -862,17 +750,15 @@ window.FARVEX_I18N = {
     "flow.s2t": "De pagina wordt gelezen",
     "flow.s2d": "Vision-modellen halen velden en tabellen van de pagina, inclusief handschrift, stempels en douanecodes.",
     "flow.s3t": "Uw regels beslissen",
-    "flow.s3d": "Checksums, btw-nummers en IBAN's worden aan uw bedrijfsregels getoetst voordat er ook maar één waarde ergens wordt weggeschreven.",
+    "flow.s3d": "Checksums, btw-nummers en IBAN’s worden aan uw bedrijfsregels getoetst voordat er ook maar één waarde ergens wordt weggeschreven.",
     "flow.s4t": "Het record wordt weggeschreven",
-    "flow.s4d": "Het komt in Exact Online, SAP of uw database terecht als één vastgelegde transactie — helemaal, of helemaal niet.",
+    "flow.s4d": "Het komt in Exact Online, SAP of uw database terecht als één vastgelegde transactie: helemaal, of helemaal niet.",
     "flow.s5t": "De run wordt gelogd en bewaakt",
     "flow.s5d": "Doorvoer, latency en modeldrift komen in uw dashboards, en elke stap wordt toegevoegd aan een audit log dat alleen groeit.",
     "flow.stat1": "Verzoeken die de gateway aankan",
     "flow.stat2": "Mediane tijd om een pagina te lezen",
     "flow.stat3": "Nauwkeurigheid per veld",
     "flow.stat4": "p99-latency, end-to-end",
-
-    "spec.eyebrow": "Specificaties",
     "spec.h2": "Wat waar draait, en hoe een slechte dag eruitziet",
     "spec.sub": "Dezelfde vijf lagen met de cijfers waaraan we ons houden, en het gedrag dat u krijgt als er iets misgaat.",
     "spec.caption": "Runtime, latency en gedrag bij storingen voor elk van de vijf lagen",
@@ -881,7 +767,7 @@ window.FARVEX_I18N = {
     "spec.th3": "Gebruikelijke tijd",
     "spec.th4": "Bij een storing",
     "spec.r1a": "01 Ingestion-gateway",
-    "spec.r1b": "Beheerde edge-nodes in EU-regio's",
+    "spec.r1b": "Beheerde edge-nodes in EU-regio’s",
     "spec.r1d": "De payload blijft in de wachtrij staan en de verzender krijgt een venster om het opnieuw te proberen.",
     "spec.r2a": "02 De pagina lezen",
     "spec.r2b": "NVIDIA A100, INT8 TensorRT",
@@ -896,37 +782,23 @@ window.FARVEX_I18N = {
     "spec.r5b": "OpenTelemetry, Prometheus, Grafana",
     "spec.r5c": "Doorlopend",
     "spec.r5d": "Een dienstdoende engineer wordt binnen de SLA uit uw contract gepiept.",
-
-    "layers.eyebrow": "In detail",
     "layers.h2": "De vijf lagen, één voor één",
     "layers.sub": "Waar elke laag op draait, en een voorbeeld van wat die naar het logboek schrijft terwijl één vrachtfactuur erdoorheen gaat.",
-
-    "l1.label": "Laag 01",
     "l1.h3": "Ingestion-gateway",
-    "l1.p": "Neemt pdf's, gescande TIFF's, IMAP-mailboxen en REST-aanroepen aan tot 10.000 verzoeken per seconde. Van elke payload wordt de handtekening gecontroleerd en die wordt in de wachtrij gezet voordat een model die ziet.",
+    "l1.p": "Neemt pdf’s, gescande TIFF’s, IMAP-mailboxen en REST-aanroepen aan tot 10.000 verzoeken per seconde. Van elke payload wordt de handtekening gecontroleerd en die wordt in de wachtrij gezet voordat een model die ziet.",
     "l1.codeLabel": "Gateway-logboek",
-
-    "l2.label": "Laag 02",
     "l2.h3": "De pagina lezen",
-    "l2.p": "Transformer-modellen afgestemd met TensorRT halen tabellen, handgeschreven notities, douane-HS-codes en Europese IBAN's eruit met 99,98% gevalideerde nauwkeurigheid. U hoeft nooit een trainingsset aan te leveren.",
+    "l2.p": "Transformer-modellen afgestemd met TensorRT halen tabellen, handgeschreven notities, douane-HS-codes en Europese IBAN’s eruit met 99,98% gevalideerde nauwkeurigheid. U hoeft nooit een trainingsset aan te leveren.",
     "l2.codeLabel": "Modelrun",
-
-    "l3.label": "Laag 03",
     "l3.h3": "Bedrijfsregels",
     "l3.p": "Uw regels draaien als een finite state machine: vaste overgangen, geen open lussen. Als een controle mislukt, stopt een circuit breaker de taak in plaats van het systeem te laten gokken.",
     "l3.codeLabel": "Statusovergang",
-
-    "l4.label": "Laag 04",
     "l4.h3": "Terugschrijven naar uw systemen",
     "l4.p": "Tweerichtingskoppelingen voor Exact Online, SAP S/4HANA, AFAS, Salesforce en SQL-backends. Tokens roteren vanzelf en elke schrijfactie is een two-phase commit, zodat een half afgeronde boeking niet kan blijven staan.",
     "l4.codeLabel": "ERP-schrijfactie",
-
-    "l5.label": "Laag 05",
     "l5.h3": "Monitoring en audit",
     "l5.p": "OpenTelemetry stuurt doorvoer, foutpercentages en modellatency naar uw dashboards. Elke stap wordt gehasht in een logboek dat alleen groeit en dat u zo aan een accountant kunt geven.",
     "l5.codeLabel": "Metrieken",
-
-    "dep.eyebrow": "Uitrol",
     "dep.h2": "Drie plekken waar het kan draaien",
     "dep.sub": "Drie opties. De software is in alle drie identiek; alleen de ondergrond verschilt.",
     "dep.c1t": "Beheerde EU-cloud",
@@ -937,8 +809,6 @@ window.FARVEX_I18N = {
     "dep.c3d": "Draait op uw eigen hardware, volledig losgekoppeld als dat nodig is. Modellen komen als ondertekende containers die u zelf installeert.",
     "dep.calloutText": "Die keuze bepaalt waar de machines staan, niet hoe het systeem zich gedraagt. Het audit log, de monitoring en de terugvalregels zijn in alle drie gelijk.",
     "dep.calloutLink": "Bekijk hoe we beveiliging aanpakken",
-
-    "faq.eyebrow": "Vragen over de stack",
     "faq.h2": "Wat engineers ons vragen",
     "faq.q1": "Moeten we iets weghalen?",
     "faq.a1": "Nee. Farvex draait naast uw huidige systemen en schrijft daarin. Er hoeft niets uit te worden gezet om ruimte te maken.",
@@ -951,7 +821,6 @@ window.FARVEX_I18N = {
     "faq.q5": "Welke systemen werken meteen?",
     "faq.a5": "Exact Online, SAP S/4HANA, AFAS, Salesforce en HubSpot, plus directe SQL. Al het andere is een koppeling die we tijdens het project bouwen.",
     "faq.a5link": "Bekijk wat we opleveren",
-
     "cta.h2": "Wilt u dit doorlopen aan de hand van uw eigen systemen?",
     "cta.sub": "Een technisch gesprek van 45 minuten: we leggen één van uw processen op deze vijf lagen en wijzen aan waar het zou breken.",
     "cta.btn": "Vraag een gesprek aan",

@@ -3,41 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Security — where your data lives and who can reach it</title>
+<title>Security | Farvex AI</title>
 <meta name="description" content="Farvex security: EU data residency, AES-256 at rest, TLS 1.3 in transit, single-tenant infrastructure, append-only audit logs, and an on-premise option. Written for your security team.">
 <meta name="keywords" content="AI security, EU data residency, GDPR, AVG, EU AI Act, ISO 27001, SOC 2, on-premise AI, single tenant">
 <meta name="author" content="Farvex AI">
-<link rel="canonical" href="https://www.farvexai.com/security.html">
+<link rel="canonical" href="https://farvex.ai/security.html">
 
 <!-- Open Graph / Social Sharing -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://www.farvexai.com/security.html">
-<meta property="og:title" content="Security — where your data lives and who can reach it">
-<meta property="og:description" content="EU residency, encryption, single tenancy, append-only audit logs and an on-premise option — set out line by line.">
-<meta property="og:image" content="https://www.farvexai.com/farvex-logo-kit/social/farvex-og-1200x630.png">
+<meta property="og:url" content="https://farvex.ai/security.html">
+<meta property="og:title" content="Security | Farvex AI">
+<meta property="og:description" content="EU residency, encryption, single tenancy, append-only audit logs and an on-premise option, set out line by line.">
+<meta property="og:image" content="https://farvex.ai/farvex-logo-kit/social/farvex-og-1200x630.png">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Security — where your data lives and who can reach it">
+<meta name="twitter:title" content="Security | Farvex AI">
 <meta name="twitter:description" content="EU residency, encryption, single tenancy and append-only audit logs, written for security reviewers.">
-<meta name="twitter:image" content="https://www.farvexai.com/farvex-logo-kit/social/farvex-og-1200x630.png">
+<meta name="twitter:image" content="https://farvex.ai/farvex-logo-kit/social/farvex-og-1200x630.png">
 
 <link rel="icon" type="image/svg+xml" href="assets/farvex-mark.svg">
-<link rel="icon" type="image/png" sizes="48x48" href="farvex-logo-kit/app-icon/farvex-icon-48.png">
-<link rel="apple-touch-icon" href="farvex-logo-kit/app-icon/farvex-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/farvex.css">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&family=Red+Hat+Mono:wght@400;500&family=Rethink+Sans:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site/site.css">
+<link rel="stylesheet" href="assets/pages/security.css">
 
-<!-- Set the theme before first paint so there is no flash. -->
+<!-- Set the theme before first paint so there is no flash; mark that scripting runs. -->
 <script>
 (function () {
+  document.documentElement.classList.add('js');
   try {
     var t = localStorage.getItem('farvex_theme_v2');
-    if (t !== 'light' && t !== 'dark') {
-      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
+    if (t !== 'light' && t !== 'dark') t = 'light';
     document.documentElement.setAttribute('data-theme', t);
   } catch (e) {
     document.documentElement.setAttribute('data-theme', 'light');
@@ -70,7 +68,7 @@
       <a href="solutions.html" class="fx-nav__link" data-i18n="nav.solutions">Solutions</a>
       <a href="case-studies.html" class="fx-nav__link" data-i18n="nav.cases">Case studies</a>
       <a href="architecture.html" class="fx-nav__link" data-i18n="nav.arch">Architecture</a>
-      <a href="security.html" class="fx-nav__link" aria-current="page" data-i18n="nav.security">Security</a>
+      <a href="security.html" aria-current="page" class="fx-nav__link" data-i18n="nav.security">Security</a>
       <a href="contact.html" class="fx-nav__link" data-i18n="nav.contact">Contact</a>
     </nav>
 
@@ -101,7 +99,7 @@
     <a href="solutions.html" class="fx-drawer__link" data-i18n="nav.solutions">Solutions</a>
     <a href="case-studies.html" class="fx-drawer__link" data-i18n="nav.cases">Case studies</a>
     <a href="architecture.html" class="fx-drawer__link" data-i18n="nav.arch">Architecture</a>
-    <a href="security.html" class="fx-drawer__link" aria-current="page" data-i18n="nav.security">Security</a>
+    <a href="security.html" aria-current="page" class="fx-drawer__link" data-i18n="nav.security">Security</a>
     <a href="contact.html" class="fx-drawer__link" data-i18n="nav.contact">Contact</a>
     <a href="pre-deployment-checklist.html" class="fx-drawer__link" data-i18n="nav.checklist">Pre-deployment checklist</a>
     <div class="fx-drawer__cta">
@@ -112,225 +110,129 @@
 
 <main id="main">
 
-  <section class="fx-pagehead">
+  <!-- ============================ HEAD: a blue field, the four headline facts on it ============================ -->
+  <section class="fx-pagehead fx-pagehead--field se-head" aria-labelledby="secTitle">
     <div class="fx-container">
       <div class="fx-pagehead__inner">
-        <span class="fx-eyebrow" data-i18n="sec.eyebrow">Security</span>
-        <h1 class="fx-h1" data-i18n="sec.title">Security, and who can reach your data</h1>
-        <p class="fx-lead" data-i18n="sec.sub">Where your data lives, who can get to it, and what we will never do with it — set out so your security team can work through it line by line.</p>
-        <div class="fx-chip-set fx-mt-4">
-          <span class="fx-chip" data-i18n="sec.chip1">EU hosting</span>
-          <span class="fx-chip" data-i18n="sec.chip2">AES-256 at rest</span>
-          <span class="fx-chip" data-i18n="sec.chip3">TLS 1.3 in transit</span>
-          <span class="fx-chip" data-i18n="sec.chip4">On-premise option</span>
+        <h1 id="secTitle" data-i18n="sec.title">Security, and who can reach your data</h1>
+        <div class="fx-pagehead__side">
+          <p class="fx-lead" data-i18n="sec.sub">Where your data lives, who can reach it, what we never do.</p>
+          <nav class="se-jump" aria-label="Sections on this page" data-i18n-label="sec.jumpAria">
+            <ul>
+              <li><a href="#sovereignty" data-i18n="sec.jump1">Where it runs</a></li>
+              <li><a href="#controls" data-i18n="sec.jump2">Controls</a></li>
+              <li><a href="#compliance" data-i18n="sec.jump3">Compliance</a></li>
+              <li><a href="#disclosure" data-i18n="sec.jump4">Disclosure</a></li>
+            </ul>
+          </nav>
         </div>
       </div>
+      <ul class="se-facts">
+        <li data-i18n="sec.chip1">EU hosting</li>
+        <li data-i18n="sec.chip2">AES-256 at rest</li>
+        <li data-i18n="sec.chip3">TLS 1.3 in transit</li>
+        <li data-i18n="sec.chip4">On-premise option</li>
+      </ul>
+    </div>
+  </section>
 
-      <nav class="fx-btn-group fx-mt-6" aria-label="Sections on this page" data-i18n-label="sec.jumpAria">
-        <a href="#sovereignty" class="fx-btn fx-btn--quiet fx-btn--sm" data-i18n="sec.jump1">Where it runs</a>
-        <a href="#controls" class="fx-btn fx-btn--quiet fx-btn--sm" data-i18n="sec.jump2">Controls</a>
-        <a href="#compliance" class="fx-btn fx-btn--quiet fx-btn--sm" data-i18n="sec.jump3">Compliance</a>
-        <a href="#disclosure" class="fx-btn fx-btn--quiet fx-btn--sm" data-i18n="sec.jump4">Disclosure</a>
-      </nav>
-      <div class="fx-pagehead__art" data-parallax="0.04" aria-hidden="true">
-        <svg class="fx-art" viewBox="0 0 360 300" role="presentation" focusable="false">
-          <circle class="fx-art__halo fx-art__pulse" cx="180" cy="150" r="120"/>
-          <circle class="fx-art__halo fx-art__pulse fx-art__pulse--d" cx="180" cy="150" r="96"/>
-          <g class="fx-art__float">
-          <path class="fx-art__panel" d="M180 48l82 30v62c0 48-33 86-82 100-49-14-82-52-82-100V78z"/>
-          <rect class="fx-art__accent-soft" x="152" y="140" width="56" height="44" rx="8"/>
-          <path class="fx-art__accent" d="M164 140v-14a16 16 0 0 1 32 0v14h-9v-14a7 7 0 0 0-14 0v14z"/>
-          <circle class="fx-art__accent" cx="180" cy="158" r="6"/>
-          <rect class="fx-art__accent" x="177" y="160" width="6" height="14" rx="3"/>
-          </g>
-          <g class="fx-art__float fx-art__float--d1"><circle class="fx-art__accent" cx="180" cy="26" r="4"/></g>
-          <g class="fx-art__float fx-art__float--d2"><circle class="fx-art__accent" cx="242" cy="44" r="4"/></g>
-          <g class="fx-art__float"><circle class="fx-art__accent" cx="286" cy="92" r="4"/></g>
-          <g class="fx-art__float fx-art__float--d1"><circle class="fx-art__accent" cx="118" cy="44" r="4"/></g>
-          <g class="fx-art__float fx-art__float--d2"><circle class="fx-art__accent" cx="74" cy="92" r="4"/></g>
-        </svg>
+  <!-- ============================ WHERE IT RUNS: the blue plate is the one Farvex operates ============================ -->
+  <section class="fx-section se-places" id="sovereignty" aria-labelledby="sovTitle">
+    <div class="fx-container">
+      <div class="fx-section-head fx-section-head--split">
+        <h2 id="sovTitle" data-i18n="sov.h2">Two places it can live</h2>
+        <p class="fx-lead" data-i18n="sov.sub">You pick where the system sits before we build anything, and that choice changes none of the controls further down.</p>
+      </div>
+
+      <div class="se-plates">
+        <article class="se-plate se-plate--farvex fx-field">
+          <h3 data-i18n="sov.o1.t">Single-tenant VPC in the EU</h3>
+          <p data-i18n="sov.o1.d">We operate and monitor the system in a dedicated European VPC. Nothing is shared with another client, and data never leaves the region you choose.</p>
+          <p class="se-plate__who" data-i18n="sov.o1.b">Operated by Farvex</p>
+        </article>
+        <article class="se-plate se-plate--yours">
+          <h3 data-i18n="sov.o2.t">On-premise, on your servers</h3>
+          <p data-i18n="sov.o2.d">The entire stack runs on your own internal servers, air-gapped if your policy demands it. You hold the keys, the logs and the hardware.</p>
+          <p class="se-plate__who" data-i18n="sov.o2.b">Operated by you</p>
+        </article>
+      </div>
+
+      <div class="fx-callout se-pledge">
+        <dl>
+          <div>
+            <dt data-i18n="sov.c1.t">No data resale</dt>
+            <dd data-i18n="sov.c1.d">We do not monetise your data and we pull no telemetry out of it.</dd>
+          </div>
+          <div>
+            <dt data-i18n="sov.c2.t">On-premise ready</dt>
+            <dd data-i18n="sov.c2.d">Every component can run entirely on your own internal servers.</dd>
+          </div>
+          <div>
+            <dt data-i18n="sov.c3.t">24/7 security operations</dt>
+            <dd data-i18n="sov.c3.d">Automated vulnerability scanning runs against the deployment without pause.</dd>
+          </div>
+          <div>
+            <dt data-i18n="sov.c4.t">Risk-classified under the EU AI Act</dt>
+            <dd data-i18n="sov.c4.d">Every system we put into production is classified and fully auditable.</dd>
+          </div>
+        </dl>
       </div>
     </div>
   </section>
 
-  <!-- ============================ DATA SOVEREIGNTY ============================ -->
-  <section class="fx-section" id="sovereignty">
+  <!-- ============================ CONTROLS: a document laid on the blue ============================ -->
+  <section class="fx-section fx-section--field se-controls" id="controls" aria-labelledby="ctlTitle">
     <div class="fx-container">
-      <div class="fx-section-head">
-        <span class="fx-eyebrow" data-i18n="sov.eyebrow">Data sovereignty</span>
-        <h2 class="fx-h2" data-i18n="sov.h2">Two places it can live</h2>
-        <p class="fx-lead" data-i18n="sov.sub">You pick where the system sits before we build anything, and that choice changes none of the controls further down.</p>
+      <div class="se-controls__head">
+        <h2 id="ctlTitle" data-i18n="ctl.h2">Six controls that hold on every deployment</h2>
+        <p class="fx-lead" data-i18n="ctl.sub">The same rules apply whether we run the system in a European VPC or you run it on your own servers.</p>
       </div>
 
-      <div class="fx-grid fx-grid--2" data-reveal data-stagger>
-        <article class="fx-card fx-card--pad-lg">
-          <span class="fx-card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M6.5 18.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 17.6 9.7 4.4 4.4 0 0 1 17.5 18.5z"/><path d="M12 12.5v5M9.8 14.7L12 12.5l2.2 2.2"/>
-            </svg>
-          </span>
-          <h3 class="fx-card__title" data-i18n="sov.o1.t">Single-tenant VPC in the EU</h3>
-          <p class="fx-card__text" data-i18n="sov.o1.d">We operate and monitor the system in a dedicated European VPC. Nothing is shared with another client, and data never leaves the region you choose.</p>
-          <div class="fx-card__foot">
-            <span class="fx-badge fx-badge--neutral" data-i18n="sov.o1.b">Operated by Farvex</span>
-          </div>
-        </article>
-
-        <article class="fx-card fx-card--pad-lg">
-          <span class="fx-card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 10.5L12 4l9 6.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5V14h4v5.5"/>
-            </svg>
-          </span>
-          <h3 class="fx-card__title" data-i18n="sov.o2.t">On-premise, on your servers</h3>
-          <p class="fx-card__text" data-i18n="sov.o2.d">The entire stack runs on your own internal servers, air-gapped if your policy demands it. You hold the keys, the logs and the hardware.</p>
-          <div class="fx-card__foot">
-            <span class="fx-badge fx-badge--neutral" data-i18n="sov.o2.b">Operated by you</span>
-          </div>
-        </article>
-      </div>
-
-      <ul class="fx-checklist fx-checklist--good fx-mt-8">
+      <ul class="se-sheet">
         <li>
-          <svg class="fx-checklist__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10.5l3.5 3.5L15 7"/></svg>
-          <span><strong data-i18n="sov.c1.t">No data resale</strong> <span data-i18n="sov.c1.d">— we do not monetise your data and we pull no telemetry out of it.</span></span>
+          <h3 data-i18n="ctl.1.t">No training on your data</h3>
+          <p data-i18n="ctl.1.d">Your documents, OCR text and ERP entries are never used to train or calibrate third-party foundation models. That guarantee is legally binding.</p>
+          <p class="se-sheet__state"><span class="fx-badge fx-badge--accent" data-i18n="ctl.1.b">Legally binding</span></p>
         </li>
         <li>
-          <svg class="fx-checklist__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10.5l3.5 3.5L15 7"/></svg>
-          <span><strong data-i18n="sov.c2.t">On-premise ready</strong> <span data-i18n="sov.c2.d">— every component can run entirely on your own internal servers.</span></span>
+          <h3 data-i18n="ctl.2.t">EU data residency</h3>
+          <p data-i18n="ctl.2.d">Every compute instance sits inside a European data centre (the Netherlands, Germany or France) under EU data custody law. GDPR and the Dutch AVG apply throughout.</p>
+          <p class="se-sheet__state"><span class="fx-badge fx-badge--accent" data-i18n="ctl.2.b">EU only</span></p>
         </li>
         <li>
-          <svg class="fx-checklist__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10.5l3.5 3.5L15 7"/></svg>
-          <span><strong data-i18n="sov.c3.t">24/7 security operations</strong> <span data-i18n="sov.c3.d">— automated vulnerability scanning runs against the deployment without pause.</span></span>
+          <h3 data-i18n="ctl.3.t">Encrypted in transit and at rest</h3>
+          <p data-i18n="ctl.3.d">Traffic is protected by TLS 1.3 with Perfect Forward Secrecy. Data at rest is encrypted with AES-256, and you hold the keys in an HSM.</p>
+          <p class="se-sheet__state"><span class="fx-badge fx-badge--accent" data-i18n="ctl.3.b">AES-256 and TLS 1.3</span></p>
         </li>
         <li>
-          <svg class="fx-checklist__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10.5l3.5 3.5L15 7"/></svg>
-          <span><strong data-i18n="sov.c4.t">Risk-classified under the EU AI Act</strong> <span data-i18n="sov.c4.d">— every system we put into production is classified and fully auditable.</span></span>
+          <h3 data-i18n="ctl.4.t">Single-tenant infrastructure</h3>
+          <p data-i18n="ctl.4.d">Enterprise deployments run on physically isolated single-tenant infrastructure, with dedicated compute nodes and private IP ranges.</p>
+          <p class="se-sheet__state"><span class="fx-badge fx-badge--accent" data-i18n="ctl.4.b">Dedicated tenancy</span></p>
+        </li>
+        <li>
+          <h3 data-i18n="ctl.5.t">Append-only audit logs</h3>
+          <p data-i18n="ctl.5.d">Immutable cryptographic append-only trails record every inference request, access event and ERP sync.</p>
+          <p class="se-sheet__state"><span class="fx-badge fx-badge--accent" data-i18n="ctl.5.b">Tamper-proof</span></p>
+        </li>
+        <li>
+          <h3 data-i18n="ctl.6.t">Deterministic circuit breakers</h3>
+          <p data-i18n="ctl.6.d">Agents work inside strict deterministic bounds. Any anomaly or out-of-bounds parameter trips an immediate safe freeze.</p>
+          <p class="se-sheet__state"><span class="fx-badge fx-badge--accent" data-i18n="ctl.6.b">Safe freeze</span></p>
         </li>
       </ul>
     </div>
   </section>
 
-  <!-- ============================ CONTROLS ============================ -->
-  <section class="fx-section fx-section--alt" id="controls">
+  <!-- ============================ COMPLIANCE: blue badge means in place, outlined means built to meet ============================ -->
+  <section class="fx-section se-compliance" id="compliance" aria-labelledby="cmpTitle">
     <div class="fx-container">
-      <div class="fx-section-head">
-        <span class="fx-eyebrow" data-i18n="ctl.eyebrow">Controls</span>
-        <h2 class="fx-h2" data-i18n="ctl.h2">Six controls that hold on every deployment</h2>
-        <p class="fx-lead" data-i18n="ctl.sub">The same rules apply whether we run the system in a European VPC or you run it on your own servers.</p>
-      </div>
-
-      <div class="fx-grid fx-grid--3" data-reveal data-stagger>
-        <article class="fx-card">
-          <span class="fx-card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>
-            </svg>
-          </span>
-          <h3 class="fx-card__title" data-i18n="ctl.1.t">No training on your data</h3>
-          <p class="fx-card__text" data-i18n="ctl.1.d">Your documents, OCR text and ERP entries are never used to train or calibrate third-party foundation models. That guarantee is legally binding.</p>
-          <div class="fx-card__foot">
-            <span class="fx-badge fx-badge--ok">
-              <span class="fx-badge__dot"></span>
-              <span data-i18n="ctl.1.b">Legally binding</span>
-            </span>
-          </div>
-        </article>
-
-        <article class="fx-card">
-          <span class="fx-card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>
-            </svg>
-          </span>
-          <h3 class="fx-card__title" data-i18n="ctl.2.t">EU data residency</h3>
-          <p class="fx-card__text" data-i18n="ctl.2.d">Every compute instance sits inside a European data centre — the Netherlands, Germany or France — under EU data custody law. GDPR and the Dutch AVG apply throughout.</p>
-          <div class="fx-card__foot">
-            <span class="fx-badge fx-badge--ok">
-              <span class="fx-badge__dot"></span>
-              <span data-i18n="ctl.2.b">EU only</span>
-            </span>
-          </div>
-        </article>
-
-        <article class="fx-card">
-          <span class="fx-card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3l7 3v6c0 4.2-2.8 7.6-7 9-4.2-1.4-7-4.8-7-9V6z"/><path d="M9 12l2 2 4-4"/>
-            </svg>
-          </span>
-          <h3 class="fx-card__title" data-i18n="ctl.3.t">Encrypted in transit and at rest</h3>
-          <p class="fx-card__text" data-i18n="ctl.3.d">Traffic is protected by TLS 1.3 with Perfect Forward Secrecy. Data at rest is encrypted with AES-256, and you hold the keys in an HSM.</p>
-          <div class="fx-card__foot">
-            <span class="fx-badge fx-badge--ok">
-              <span class="fx-badge__dot"></span>
-              <span data-i18n="ctl.3.b">AES-256 and TLS 1.3</span>
-            </span>
-          </div>
-        </article>
-
-        <article class="fx-card">
-          <span class="fx-card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>
-            </svg>
-          </span>
-          <h3 class="fx-card__title" data-i18n="ctl.4.t">Single-tenant infrastructure</h3>
-          <p class="fx-card__text" data-i18n="ctl.4.d">Enterprise deployments run on physically isolated single-tenant infrastructure, with dedicated compute nodes and private IP ranges.</p>
-          <div class="fx-card__foot">
-            <span class="fx-badge fx-badge--ok">
-              <span class="fx-badge__dot"></span>
-              <span data-i18n="ctl.4.b">Dedicated tenancy</span>
-            </span>
-          </div>
-        </article>
-
-        <article class="fx-card">
-          <span class="fx-card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>
-            </svg>
-          </span>
-          <h3 class="fx-card__title" data-i18n="ctl.5.t">Append-only audit logs</h3>
-          <p class="fx-card__text" data-i18n="ctl.5.d">Immutable cryptographic append-only trails record every inference request, access event and ERP sync.</p>
-          <div class="fx-card__foot">
-            <span class="fx-badge fx-badge--ok">
-              <span class="fx-badge__dot"></span>
-              <span data-i18n="ctl.5.b">Tamper-proof</span>
-            </span>
-          </div>
-        </article>
-
-        <article class="fx-card">
-          <span class="fx-card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 4v7"/><path d="M7.4 7.2a7 7 0 1 0 9.2 0"/>
-            </svg>
-          </span>
-          <h3 class="fx-card__title" data-i18n="ctl.6.t">Deterministic circuit breakers</h3>
-          <p class="fx-card__text" data-i18n="ctl.6.d">Agents work inside strict deterministic bounds. Any anomaly or out-of-bounds parameter trips an immediate safe freeze.</p>
-          <div class="fx-card__foot">
-            <span class="fx-badge fx-badge--ok">
-              <span class="fx-badge__dot"></span>
-              <span data-i18n="ctl.6.b">Safe freeze</span>
-            </span>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================ COMPLIANCE ============================ -->
-  <section class="fx-section" id="compliance">
-    <div class="fx-container">
-      <div class="fx-section-head">
-        <span class="fx-eyebrow" data-i18n="cmp.eyebrow">Compliance</span>
-        <h2 class="fx-h2" data-i18n="cmp.h2">The frameworks we build against</h2>
+      <div class="fx-section-head fx-section-head--split">
+        <h2 id="cmpTitle" data-i18n="cmp.h2">The frameworks we build against</h2>
         <p class="fx-lead" data-i18n="cmp.sub">Farvex is built to satisfy the requirements below. The status column states precisely where each one stands.</p>
       </div>
 
-      <div class="fx-table-wrap" data-reveal>
-        <table class="fx-table">
+      <div class="fx-table-wrap">
+        <table class="fx-table se-table">
           <caption class="fx-sr" data-i18n="cmp.caption">Compliance frameworks, what each covers and its current status at Farvex</caption>
           <thead>
             <tr>
@@ -343,106 +245,64 @@
             <tr>
               <th scope="row" data-i18n="cmp.r1.n">GDPR / Dutch AVG</th>
               <td data-i18n="cmp.r1.d">European and Dutch rules for handling personal data.</td>
-              <td>
-                <span class="fx-badge fx-badge--ok">
-                  <span class="fx-badge__dot"></span>
-                  <span data-i18n="cmp.r1.s">In place</span>
-                </span>
-              </td>
+              <td><span class="fx-badge fx-badge--accent" data-i18n="cmp.r1.s">In place</span></td>
             </tr>
             <tr>
               <th scope="row" data-i18n="cmp.r2.n">EU AI Act</th>
               <td data-i18n="cmp.r2.d">Risk classification and auditability of deployed AI systems.</td>
-              <td>
-                <span class="fx-badge fx-badge--ok">
-                  <span class="fx-badge__dot"></span>
-                  <span data-i18n="cmp.r2.s">Risk-classified</span>
-                </span>
-              </td>
+              <td><span class="fx-badge fx-badge--accent" data-i18n="cmp.r2.s">Risk-classified</span></td>
             </tr>
             <tr>
               <th scope="row" data-i18n="cmp.r3.n">ISO 27001</th>
               <td data-i18n="cmp.r3.d">The standard for managing information security.</td>
-              <td>
-                <span class="fx-badge fx-badge--neutral">
-                  <span class="fx-badge__dot"></span>
-                  <span data-i18n="cmp.r3.s">Built to meet</span>
-                </span>
-              </td>
+              <td><span class="fx-badge fx-badge--neutral" data-i18n="cmp.r3.s">Built to meet</span></td>
             </tr>
             <tr>
               <th scope="row" data-i18n="cmp.r4.n">SOC 2 Type II</th>
               <td data-i18n="cmp.r4.d">An audit of how security controls perform over a period of time.</td>
-              <td>
-                <span class="fx-badge fx-badge--neutral">
-                  <span class="fx-badge__dot"></span>
-                  <span data-i18n="cmp.r4.s">Built to meet</span>
-                </span>
-              </td>
+              <td><span class="fx-badge fx-badge--neutral" data-i18n="cmp.r4.s">Built to meet</span></td>
             </tr>
             <tr>
               <th scope="row" data-i18n="cmp.r5.n">DNB (Dutch Central Bank)</th>
               <td data-i18n="cmp.r5.d">Supervision of Dutch financial institutions and their suppliers.</td>
-              <td>
-                <span class="fx-badge fx-badge--neutral">
-                  <span class="fx-badge__dot"></span>
-                  <span data-i18n="cmp.r5.s">Built to meet</span>
-                </span>
-              </td>
+              <td><span class="fx-badge fx-badge--neutral" data-i18n="cmp.r5.s">Built to meet</span></td>
             </tr>
             <tr>
               <th scope="row" data-i18n="cmp.r6.n">AFM</th>
               <td data-i18n="cmp.r6.d">The Dutch financial markets authority.</td>
-              <td>
-                <span class="fx-badge fx-badge--neutral">
-                  <span class="fx-badge__dot"></span>
-                  <span data-i18n="cmp.r6.s">Built to meet</span>
-                </span>
-              </td>
+              <td><span class="fx-badge fx-badge--neutral" data-i18n="cmp.r6.s">Built to meet</span></td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <div class="fx-callout fx-mt-6">
-        <svg class="fx-callout__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>
-        </svg>
+      <div class="fx-callout se-note">
         <p data-i18n="cmp.note">“Built to meet” means the controls are designed against that framework. It is not a claim of certification. We hand over our control descriptions and evidence whenever your auditors ask for them.</p>
       </div>
     </div>
   </section>
 
-  <!-- ============================ DISCLOSURE ============================ -->
-  <section class="fx-section fx-section--alt" id="disclosure">
-    <div class="fx-container fx-container--narrow">
-      <div class="fx-section-head">
-        <span class="fx-eyebrow" data-i18n="vd.eyebrow">Disclosure</span>
-        <h2 class="fx-h2" data-i18n="vd.h2">Reporting a vulnerability</h2>
-      </div>
-
-      <div class="fx-callout fx-callout--ok">
-        <svg class="fx-callout__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3l7 3v6c0 4.2-2.8 7.6-7 9-4.2-1.4-7-4.8-7-9V6z"/><path d="M12 9v4M12 16h.01"/>
-        </svg>
-        <div>
-          <p data-i18n="vd.text">Send what you found to farvexai@gmail.com. Our contact addresses, preferred languages and policy URL are published in the standard security.txt format.</p>
-          <div class="fx-row fx-mt-4">
-            <a href="mailto:farvexai@gmail.com" class="fx-link" data-i18n="vd.mail">Email the security team</a>
-            <a href=".well-known/security.txt" class="fx-link" data-i18n="vd.link">Read security.txt</a>
-          </div>
+  <!-- ============================ DISCLOSURE: the one navy band ============================ -->
+  <section class="fx-section fx-section--deep se-disclose" id="disclosure" aria-labelledby="vdTitle">
+    <div class="fx-container se-disclose__grid">
+      <h2 id="vdTitle" data-i18n="vd.h2">Reporting a vulnerability</h2>
+      <div class="se-disclose__body">
+        <p class="fx-lead" data-i18n="vd.text">Send what you found to security@farvex.ai. Our contact addresses, preferred languages and policy URL are published in the standard security.txt format.</p>
+        <div class="fx-btn-group">
+          <a href="mailto:security@farvex.ai" class="fx-btn fx-btn--secondary" data-i18n="vd.mail">Email the security team</a>
+          <a href=".well-known/security.txt" class="fx-btn fx-btn--quiet" data-i18n="vd.link">Read security.txt</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============================ CTA ============================ -->
-  <section class="fx-section fx-section--tint">
-    <div class="fx-container">
-      <div class="fx-section-head fx-section-head--center">
-        <h2 class="fx-h2" data-i18n="cta.h2">Give this page to your security team</h2>
+  <!-- ============================ CLOSE: the last blue field ============================ -->
+  <section class="fx-section fx-section--field se-close" aria-labelledby="ctaTitle">
+    <div class="fx-container se-close__grid">
+      <h2 id="ctaTitle" data-i18n="cta.h2">Give this page to your security team</h2>
+      <div class="se-close__side">
         <p class="fx-lead" data-i18n="cta.sub">In one session we walk through the architecture, the data flows and the controls, then answer your security questionnaire in writing.</p>
-        <div class="fx-btn-group fx-row--center fx-mt-4">
+        <div class="fx-btn-group">
           <a href="book.html" class="fx-btn fx-btn--primary fx-btn--lg" data-i18n="cta.btn1">Request the security whitepaper</a>
           <a href="architecture.html" class="fx-btn fx-btn--secondary fx-btn--lg" data-i18n="cta.btn2">See the architecture</a>
         </div>
@@ -452,13 +312,22 @@
 
 </main>
 
-<!-- ============================ FOOTER ============================ -->
+
+<!-- ============================ FOOTER: the contact sheet ============================ -->
 <footer class="fx-footer">
   <div class="fx-container">
+    <div class="fx-footer__top">
+      <div class="fx-footer__reach">
+        <a href="mailto:farvexai@gmail.com">farvexai@gmail.com</a>
+        <a href="tel:+31639760295">+31 6 39760295</a>
+      </div>
+      <p class="fx-footer__about" data-i18n="footer.desc">Enterprise AI systems engineering: document parsing, workflow automation and agents built for European operations.</p>
+    </div>
+
     <div class="fx-footer__grid">
       <div>
-        <a href="index.html" class="fx-brand">
-          <svg class="fx-brand__mark" viewBox="0 0 600 600" role="img" aria-label="Farvex AI">
+        <a href="index.html" class="fx-footer__brand" aria-label="Farvex AI, home">
+          <svg viewBox="0 0 600 600" aria-hidden="true">
             <rect class="fx-mark-body" x="133.6" y="108" width="70.4" height="384"/>
             <rect class="fx-mark-body" x="133.6" y="108" width="152" height="62.4"/>
             <rect class="fx-mark-body" x="133.6" y="269.28" width="136" height="62.4"/>
@@ -468,9 +337,7 @@
           </svg>
           <span>Farvex<span class="fx-brand__dot">.ai</span></span>
         </a>
-        <p class="fx-footer__about fx-mt-4" data-i18n="footer.desc">
-          Enterprise AI systems engineering — document parsing, workflow automation and agents built for European operations.
-        </p>
+        <p class="fx-mt-4">Vlaardingen, Netherlands</p>
       </div>
 
       <div>
@@ -497,15 +364,14 @@
 
       <div>
         <h2 data-i18n="footer.col3">Details</h2>
-        <p class="fx-small fx-dim">KvK 89412084</p>
-        <p class="fx-small fx-dim">BTW NL864982103B01</p>
-        <p class="fx-small fx-dim">Vlaardingen, Netherlands</p>
-        <p class="fx-small fx-mt-4"><a href="mailto:farvexai@gmail.com">farvexai@gmail.com</a></p>
-        <p class="fx-small"><a href="tel:+31639760295">+31 6 39760295</a></p>
+        <p>KvK 89412084</p>
+        <p>btw NL864982103B01</p>
       </div>
     </div>
+  </div>
 
-    <div class="fx-footer__bottom">
+  <div class="fx-footer__bottom">
+    <div class="fx-container fx-footer__bottom-inner">
       <span>© <span data-year>2026</span> Farvex AI. <span data-i18n="footer.rights">All rights reserved.</span></span>
       <div class="fx-footer__legal">
         <a href="privacy.html" data-i18n="footer.privacy">Privacy</a>
@@ -525,11 +391,10 @@
   </p>
   <div class="fx-row">
     <button type="button" class="fx-btn fx-btn--primary fx-btn--sm" data-consent-choice="all" data-i18n="ck.popAccept">Accept</button>
-    <button type="button" class="fx-btn fx-btn--quiet fx-btn--sm" data-consent-choice="essential" data-i18n="ck.popEssential">Essential only</button>
+    <button type="button" class="fx-btn fx-btn--secondary fx-btn--sm" data-consent-choice="essential" data-i18n="ck.popEssential">Essential only</button>
     <a href="cookies.html" class="fx-small" data-i18n="ck.popManage">Details</a>
   </div>
 </div>
-
 
 <script>
 /* ---------------------------------------------------------------------------
@@ -549,8 +414,7 @@ window.FARVEX_I18N = {
     "nav.contact": "Contact",
     "nav.checklist": "Pre-deployment checklist",
     "nav.cta": "Request a briefing",
-
-    "footer.desc": "Enterprise AI systems engineering — document parsing, workflow automation and agents built for European operations.",
+    "footer.desc": "Enterprise AI systems engineering: document parsing, workflow automation and agents built for European operations.",
     "footer.col1": "Solutions",
     "footer.col2": "Company",
     "footer.col3": "Details",
@@ -569,16 +433,13 @@ window.FARVEX_I18N = {
     "footer.terms": "Terms",
     "footer.cookies": "Cookies",
     "footer.admin": "Admin",
-
     "ck.popTitle": "Cookies",
     "ck.popText": "Your theme and language choice are kept on your own device. No advertising or profiling trackers.",
     "ck.popAccept": "Accept",
     "ck.popEssential": "Essential only",
     "ck.popManage": "Details",
-
-    "sec.eyebrow": "Security",
     "sec.title": "Security, and who can reach your data",
-    "sec.sub": "Where your data lives, who can get to it, and what we will never do with it — set out so your security team can work through it line by line.",
+    "sec.sub": "Where your data lives, who can reach it, what we never do.",
     "sec.chip1": "EU hosting",
     "sec.chip2": "AES-256 at rest",
     "sec.chip3": "TLS 1.3 in transit",
@@ -588,8 +449,6 @@ window.FARVEX_I18N = {
     "sec.jump2": "Controls",
     "sec.jump3": "Compliance",
     "sec.jump4": "Disclosure",
-
-    "sov.eyebrow": "Data sovereignty",
     "sov.h2": "Two places it can live",
     "sov.sub": "You pick where the system sits before we build anything, and that choice changes none of the controls further down.",
     "sov.o1.t": "Single-tenant VPC in the EU",
@@ -599,22 +458,20 @@ window.FARVEX_I18N = {
     "sov.o2.d": "The entire stack runs on your own internal servers, air-gapped if your policy demands it. You hold the keys, the logs and the hardware.",
     "sov.o2.b": "Operated by you",
     "sov.c1.t": "No data resale",
-    "sov.c1.d": "— we do not monetise your data and we pull no telemetry out of it.",
+    "sov.c1.d": "We do not monetise your data and we pull no telemetry out of it.",
     "sov.c2.t": "On-premise ready",
-    "sov.c2.d": "— every component can run entirely on your own internal servers.",
+    "sov.c2.d": "Every component can run entirely on your own internal servers.",
     "sov.c3.t": "24/7 security operations",
-    "sov.c3.d": "— automated vulnerability scanning runs against the deployment without pause.",
+    "sov.c3.d": "Automated vulnerability scanning runs against the deployment without pause.",
     "sov.c4.t": "Risk-classified under the EU AI Act",
-    "sov.c4.d": "— every system we put into production is classified and fully auditable.",
-
-    "ctl.eyebrow": "Controls",
+    "sov.c4.d": "Every system we put into production is classified and fully auditable.",
     "ctl.h2": "Six controls that hold on every deployment",
     "ctl.sub": "The same rules apply whether we run the system in a European VPC or you run it on your own servers.",
     "ctl.1.t": "No training on your data",
     "ctl.1.d": "Your documents, OCR text and ERP entries are never used to train or calibrate third-party foundation models. That guarantee is legally binding.",
     "ctl.1.b": "Legally binding",
     "ctl.2.t": "EU data residency",
-    "ctl.2.d": "Every compute instance sits inside a European data centre — the Netherlands, Germany or France — under EU data custody law. GDPR and the Dutch AVG apply throughout.",
+    "ctl.2.d": "Every compute instance sits inside a European data centre (the Netherlands, Germany or France) under EU data custody law. GDPR and the Dutch AVG apply throughout.",
     "ctl.2.b": "EU only",
     "ctl.3.t": "Encrypted in transit and at rest",
     "ctl.3.d": "Traffic is protected by TLS 1.3 with Perfect Forward Secrecy. Data at rest is encrypted with AES-256, and you hold the keys in an HSM.",
@@ -628,8 +485,6 @@ window.FARVEX_I18N = {
     "ctl.6.t": "Deterministic circuit breakers",
     "ctl.6.d": "Agents work inside strict deterministic bounds. Any anomaly or out-of-bounds parameter trips an immediate safe freeze.",
     "ctl.6.b": "Safe freeze",
-
-    "cmp.eyebrow": "Compliance",
     "cmp.h2": "The frameworks we build against",
     "cmp.sub": "Farvex is built to satisfy the requirements below. The status column states precisely where each one stands.",
     "cmp.caption": "Compliance frameworks, what each covers and its current status at Farvex",
@@ -655,13 +510,10 @@ window.FARVEX_I18N = {
     "cmp.r6.d": "The Dutch financial markets authority.",
     "cmp.r6.s": "Built to meet",
     "cmp.note": "“Built to meet” means the controls are designed against that framework. It is not a claim of certification. We hand over our control descriptions and evidence whenever your auditors ask for them.",
-
-    "vd.eyebrow": "Disclosure",
     "vd.h2": "Reporting a vulnerability",
-    "vd.text": "Send what you found to farvexai@gmail.com. Our contact addresses, preferred languages and policy URL are published in the standard security.txt format.",
+    "vd.text": "Send what you found to security@farvex.ai. Our contact addresses, preferred languages and policy URL are published in the standard security.txt format.",
     "vd.mail": "Email the security team",
     "vd.link": "Read security.txt",
-
     "cta.h2": "Give this page to your security team",
     "cta.sub": "In one session we walk through the architecture, the data flows and the controls, then answer your security questionnaire in writing.",
     "cta.btn1": "Request the security whitepaper",
@@ -676,8 +528,7 @@ window.FARVEX_I18N = {
     "nav.contact": "Contact",
     "nav.checklist": "Checklist voor livegang",
     "nav.cta": "Vraag een gesprek aan",
-
-    "footer.desc": "Enterprise AI-systeembouw — documentherkenning, workflow-automatisering en agents gebouwd voor Europese operaties.",
+    "footer.desc": "Enterprise AI-systeembouw: documentherkenning, workflow-automatisering en agents gebouwd voor Europese operaties.",
     "footer.col1": "Oplossingen",
     "footer.col2": "Bedrijf",
     "footer.col3": "Gegevens",
@@ -696,16 +547,13 @@ window.FARVEX_I18N = {
     "footer.terms": "Voorwaarden",
     "footer.cookies": "Cookies",
     "footer.admin": "Beheer",
-
     "ck.popTitle": "Cookies",
     "ck.popText": "Uw thema- en taalkeuze blijven op uw eigen apparaat staan. Geen advertentie- of profileringstrackers.",
     "ck.popAccept": "Accepteren",
     "ck.popEssential": "Alleen noodzakelijk",
     "ck.popManage": "Details",
-
-    "sec.eyebrow": "Beveiliging",
     "sec.title": "Beveiliging, en wie bij uw gegevens kan",
-    "sec.sub": "Waar uw gegevens staan, wie erbij kan en wat we er nooit mee zullen doen — zo opgeschreven dat uw securityteam het regel voor regel kan nalopen.",
+    "sec.sub": "Waar uw gegevens staan, wie erbij kan, wat we er nooit mee doen.",
     "sec.chip1": "EU-hosting",
     "sec.chip2": "AES-256 in rust",
     "sec.chip3": "TLS 1.3 onderweg",
@@ -715,8 +563,6 @@ window.FARVEX_I18N = {
     "sec.jump2": "Maatregelen",
     "sec.jump3": "Compliance",
     "sec.jump4": "Melden",
-
-    "sov.eyebrow": "Datasoevereiniteit",
     "sov.h2": "Twee plekken waar het kan staan",
     "sov.sub": "U kiest waar het systeem staat voordat we iets bouwen, en die keuze verandert niets aan de maatregelen hieronder.",
     "sov.o1.t": "Single-tenant VPC in de EU",
@@ -726,22 +572,20 @@ window.FARVEX_I18N = {
     "sov.o2.d": "De hele stack draait op uw eigen interne servers, volledig losgekoppeld als uw beleid dat eist. U houdt de sleutels, de logbestanden en de hardware.",
     "sov.o2.b": "Beheerd door u",
     "sov.c1.t": "Geen doorverkoop van gegevens",
-    "sov.c1.d": "— we verdienen niets aan uw gegevens en halen er geen telemetrie uit.",
+    "sov.c1.d": "We verdienen niets aan uw gegevens en halen er geen telemetrie uit.",
     "sov.c2.t": "Klaar voor on-premise",
-    "sov.c2.d": "— elk onderdeel kan volledig op uw eigen interne servers draaien.",
+    "sov.c2.d": "Elk onderdeel kan volledig op uw eigen interne servers draaien.",
     "sov.c3.t": "24/7 security operations",
-    "sov.c3.d": "— geautomatiseerde kwetsbaarheidsscans draaien onafgebroken op de omgeving.",
+    "sov.c3.d": "Geautomatiseerde kwetsbaarheidsscans draaien onafgebroken op de omgeving.",
     "sov.c4.t": "Risicogeclassificeerd onder de EU AI Act",
-    "sov.c4.d": "— elk systeem dat we in productie nemen is geclassificeerd en volledig controleerbaar.",
-
-    "ctl.eyebrow": "Maatregelen",
+    "sov.c4.d": "Elk systeem dat we in productie nemen is geclassificeerd en volledig controleerbaar.",
     "ctl.h2": "Zes maatregelen die voor elke omgeving gelden",
     "ctl.sub": "Dezelfde regels gelden of wij het systeem in een Europese VPC draaien of u het op uw eigen servers draait.",
     "ctl.1.t": "Niet trainen op uw gegevens",
     "ctl.1.d": "Uw documenten, OCR-tekst en ERP-boekingen worden nooit gebruikt om foundation-modellen van derden te trainen of af te stellen. Die garantie is juridisch bindend.",
     "ctl.1.b": "Juridisch bindend",
     "ctl.2.t": "Gegevens blijven in de EU",
-    "ctl.2.d": "Elke rekeninstantie staat in een Europees datacenter — Nederland, Duitsland of Frankrijk — onder Europees recht voor gegevensbeheer. De AVG en de Nederlandse regels gelden overal.",
+    "ctl.2.d": "Elke rekeninstantie staat in een Europees datacenter (Nederland, Duitsland of Frankrijk) onder Europees recht voor gegevensbeheer. De AVG en de Nederlandse regels gelden overal.",
     "ctl.2.b": "Alleen EU",
     "ctl.3.t": "Versleuteld onderweg en in rust",
     "ctl.3.d": "Verkeer wordt beschermd met TLS 1.3 en Perfect Forward Secrecy. Gegevens in rust zijn versleuteld met AES-256, en u houdt de sleutels in een HSM.",
@@ -755,8 +599,6 @@ window.FARVEX_I18N = {
     "ctl.6.t": "Deterministische circuit breakers",
     "ctl.6.d": "Agents werken binnen strikte deterministische grenzen. Elke afwijking of parameter buiten de grens zet het systeem meteen veilig stil.",
     "ctl.6.b": "Veilig stilgezet",
-
-    "cmp.eyebrow": "Compliance",
     "cmp.h2": "De kaders waartegen we bouwen",
     "cmp.sub": "Farvex is gebouwd om aan onderstaande eisen te voldoen. De statuskolom zegt precies waar elk kader staat.",
     "cmp.caption": "Compliance-kaders, wat elk kader dekt en de huidige status bij Farvex",
@@ -782,13 +624,10 @@ window.FARVEX_I18N = {
     "cmp.r6.d": "De Nederlandse Autoriteit Financiële Markten.",
     "cmp.r6.s": "Gebouwd om te voldoen",
     "cmp.note": "“Gebouwd om te voldoen” betekent dat de maatregelen tegen dat kader zijn ontworpen. Het is geen claim van certificering. We overhandigen onze beschrijvingen van de maatregelen en het bewijsmateriaal zodra uw accountants erom vragen.",
-
-    "vd.eyebrow": "Melden",
     "vd.h2": "Een kwetsbaarheid melden",
-    "vd.text": "Stuur wat u hebt gevonden naar farvexai@gmail.com. Onze contactadressen, voorkeurstalen en beleids-URL staan gepubliceerd in het standaard security.txt-formaat.",
+    "vd.text": "Stuur wat u hebt gevonden naar security@farvex.ai. Onze contactadressen, voorkeurstalen en beleids-URL staan gepubliceerd in het standaard security.txt-formaat.",
     "vd.mail": "Mail het securityteam",
     "vd.link": "Lees security.txt",
-
     "cta.h2": "Geef deze pagina aan uw securityteam",
     "cta.sub": "In één sessie lopen we de architectuur, de gegevensstromen en de maatregelen door, en daarna beantwoorden we uw securityvragenlijst schriftelijk.",
     "cta.btn1": "Vraag de security-whitepaper aan",

@@ -3,41 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Contact — tell us what you would rather not do by hand</title>
+<title>Contact | Farvex AI</title>
 <meta name="description" content="Reach the engineers directly. Describe the process eating your team's time and get a straight read on whether it can be automated, what it would take and what it would cost.">
 <meta name="keywords" content="contact Farvex, AI automation contact, Rotterdam AI, Vlaardingen, Dutch AI agency, workflow automation enquiry">
 <meta name="author" content="Farvex AI">
-<link rel="canonical" href="https://www.farvexai.com/contact.html">
+<link rel="canonical" href="https://farvex.ai/contact.html">
 
 <!-- Open Graph / Social Sharing -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://www.farvexai.com/contact.html">
-<meta property="og:title" content="Contact — tell us what you would rather not do by hand">
+<meta property="og:url" content="https://farvex.ai/contact.html">
+<meta property="og:title" content="Contact | Farvex AI">
 <meta property="og:description" content="No switchboard and no ticket queue. An engineer answers within two working hours.">
-<meta property="og:image" content="https://www.farvexai.com/farvex-logo-kit/social/farvex-og-1200x630.png">
+<meta property="og:image" content="https://farvex.ai/farvex-logo-kit/social/farvex-og-1200x630.png">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Contact — tell us what you would rather not do by hand">
+<meta name="twitter:title" content="Contact | Farvex AI">
 <meta name="twitter:description" content="No switchboard and no ticket queue. An engineer answers within two working hours.">
-<meta name="twitter:image" content="https://www.farvexai.com/farvex-logo-kit/social/farvex-og-1200x630.png">
+<meta name="twitter:image" content="https://farvex.ai/farvex-logo-kit/social/farvex-og-1200x630.png">
 
 <link rel="icon" type="image/svg+xml" href="assets/farvex-mark.svg">
-<link rel="icon" type="image/png" sizes="48x48" href="farvex-logo-kit/app-icon/farvex-icon-48.png">
-<link rel="apple-touch-icon" href="farvex-logo-kit/app-icon/farvex-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/farvex.css">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&family=Red+Hat+Mono:wght@400;500&family=Rethink+Sans:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site/site.css">
+<link rel="stylesheet" href="assets/pages/contact.css">
 
-<!-- Set the theme before first paint so there is no flash. -->
+<!-- Set the theme before first paint so there is no flash; mark that scripting runs. -->
 <script>
 (function () {
+  document.documentElement.classList.add('js');
   try {
     var t = localStorage.getItem('farvex_theme_v2');
-    if (t !== 'light' && t !== 'dark') {
-      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
+    if (t !== 'light' && t !== 'dark') t = 'light';
     document.documentElement.setAttribute('data-theme', t);
   } catch (e) {
     document.documentElement.setAttribute('data-theme', 'light');
@@ -102,7 +100,7 @@
     <a href="case-studies.html" class="fx-drawer__link" data-i18n="nav.cases">Case studies</a>
     <a href="architecture.html" class="fx-drawer__link" data-i18n="nav.arch">Architecture</a>
     <a href="security.html" class="fx-drawer__link" data-i18n="nav.security">Security</a>
-    <a href="contact.html" class="fx-drawer__link" aria-current="page" data-i18n="nav.contact">Contact</a>
+    <a href="contact.html" class="fx-drawer__link" data-i18n="nav.contact">Contact</a>
     <a href="pre-deployment-checklist.html" class="fx-drawer__link" data-i18n="nav.checklist">Pre-deployment checklist</a>
     <div class="fx-drawer__cta">
       <a href="book.html" class="fx-btn fx-btn--primary fx-btn--block" data-i18n="nav.cta">Request a briefing</a>
@@ -112,109 +110,47 @@
 
 <main id="main">
 
-  <section class="fx-pagehead">
+  <!-- ============================ HEAD: the headline, then the two lines ============================ -->
+  <section class="fx-pagehead ct-head" aria-labelledby="contactTitle">
     <div class="fx-container">
       <div class="fx-pagehead__inner">
-        <span class="fx-eyebrow" data-i18n="c.eyebrow">Contact</span>
-        <h1 class="fx-h1" data-i18n="c.h1">Tell us what you would rather not do by hand.</h1>
-        <p class="fx-lead" data-i18n="c.sub">Describe the process eating your team's time — invoices, tickets, customs papers, reports. You get a straight read on whether it can be automated, what that would take and what it would cost.</p>
+        <h1 id="contactTitle" data-i18n="c.h1">Tell us what eats your team’s time.</h1>
+        <div class="fx-pagehead__side">
+          <p class="fx-lead" data-i18n="c.sub">You hear whether it can be automated, and what it would cost.</p>
+        </div>
       </div>
-      <div class="fx-pagehead__art" data-parallax="0.04" aria-hidden="true">
-        <svg class="fx-art" viewBox="0 0 360 300" role="presentation" focusable="false">
-          <circle class="fx-art__halo fx-art__pulse" cx="180" cy="150" r="116"/>
-          <g class="fx-art__float">
-          <rect class="fx-art__panel" x="48" y="86" width="176" height="122" rx="14"/>
-          <path class="fx-art__wire fx-art__wire--live" d="M60 100l76 56 76-56"/>
-          <rect class="fx-art__line" x="72" y="176" width="70" height="7" rx="3.5"/>
-          </g>
-          <path class="fx-art__wire" d="M224 148h44"/>
-          <path class="fx-art__flow" d="M224 148h44"/>
-          <g class="fx-art__float fx-art__float--d1">
-          <circle class="fx-art__panel" cx="296" cy="106" r="28"/>
-          <circle class="fx-art__accent" cx="296" cy="98" r="9"/>
-          <path class="fx-art__accent" d="M280 124a16 16 0 0 1 32 0z"/>
-          </g>
-          <g class="fx-art__float fx-art__float--d2">
-          <circle class="fx-art__panel" cx="296" cy="192" r="28"/>
-          <circle class="fx-art__accent" cx="296" cy="184" r="9"/>
-          <path class="fx-art__accent" d="M280 210a16 16 0 0 1 32 0z"/>
-          </g>
-          <g class="fx-art__float fx-art__float--d2">
-          <rect class="fx-art__panel" x="30" y="222" width="150" height="44" rx="22"/>
-          <circle class="fx-art__ok" cx="56" cy="244" r="10"/>
-          <path d="M51.5 244l3.2 3.2 6.3-6.4" fill="none" stroke="var(--fx-surface)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect class="fx-art__line" x="74" y="240" width="86" height="7" rx="3.5"/>
-          </g>
-        </svg>
+
+      <div class="ct-lines" id="reach-us">
+        <div class="ct-lines__intro">
+          <h2 class="ct-lines__title" data-i18n="c.detailsH2">Direct lines</h2>
+          <p class="ct-lines__caption" data-i18n="c.detailsSub">No switchboard, no ticket queue. These reach the people who build the systems.</p>
+        </div>
+        <dl class="ct-lines__list">
+          <div class="ct-line">
+            <dt data-i18n="c.emailLabel">Email</dt>
+            <dd><a class="ct-line__value" href="mailto:farvexai@gmail.com">farvexai@gmail.com</a></dd>
+            <dd class="ct-line__note" data-i18n="c.emailNote">An engineer answers within two working hours.</dd>
+          </div>
+          <div class="ct-line">
+            <dt data-i18n="c.phoneLabel">Phone</dt>
+            <dd><a class="ct-line__value" href="tel:+31639760295">+31 6 39760295</a></dd>
+            <dd class="ct-line__note" data-i18n="c.phoneNote">Weekdays 09:00 to 18:00 CET.</dd>
+          </div>
+        </dl>
       </div>
     </div>
   </section>
 
-  <!-- ============================ DIRECT LINES ============================ -->
-  <section class="fx-section" id="reach-us">
+  <!-- ============================ THE FORM: the blue field, fields on eight columns, the office beside ============================ -->
+  <section class="fx-section--field ct-send" id="send" aria-labelledby="sendTitle">
     <div class="fx-container">
-      <div class="fx-section-head">
-        <h2 class="fx-h2" data-i18n="c.detailsH2">Direct lines</h2>
-        <p class="fx-lead" data-i18n="c.detailsSub">No switchboard, no ticket queue. These reach the people who build the systems.</p>
+      <div class="fx-section-head fx-section-head--split ct-send__head">
+        <h2 id="sendTitle" class="fx-h2" data-i18n="c.formH2">Send a message</h2>
+        <p class="fx-lead" data-i18n="c.formSub">Everything except the company name is required.</p>
       </div>
 
-      <div class="fx-grid fx-grid--4" data-reveal data-stagger>
-        <div class="fx-card">
-          <span class="fx-card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7.5 8.5 6 8.5-6"/>
-            </svg>
-          </span>
-          <h3 class="fx-card__title" data-i18n="c.emailLabel">Email</h3>
-          <p class="fx-card__text"><a href="mailto:farvexai@gmail.com">farvexai@gmail.com</a></p>
-          <p class="fx-micro fx-dim" data-i18n="c.emailNote">An engineer answers within two working hours.</p>
-        </div>
-
-        <div class="fx-card">
-          <span class="fx-card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>
-            </svg>
-          </span>
-          <h3 class="fx-card__title" data-i18n="c.phoneLabel">Phone</h3>
-          <p class="fx-card__text"><a href="tel:+31639760295">+31 6 39760295</a></p>
-          <p class="fx-micro fx-dim" data-i18n="c.phoneNote">Weekdays 09:00–18:00 CET.</p>
-        </div>
-
-        <div class="fx-card">
-          <span class="fx-card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>
-            </svg>
-          </span>
-          <h3 class="fx-card__title" data-i18n="c.officeLabel">Office</h3>
-          <p class="fx-card__text">Vlaardingen, Netherlands</p>
-          <p class="fx-micro fx-dim" data-i18n="c.officeNote">Visits by appointment. We also work on site across the Rotterdam region.</p>
-        </div>
-
-        <div class="fx-card">
-          <span class="fx-card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>
-            </svg>
-          </span>
-          <h3 class="fx-card__title" data-i18n="c.regLabel">Company registration</h3>
-          <p class="fx-card__text fx-small">KvK 89412084</p>
-          <p class="fx-card__text fx-small">BTW NL864982103B01</p>
-          <p class="fx-micro fx-dim" data-i18n="c.regNote">Registered in the Netherlands. Contracts and invoicing in EUR.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================ FORM ============================ -->
-  <section class="fx-section fx-section--alt" id="send">
-    <div class="fx-container fx-container--narrow">
-      <div class="fx-card fx-card--raised fx-card--pad-lg" data-reveal>
-        <h2 class="fx-h3" data-i18n="c.formH2">Send a message</h2>
-        <p class="fx-body fx-dim" data-i18n="c.formSub">Everything except the company name is required. What you send is used only to answer you.</p>
-
-        <form id="contactForm" class="fx-mt-4">
+      <div class="ct-send__main">
+        <form id="contactForm" class="ct-form">
 
           <!-- Spam trap. Off-screen, unreachable by keyboard, never filled by a person. -->
           <div class="fx-hp" aria-hidden="true">
@@ -222,23 +158,23 @@
             <input type="text" class="fx-hp" name="_farvex_hp_node" id="_farvex_hp_node" tabindex="-1" autocomplete="off" aria-hidden="true">
           </div>
 
-          <div class="fx-form-grid">
-            <div class="fx-field">
+          <div class="ct-grid">
+            <div class="ct-field">
               <label class="fx-label" for="cName" data-i18n="f.name">Full name</label>
               <input type="text" id="cName" name="name" class="fx-input" required aria-required="true" maxlength="100" autocomplete="name" placeholder="Elena Rostova" data-i18n-placeholder="f.namePh">
             </div>
 
-            <div class="fx-field">
+            <div class="ct-field">
               <label class="fx-label" for="cEmail" data-i18n="f.email">Work email</label>
               <input type="email" id="cEmail" name="email" class="fx-input" required aria-required="true" maxlength="150" autocomplete="email" placeholder="elena@yourcompany.com" data-i18n-placeholder="f.emailPh">
             </div>
 
-            <div class="fx-field">
+            <div class="ct-field">
               <label class="fx-label" for="cCompany" data-i18n="f.company">Company (optional)</label>
               <input type="text" id="cCompany" name="company" class="fx-input" maxlength="150" autocomplete="organization" placeholder="Rotterdam Logistics BV" data-i18n-placeholder="f.companyPh">
             </div>
 
-            <div class="fx-field">
+            <div class="ct-field">
               <label class="fx-label" for="cScope" data-i18n="f.scope">What is it about?</label>
               <select id="cScope" name="scope" class="fx-select" required aria-required="true">
                 <option value="" data-i18n="f.scopeChoose">Choose a topic</option>
@@ -251,18 +187,18 @@
               </select>
             </div>
 
-            <div class="fx-field fx-field--full">
+            <div class="ct-field ct-field--full">
               <label class="fx-label" for="cMsg" data-i18n="f.msg">What would you like to stop doing by hand?</label>
               <textarea id="cMsg" name="message" class="fx-textarea" required aria-required="true" maxlength="5000" aria-describedby="cMsgHelp" placeholder="We receive around 900 supplier invoices a month as PDF and scan, and book them by hand in Exact Online." data-i18n-placeholder="f.msgPh"></textarea>
-              <p class="fx-help" id="cMsgHelp" data-i18n="f.msgHelp">The more concrete — volumes, systems, file types — the more useful our answer.</p>
+              <p class="fx-help" id="cMsgHelp" data-i18n="f.msgHelp">The more concrete (volumes, systems, file types), the more useful our answer.</p>
             </div>
           </div>
 
-          <div class="fx-row fx-row--between fx-mt-6">
+          <div class="ct-form__foot">
             <button type="submit" id="btnSubmitContact" class="fx-btn fx-btn--primary fx-btn--lg">
               <span id="btnSubmitLabel" data-i18n="f.btn">Send message</span>
             </button>
-            <p class="fx-micro fx-dim">
+            <p class="ct-form__note">
               <span data-i18n="f.note">We use your details only to answer your message.</span>
               <a href="privacy.html" data-i18n="f.noteLink">Read the privacy statement</a>
             </p>
@@ -270,66 +206,81 @@
 
           <p class="fx-formnote" id="contactAck" role="status"></p>
         </form>
+
+        <dl class="ct-office">
+          <dt data-i18n="c.officeLabel">Office</dt>
+          <dd class="ct-office__place">Vlaardingen, Netherlands</dd>
+          <dd class="ct-office__note" data-i18n="c.officeNote">Visits by appointment. We also work on site across the Rotterdam region.</dd>
+        </dl>
       </div>
     </div>
   </section>
 
-  <!-- ============================ WHAT HAPPENS NEXT ============================ -->
-  <section class="fx-section" id="what-happens-next">
-    <div class="fx-container">
-      <div class="fx-section-head">
-        <span class="fx-eyebrow" data-i18n="n.eyebrow">What happens next</span>
-        <h2 class="fx-h2" data-i18n="n.h2">Three steps, and no sales script</h2>
+  <!-- ============================ WHAT HAPPENS NEXT: a real ordered list, the head beside ============================ -->
+  <section class="fx-section--alt ct-next" id="what-happens-next" aria-labelledby="nextTitle">
+    <div class="fx-container ct-next__grid">
+      <div class="ct-next__head">
+        <h2 id="nextTitle" class="fx-h2" data-i18n="n.h2">Three steps, and no sales script</h2>
         <p class="fx-lead" data-i18n="n.sub">You deal with the engineers who would build it. Nobody hands you to an account manager.</p>
       </div>
 
-      <ol class="fx-steps fx-steps--connected" data-reveal>
-        <li class="fx-step">
-          <span class="fx-step__num">1</span>
+      <ol class="fx-steps ct-steps">
+        <li>
           <div>
-            <h3 class="fx-step__title" data-i18n="n.s1t">We read it and answer</h3>
-            <p class="fx-step__text" data-i18n="n.s1d">Within two working hours an engineer replies, with a first read on whether the process is worth automating.</p>
+            <h3 data-i18n="n.s1t">We read it and answer</h3>
+            <p data-i18n="n.s1d">Within two working hours an engineer replies, with a first read on whether the process is worth automating.</p>
           </div>
         </li>
-        <li class="fx-step">
-          <span class="fx-step__num">2</span>
+        <li>
           <div>
-            <h3 class="fx-step__title" data-i18n="n.s2t">A 30-minute call</h3>
-            <p class="fx-step__text" data-i18n="n.s2d">We go through the current process, the systems it touches — Exact Online, SAP, your database — and the volumes involved.</p>
+            <h3 data-i18n="n.s2t">A 30-minute call</h3>
+            <p data-i18n="n.s2d">We go through the current process, the systems it touches (Exact Online, SAP, your database) and the volumes involved.</p>
           </div>
         </li>
-        <li class="fx-step">
-          <span class="fx-step__num">3</span>
+        <li>
           <div>
-            <h3 class="fx-step__title" data-i18n="n.s3t">A written scope</h3>
-            <p class="fx-step__text" data-i18n="n.s3d">You get a fixed scope with a timeline and a price before anything is built. Most projects reach production in two to four weeks.</p>
+            <h3 data-i18n="n.s3t">A written scope</h3>
+            <p data-i18n="n.s3d">You get a fixed scope with a timeline and a price before anything is built. Most projects reach production in two to four weeks.</p>
           </div>
         </li>
       </ol>
+    </div>
+  </section>
 
-      <div class="fx-callout fx-mt-8">
-        <svg class="fx-callout__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/>
-        </svg>
-        <div class="fx-stack">
-          <p data-i18n="n.ctaText">Would you rather skip the email and put something in the diary? Pick a slot directly.</p>
-          <div>
-            <a href="book.html" class="fx-btn fx-btn--secondary" data-i18n="nav.cta">Request a briefing</a>
-          </div>
-        </div>
+  <!-- ============================ THE CLOSE: the diary, and the company on record ============================ -->
+  <section class="ct-close" aria-label="Request a briefing">
+    <div class="fx-container ct-close__grid">
+      <div class="ct-close__book">
+        <p class="ct-close__text" data-i18n="n.ctaText">Would you rather skip the email and put something in the diary? Pick a slot directly.</p>
+        <a href="book.html" class="fx-btn fx-btn--secondary fx-btn--lg" data-i18n="nav.cta">Request a briefing</a>
       </div>
+
+      <dl class="fx-callout ct-reg">
+        <dt data-i18n="c.regLabel">Company registration</dt>
+        <dd>KvK 89412084</dd>
+        <dd>btw NL864982103B01</dd>
+        <dd class="ct-reg__note" data-i18n="c.regNote">Registered in the Netherlands. Contracts and invoicing in EUR.</dd>
+      </dl>
     </div>
   </section>
 
 </main>
 
-<!-- ============================ FOOTER ============================ -->
+<!-- ============================ FOOTER: the contact sheet ============================ -->
 <footer class="fx-footer">
   <div class="fx-container">
+    <div class="fx-footer__top">
+      <div class="fx-footer__reach">
+        <a href="mailto:farvexai@gmail.com">farvexai@gmail.com</a>
+        <a href="tel:+31639760295">+31 6 39760295</a>
+      </div>
+      <p class="fx-footer__about" data-i18n="footer.desc">Enterprise AI systems engineering: document parsing, workflow automation and agents built for European operations.</p>
+    </div>
+
     <div class="fx-footer__grid">
       <div>
-        <a href="index.html" class="fx-brand">
-          <svg class="fx-brand__mark" viewBox="0 0 600 600" role="img" aria-label="Farvex AI">
+        <a href="index.html" class="fx-footer__brand" aria-label="Farvex AI, home">
+          <svg viewBox="0 0 600 600" aria-hidden="true">
             <rect class="fx-mark-body" x="133.6" y="108" width="70.4" height="384"/>
             <rect class="fx-mark-body" x="133.6" y="108" width="152" height="62.4"/>
             <rect class="fx-mark-body" x="133.6" y="269.28" width="136" height="62.4"/>
@@ -339,9 +290,7 @@
           </svg>
           <span>Farvex<span class="fx-brand__dot">.ai</span></span>
         </a>
-        <p class="fx-footer__about fx-mt-4" data-i18n="footer.desc">
-          Enterprise AI systems engineering — document parsing, workflow automation and agents built for European operations.
-        </p>
+        <p class="fx-mt-4">Vlaardingen, Netherlands</p>
       </div>
 
       <div>
@@ -368,15 +317,14 @@
 
       <div>
         <h2 data-i18n="footer.col3">Details</h2>
-        <p class="fx-small fx-dim">KvK 89412084</p>
-        <p class="fx-small fx-dim">BTW NL864982103B01</p>
-        <p class="fx-small fx-dim">Vlaardingen, Netherlands</p>
-        <p class="fx-small fx-mt-4"><a href="mailto:farvexai@gmail.com">farvexai@gmail.com</a></p>
-        <p class="fx-small"><a href="tel:+31639760295">+31 6 39760295</a></p>
+        <p>KvK 89412084</p>
+        <p>btw NL864982103B01</p>
       </div>
     </div>
+  </div>
 
-    <div class="fx-footer__bottom">
+  <div class="fx-footer__bottom">
+    <div class="fx-container fx-footer__bottom-inner">
       <span>© <span data-year>2026</span> Farvex AI. <span data-i18n="footer.rights">All rights reserved.</span></span>
       <div class="fx-footer__legal">
         <a href="privacy.html" data-i18n="footer.privacy">Privacy</a>
@@ -396,11 +344,10 @@
   </p>
   <div class="fx-row">
     <button type="button" class="fx-btn fx-btn--primary fx-btn--sm" data-consent-choice="all" data-i18n="ck.popAccept">Accept</button>
-    <button type="button" class="fx-btn fx-btn--quiet fx-btn--sm" data-consent-choice="essential" data-i18n="ck.popEssential">Essential only</button>
+    <button type="button" class="fx-btn fx-btn--secondary fx-btn--sm" data-consent-choice="essential" data-i18n="ck.popEssential">Essential only</button>
     <a href="cookies.html" class="fx-small" data-i18n="ck.popManage">Details</a>
   </div>
 </div>
-
 
 <script>
 /* ---------------------------------------------------------------------------
@@ -420,8 +367,7 @@ window.FARVEX_I18N = {
     "nav.contact": "Contact",
     "nav.checklist": "Pre-deployment checklist",
     "nav.cta": "Request a briefing",
-
-    "footer.desc": "Enterprise AI systems engineering — document parsing, workflow automation and agents built for European operations.",
+    "footer.desc": "Enterprise AI systems engineering: document parsing, workflow automation and agents built for European operations.",
     "footer.col1": "Solutions",
     "footer.col2": "Company",
     "footer.col3": "Details",
@@ -440,31 +386,25 @@ window.FARVEX_I18N = {
     "footer.terms": "Terms",
     "footer.cookies": "Cookies",
     "footer.admin": "Admin",
-
     "ck.popTitle": "Cookies",
     "ck.popText": "Your theme and language choice are kept on your own device. No advertising or profiling trackers.",
     "ck.popAccept": "Accept",
     "ck.popEssential": "Essential only",
     "ck.popManage": "Details",
-
-    "c.eyebrow": "Contact",
-    "c.h1": "Tell us what you would rather not do by hand.",
-    "c.sub": "Describe the process eating your team's time — invoices, tickets, customs papers, reports. You get a straight read on whether it can be automated, what that would take and what it would cost.",
-
+    "c.h1": "Tell us what eats your team’s time.",
+    "c.sub": "You hear whether it can be automated, and what it would cost.",
     "c.detailsH2": "Direct lines",
     "c.detailsSub": "No switchboard, no ticket queue. These reach the people who build the systems.",
     "c.emailLabel": "Email",
     "c.emailNote": "An engineer answers within two working hours.",
     "c.phoneLabel": "Phone",
-    "c.phoneNote": "Weekdays 09:00–18:00 CET.",
+    "c.phoneNote": "Weekdays 09:00 to 18:00 CET.",
     "c.officeLabel": "Office",
     "c.officeNote": "Visits by appointment. We also work on site across the Rotterdam region.",
     "c.regLabel": "Company registration",
     "c.regNote": "Registered in the Netherlands. Contracts and invoicing in EUR.",
-
     "c.formH2": "Send a message",
-    "c.formSub": "Everything except the company name is required. What you send is used only to answer you.",
-
+    "c.formSub": "Everything except the company name is required.",
     "f.name": "Full name",
     "f.namePh": "Elena Rostova",
     "f.email": "Work email",
@@ -481,26 +421,23 @@ window.FARVEX_I18N = {
     "f.scope6": "Something else",
     "f.msg": "What would you like to stop doing by hand?",
     "f.msgPh": "We receive around 900 supplier invoices a month as PDF and scan, and book them by hand in Exact Online.",
-    "f.msgHelp": "The more concrete — volumes, systems, file types — the more useful our answer.",
+    "f.msgHelp": "The more concrete (volumes, systems, file types), the more useful our answer.",
     "f.btn": "Send message",
     "f.btnSending": "Sending…",
     "f.note": "We use your details only to answer your message.",
     "f.noteLink": "Read the privacy statement",
-
     "f.ok": "Message sent. An engineer replies within two working hours. Reference:",
-    "f.warnRate": "Too many messages from this connection. Your message is saved in this browser — try again in a few minutes, or email farvexai@gmail.com.",
+    "f.warnRate": "Too many messages from this connection. Your message is saved in this browser: try again in a few minutes, or email farvexai@gmail.com.",
     "f.badServer": "We could not send your message. Please email farvexai@gmail.com directly.",
-    "f.badNetwork": "No connection to the server. Your message is saved in this browser — try again, or email farvexai@gmail.com.",
-    "f.badName": "Please enter your full name — at least two characters.",
+    "f.badNetwork": "No connection to the server. Your message is saved in this browser: try again, or email farvexai@gmail.com.",
+    "f.badName": "Please enter your full name, at least two characters.",
     "f.badEmail": "Please enter a valid work email address.",
-
-    "n.eyebrow": "What happens next",
     "n.h2": "Three steps, and no sales script",
     "n.sub": "You deal with the engineers who would build it. Nobody hands you to an account manager.",
     "n.s1t": "We read it and answer",
     "n.s1d": "Within two working hours an engineer replies, with a first read on whether the process is worth automating.",
     "n.s2t": "A 30-minute call",
-    "n.s2d": "We go through the current process, the systems it touches — Exact Online, SAP, your database — and the volumes involved.",
+    "n.s2d": "We go through the current process, the systems it touches (Exact Online, SAP, your database) and the volumes involved.",
     "n.s3t": "A written scope",
     "n.s3d": "You get a fixed scope with a timeline and a price before anything is built. Most projects reach production in two to four weeks.",
     "n.ctaText": "Would you rather skip the email and put something in the diary? Pick a slot directly."
@@ -514,8 +451,7 @@ window.FARVEX_I18N = {
     "nav.contact": "Contact",
     "nav.checklist": "Checklist voor livegang",
     "nav.cta": "Vraag een gesprek aan",
-
-    "footer.desc": "Enterprise AI-systeembouw — documentherkenning, workflow-automatisering en agents gebouwd voor Europese operaties.",
+    "footer.desc": "Enterprise AI-systeembouw: documentherkenning, workflow-automatisering en agents gebouwd voor Europese operaties.",
     "footer.col1": "Oplossingen",
     "footer.col2": "Bedrijf",
     "footer.col3": "Gegevens",
@@ -534,31 +470,25 @@ window.FARVEX_I18N = {
     "footer.terms": "Voorwaarden",
     "footer.cookies": "Cookies",
     "footer.admin": "Beheer",
-
     "ck.popTitle": "Cookies",
     "ck.popText": "Uw thema- en taalkeuze blijven op uw eigen apparaat staan. Geen advertentie- of profileringstrackers.",
     "ck.popAccept": "Accepteren",
     "ck.popEssential": "Alleen noodzakelijk",
     "ck.popManage": "Details",
-
-    "c.eyebrow": "Contact",
-    "c.h1": "Vertel ons wat u liever niet met de hand doet.",
-    "c.sub": "Beschrijf het proces dat de tijd van uw team opslokt — facturen, tickets, douanepapieren, rapportages. U krijgt een helder oordeel of het te automatiseren is, wat dat vergt en wat het kost.",
-
+    "c.h1": "Vertel ons wat de tijd van uw team opslokt.",
+    "c.sub": "U hoort of het te automatiseren is, en wat het zou kosten.",
     "c.detailsH2": "Directe lijnen",
     "c.detailsSub": "Geen telefooncentrale, geen ticketwachtrij. Hiermee bereikt u de mensen die de systemen bouwen.",
     "c.emailLabel": "E-mail",
     "c.emailNote": "Een engineer antwoordt binnen twee werkuren.",
     "c.phoneLabel": "Telefoon",
-    "c.phoneNote": "Doordeweeks 09:00–18:00 CET.",
+    "c.phoneNote": "Doordeweeks 09:00 tot 18:00 CET.",
     "c.officeLabel": "Kantoor",
     "c.officeNote": "Bezoek op afspraak. We werken ook op locatie in de regio Rotterdam.",
     "c.regLabel": "Bedrijfsgegevens",
     "c.regNote": "Geregistreerd in Nederland. Contracten en facturatie in EUR.",
-
     "c.formH2": "Stuur een bericht",
-    "c.formSub": "Alles behalve de bedrijfsnaam is verplicht. Wat u stuurt gebruiken we alleen om u te antwoorden.",
-
+    "c.formSub": "Alles behalve de bedrijfsnaam is verplicht.",
     "f.name": "Volledige naam",
     "f.namePh": "Elena Rostova",
     "f.email": "Zakelijk e-mailadres",
@@ -575,26 +505,23 @@ window.FARVEX_I18N = {
     "f.scope6": "Iets anders",
     "f.msg": "Wat wilt u niet langer met de hand doen?",
     "f.msgPh": "We ontvangen ongeveer 900 inkoopfacturen per maand als pdf en scan, en boeken die met de hand in Exact Online.",
-    "f.msgHelp": "Hoe concreter — volumes, systemen, bestandstypen — hoe bruikbaarder ons antwoord.",
+    "f.msgHelp": "Hoe concreter (volumes, systemen, bestandstypen), hoe bruikbaarder ons antwoord.",
     "f.btn": "Verstuur bericht",
     "f.btnSending": "Versturen…",
     "f.note": "We gebruiken uw gegevens alleen om uw bericht te beantwoorden.",
     "f.noteLink": "Lees de privacyverklaring",
-
     "f.ok": "Bericht verstuurd. Een engineer antwoordt binnen twee werkuren. Referentie:",
-    "f.warnRate": "Te veel berichten vanaf deze verbinding. Uw bericht staat opgeslagen in deze browser — probeer het over een paar minuten opnieuw, of mail farvexai@gmail.com.",
+    "f.warnRate": "Te veel berichten vanaf deze verbinding. Uw bericht staat opgeslagen in deze browser: probeer het over een paar minuten opnieuw, of mail farvexai@gmail.com.",
     "f.badServer": "We konden uw bericht niet versturen. Mail alstublieft rechtstreeks naar farvexai@gmail.com.",
-    "f.badNetwork": "Geen verbinding met de server. Uw bericht staat opgeslagen in deze browser — probeer het opnieuw, of mail farvexai@gmail.com.",
-    "f.badName": "Vul uw volledige naam in — minimaal twee tekens.",
+    "f.badNetwork": "Geen verbinding met de server. Uw bericht staat opgeslagen in deze browser: probeer het opnieuw, of mail farvexai@gmail.com.",
+    "f.badName": "Vul uw volledige naam in, minimaal twee tekens.",
     "f.badEmail": "Vul een geldig zakelijk e-mailadres in.",
-
-    "n.eyebrow": "Wat er daarna gebeurt",
     "n.h2": "Drie stappen, en geen verkooppraatje",
     "n.sub": "U hebt te maken met de engineers die het zouden bouwen. Niemand verwijst u door naar een accountmanager.",
     "n.s1t": "We lezen het en antwoorden",
     "n.s1d": "Binnen twee werkuren antwoordt een engineer, met een eerste oordeel of het proces de moeite van automatiseren waard is.",
     "n.s2t": "Een gesprek van 30 minuten",
-    "n.s2d": "We lopen het huidige proces door, de systemen die het raakt — Exact Online, SAP, uw database — en de volumes die erbij horen.",
+    "n.s2d": "We lopen het huidige proces door, de systemen die het raakt (Exact Online, SAP, uw database) en de volumes die erbij horen.",
     "n.s3t": "Een schriftelijke scope",
     "n.s3d": "U krijgt een vaste scope met een planning en een prijs voordat er iets wordt gebouwd. De meeste projecten staan binnen twee tot vier weken in productie.",
     "n.ctaText": "Slaat u de e-mail liever over en zet u meteen iets in de agenda? Kies direct een moment."
@@ -647,7 +574,7 @@ window.FARVEX_I18N = {
   }
 
   /* One visible state at a time: rebuild the class list so modifiers never stack.
-     Colour is never the only signal — the message itself says what happened. */
+     Colour is never the only signal, the message itself says what happened. */
   function note(kind, text) {
     ack.className = 'fx-formnote fx-formnote--' + kind + ' is-visible';
     ack.textContent = text;
@@ -660,7 +587,7 @@ window.FARVEX_I18N = {
       if (!Array.isArray(current)) current = [];
       current.unshift(lead);
       window.localStorage.setItem(LEADS_KEY, JSON.stringify(current));
-    } catch (e) { /* private browsing or quota — non-fatal */ }
+    } catch (e) { /* private browsing or quota, non-fatal */ }
   }
 
   function reference() {
@@ -689,7 +616,7 @@ window.FARVEX_I18N = {
 
     /* The API 400s on either of these, so catch them here and say why. */
     if (name.length < 2) {
-      note('bad', t('f.badName', 'Please enter your full name — at least two characters.'));
+      note('bad', t('f.badName', 'Please enter your full name, at least two characters.'));
       nameField.focus();
       return;
     }
@@ -737,7 +664,7 @@ window.FARVEX_I18N = {
         note('ok', t('f.ok', 'Message sent.') + ' ' + ref);
         form.reset();
       } else {
-        /* 400 from validation, 405, 5xx — anything that is not a real send. */
+        /* 400 from validation, 405, 5xx, anything that is not a real send. */
         note('bad', t('f.badServer', 'We could not send your message. Please email farvexai@gmail.com directly.'));
       }
       finish();
