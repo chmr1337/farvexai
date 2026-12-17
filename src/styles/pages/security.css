@@ -1,0 +1,73 @@
+/*
+  /security: page CSS, every rule under one of the page's own sections (#sec-hero, #controls, #hosting,
+  #frameworks). Tokens, type, cards, icon tiles and the fragments' look come from the kit and site.css;
+  this file sets the chapter frame's lit ground and size, the controls list, the three places and the
+  frameworks table.
+*/
+
+/* ------------------------------------------------------------------ controls: the chapter frame fills what the first screen leaves */
+#controls .controls__chapter { display: flex; flex-direction: column; min-height: 0; }
+#controls .controls__frame {
+  margin-top: var(--s-7); border-color: transparent;
+  background-color: var(--ground-bg);
+  background-image:
+    radial-gradient(70% 90% at 12% 0%, color-mix(in oklab, var(--ground-surface) 92%, white), transparent 70%),
+    radial-gradient(60% 80% at 100% 100%, color-mix(in oklab, var(--ground-accent) 34%, var(--ground-bg)), transparent 72%);
+}
+#controls .controls__frame .ui-win { width: 720px; }
+@media (min-width: 1024px) { #controls .controls__frame { aspect-ratio: auto; flex: 1 1 0; min-height: 320px; } }
+/* the second screen: the six controls, three by two, each closed by its rule above */
+#controls .controls__list { display: flex; flex-direction: column; }
+#controls .controls__grid { list-style: none; margin: 0; padding: 0; row-gap: var(--s-7); }
+#controls .controls__grid > li { display: grid; align-content: start; gap: var(--s-2); padding-top: var(--s-5); border-top: 1px solid var(--line); }
+#controls .controls__badge { justify-self: start; display: inline-flex; align-items: center; height: 26px; padding: 0 var(--s-3); border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink); }
+#controls .controls__grid h3 { margin-top: var(--s-3); }
+#controls .controls__grid .muted { max-width: 36ch; }
+#controls .controls__next { margin-top: var(--s-8); align-self: flex-start; }
+@media (min-width: 640px) and (max-width: 1023px) { #controls .controls__grid > li { grid-column: auto / span 6; } }
+@media (max-width: 639px) { #controls .controls__grid { row-gap: var(--s-5); } #controls .controls__next { margin-top: var(--s-6); } }
+
+/* ------------------------------------------------------------------ hosting: three cards on the inverse ground, each with its real marks */
+#hosting .hosting__places { margin-top: var(--s-8); row-gap: var(--s-5); }
+#hosting .hosting__place { display: flex; flex-direction: column; gap: var(--s-5); }
+#hosting .hosting__marks { display: flex; gap: var(--s-3); }
+#hosting .hosting__farvex { color: #0a0a0a; }
+#hosting .hosting__farvex svg { width: 26px; height: 26px; }
+#hosting .hosting__place h3 { margin: 0; }
+#hosting .hosting__place .facts { margin-top: auto; }
+@media (max-width: 639px) { #hosting .hosting__places { margin-top: var(--s-6); } }
+
+/* ------------------------------------------------------------------ frameworks: the specs table on the right, the disclaimer and the disclosure on the left */
+#frameworks .fw { display: grid; align-content: start; }
+#frameworks .fw__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s-4); min-height: 76px; padding-block: var(--s-3); border-bottom: 1px solid var(--line); }
+#frameworks .fw__head { min-height: 44px; padding-block: 0 var(--s-3); align-items: end; font-size: var(--t-small); font-weight: 500; color: var(--muted); border-bottom-color: var(--line-strong); }
+#frameworks .fw__name { display: grid; gap: 2px; min-width: 0; }
+#frameworks .fw__name b { font-weight: 500; font-size: var(--t-lead); }
+#frameworks .fw__name .muted { font-size: var(--t-small); }
+#frameworks .fw__status { display: inline-flex; align-items: center; gap: var(--s-2); height: 28px; padding: 0 var(--s-3); border-radius: 999px; font-size: var(--t-small); font-weight: 500; white-space: nowrap; box-shadow: inset 0 0 0 1px var(--line-strong); }
+#frameworks .fw__status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
+#frameworks .fw__status.is-in::before { background: var(--accent); }
+#frameworks .disclosure { display: grid; gap: var(--s-3); padding-top: var(--s-5); border-top: 1px solid var(--line); }
+#frameworks .disclosure > p:not(.t-label) { max-width: 44ch; }
+@media (max-width: 1023px) { #frameworks .fw { margin-top: var(--s-7); } #frameworks .disclosure { margin-top: var(--s-6); } }
+
+/* hosting on a wide screen: the three cards stand to the foot of the band, their facts on the bottom line */
+@media (min-width: 1024px) {
+  #hosting > .wrap { display: flex; flex-direction: column; }
+  #hosting .hosting__places { flex: 1 1 auto; align-items: stretch; }
+}
+/* a phone: the six controls and the three places in tighter rows, so each section keeps to its screens */
+@media (max-width: 639px) {
+  #controls .controls__frame { margin-top: var(--s-6); }
+  #controls .controls__grid { row-gap: var(--s-4); }
+  #controls .controls__grid > li { gap: var(--s-1); padding-top: var(--s-4); }
+  #controls .controls__grid h3 { margin-top: var(--s-2); }
+  #controls .controls__next { margin-top: var(--s-5); }
+  #hosting .hosting__places { margin-top: var(--s-5); row-gap: var(--s-4); }
+  #hosting .hosting__place { gap: var(--s-4); }
+}
+
+/* frameworks under 1280px: the specs grid never shrinks below its rows; the section grows instead of the
+   table running into the footer */
+@media (max-width: 1279px) { #frameworks .frameworks__grid { flex: 1 0 auto; min-height: auto; } }
+@media (max-width: 639px) { #frameworks { --hm: 2; } }

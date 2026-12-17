@@ -1,0 +1,156 @@
+/*
+  Page CSS for the public site. Only what the kit (public/assets: the taste-skill's system.css, cards.css,
+  layout.css and the rest) leaves to the page: the pieces inside a visual, the app frame, the diagram frames,
+  the close word's hand-set size, and high-contrast focus/secondary button refinements.
+*/
+
+/* ------------------------------------------------------------------ shell & accessibility */
+#root { display: contents; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.btn--secondary { box-shadow: inset 0 0 0 1px var(--line-strong); }
+
+/* ------------------------------------------------------------------ the client's mark in the bar and footer */
+.nav__logo .farvex-mark { width: 26px; height: 26px; flex: none; color: var(--ink); }
+.nav__lang { font-variant-caps: normal; }
+.footer__legal-links { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); }
+
+/* ------------------------------------------------------------------ hero split: the window on the lit ground */
+.hero__media--ui { background: var(--ground-bg); }
+.hero__media--ui > .stage { position: absolute; inset: 0; }
+.hero__media--ui .ly-float { z-index: 3; }
+
+/* ------------------------------------------------------------------ formats: the marquee row set large */
+#formats .wrap.formats { display: flex; flex-direction: column; gap: var(--s-8); flex: 1 1 auto; }
+#formats .formats__row { margin-block: auto; }
+#formats .mo-mq__track li { font: var(--display-weight) clamp(28px, 2.8vw, 40px)/1.1 var(--font-display); letter-spacing: var(--display-tracking); color: var(--ink); white-space: nowrap; }
+#formats .mo-mq__track li:nth-child(even) { color: var(--muted); }
+#formats .formats__out { row-gap: var(--s-6); padding-top: var(--s-4); }
+#formats .formats__out p:not(.t-label) { max-width: 34ch; }
+@media (max-width: 639px) { #formats .mo-mq__track li { font-size: 28px; } #formats .wrap.formats { gap: var(--s-6); } }
+
+/* ------------------------------------------------------------------ app-frame (sections-library.md, the whole recipe) */
+.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+.app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+.app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+@media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+@media (max-width: 1023px) {
+  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .app > .app__pane--list { max-height: 252px; }
+  .app > .app__pane--list::after { display: none; }
+  .app .ui-win__side { display: none; }
+  .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+}
+@media (max-width: 639px) {
+  .app.ui { grid-template-rows: minmax(0, 1fr); }
+  .app > .app__pane--list { display: none; }
+  .app > .app__pane + .app__pane { border-top: 0; }
+}
+
+/* ------------------------------------------------------------------ pinned chapters: each step's screen on the lit ground */
+#flow .mo-pc__step p { text-wrap: pretty; }
+#flow .mo-pc__text > .link { justify-self: start; }
+#flow .mo-pc__visual { position: relative; margin: 0; }
+#flow:not(.is-live) .mo-pc__visual { width: 100%; max-width: 100%; aspect-ratio: 4 / 3; margin-top: var(--s-4); }
+#flow .mo-pc__visual > .stage { position: absolute; inset: 0; }
+#flow .mo-pc__visuals, #flow .mo-pc__visual { background: var(--ground-bg); }
+
+/* ------------------------------------------------------------------ proof: quote, live sync diagram and figures */
+#proof .wrap { display: flex; flex-direction: column; flex: 1 1 auto; }
+#proof .proof { align-items: stretch; margin-block: auto; padding-block: var(--s-6); row-gap: var(--s-6); }
+#proof .quote { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-6); }
+#proof .quote blockquote { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.3; }
+#proof .person > div { display: grid; gap: 2px; }
+#proof .person > div > span { color: var(--muted); }
+#proof .proof__visual { display: flex; }
+#proof .proof__frame { flex: 1 1 auto; min-height: 260px; padding: var(--s-5); display: flex; align-items: center; justify-content: center; background: var(--surface); }
+#proof .proof__frame::before { display: none; }
+#proof .proof__frame > .dg { width: 100%; height: 100%; min-height: 220px; }
+#proof .figures { margin: 0; row-gap: var(--s-6); }
+#proof .figures > div { display: flex; flex-direction: column-reverse; gap: var(--s-2); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+#proof .figures dd { margin: 0; font: var(--display-weight) var(--t-stat)/1.1 var(--font-display); letter-spacing: var(--display-tracking); }
+#proof .figures dt { color: var(--muted); font-size: var(--t-small); }
+@media (max-width: 1023px) { #proof .figures > div { grid-column: auto / span 6; } }
+
+/* ------------------------------------------------------------------ up to three short facts as plain lines (split-text-left) */
+ul.facts { list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; display: grid; gap: 0; }
+ul.facts > li { padding: var(--s-3) 0; border-top: 1px solid var(--line); }
+ul.facts > li:last-child { border-bottom: 1px solid var(--line); }
+
+/* ------------------------------------------------------------------ comparison-table: used by case studies */
+.ct { margin-top: var(--s-7); }
+.ct__row { align-items: center; min-height: 72px; padding-block: var(--s-3); border-bottom: 1px solid var(--line); }
+.ct__head { border-bottom-color: var(--line-strong, var(--line)); font-weight: 500; }
+.ct__head > span { font: var(--display-weight) var(--t-lead)/1.25 var(--font-display); letter-spacing: var(--display-tracking); }
+.ct__label { color: var(--ink); font-weight: 500; }
+.ct__row > [role="cell"] { color: var(--muted); font-size: var(--t-small); line-height: 1.45; }
+@media (max-width: 1023px) {
+  .ct__head > .span-6 { display: none; }
+  .ct__row > .span-6 { grid-column: 1 / -1; }
+  .ct__row > .span-2 { grid-column: auto / span 4; }
+}
+@media (max-width: 639px) {
+  .ct__head { display: none; }
+  .ct__row { row-gap: var(--s-2); }
+  .ct__row > .span-2 { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--s-3); }
+  .ct__row > .span-2::before { content: attr(data-col); color: var(--ink); font-weight: 500; }
+}
+
+/* ------------------------------------------------------------------ hosting: three equal cards with real brand marks */
+#hosting .hosting__places { margin-top: var(--s-7); row-gap: var(--s-5); }
+#hosting .hosting__place { display: flex; flex-direction: column; gap: var(--s-4); }
+#hosting .hosting__marks { display: flex; gap: var(--s-3); }
+#hosting .hosting__farvex { color: #0a0a0a; }
+#hosting .hosting__farvex svg { width: 24px; height: 24px; }
+#hosting .hosting__place h3 { margin: 0; }
+#hosting .hosting__place .facts { margin-top: auto; }
+@media (max-width: 639px) { #hosting .hosting__places { margin-top: var(--s-6); } }
+
+/* ------------------------------------------------------------------ tools: icon tiles & live hub diagram frame */
+.tools__ic { width: 52px; height: 52px; display: grid; place-items: center; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-md, 12px); }
+.tools__ic img { width: 28px; height: 28px; object-fit: contain; }
+#tools .tools__frame { padding: var(--s-5); display: flex; align-items: center; justify-content: center; background: var(--surface); }
+#tools .tools__frame::before { display: none; }
+#tools .tools__frame > .dg { width: 100%; height: 100%; min-height: 360px; }
+@media (max-width: 639px) { #tools .tools__frame > .dg { min-height: 300px; } }
+
+/* ------------------------------------------------------------------ questions: compact engineer reply card under the left intro */
+#questions .faq__visual { margin-top: var(--s-6); padding: var(--s-5); background: var(--ground-bg); border-color: transparent; display: flex; align-items: center; justify-content: center; }
+#questions .faq__visual::before { display: none; }
+#questions .faq__note { width: 100%; padding: var(--s-4) var(--s-5); display: grid; gap: var(--s-3); }
+#questions .fc-note__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+#questions .fc-note__title { font-weight: 500; color: var(--u-ink); }
+#questions .fc-note__line { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: var(--s-2); align-items: center; font-size: var(--t-small); color: var(--u-muted); }
+#questions .fc-note__line b { color: var(--u-ink); font-weight: 500; }
+#questions .fc-note__line i { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--u-tint); color: var(--u-ink); }
+#questions .fc-note__line i svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ------------------------------------------------------------------ close-word: the name set large under the head row, sized so the
+   head, the name and the links share the one closing screen (never clipped at top, never over the links) */
+.close--word .close__word { font-size: min(184px, 14.5vw, 19svh); line-height: .86; padding-top: 0.04em; letter-spacing: -0.05em; white-space: nowrap; }
+@media (max-width: 639px) { .close--word .close__word { font-size: 24vw; } }
+/* a short wide screen (a 768px-tall laptop): the closing grows past the screen instead of laying the name on the links */
+@media (min-width: 1280px) and (max-height: 860px) {
+  footer.closing { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+  footer.closing > .wrap { flex: 1 0 auto; height: auto; grid-template-rows: auto auto; }
+}
+
+/* pinned chapters, live: the stage keeps the section's own padding (the h2 48px under the header, the
+   visual ending on the bottom padding), so the space above and below it matches every other seam */
+main #flow[data-moment].is-live > .mo-pc__grid { align-content: stretch; grid-template-rows: minmax(0, 1fr); padding-top: var(--padt); padding-bottom: var(--padb); }
+#flow.is-live .mo-pc__visuals { align-self: stretch; aspect-ratio: auto; height: auto; max-height: none; }
+/* pinned chapters at rest on a phone: two whole screens, so the second screen holds only its own steps */
+@media (max-width: 639px) {
+  main > #flow[data-moment]:not(.is-live) { min-height: calc(2 * 100vh); min-height: calc(2 * 100lvh); }
+  main #flow[data-moment]:not(.is-live) > .mo-pc__grid { align-content: stretch; grid-template-rows: minmax(0, 1fr); }
+  #flow:not(.is-live) .mo-pc__text { align-self: stretch; grid-template-rows: auto minmax(0, 1fr) auto; align-content: stretch; }
+  #flow:not(.is-live) .mo-pc__steps { align-content: space-between; }
+  #flow:not(.is-live) .mo-pc__visual { aspect-ratio: 6 / 5; }
+}
+/* hosting on a phone: the three cards share the two screens, so their panels grow instead of a gap under them */
+@media (max-width: 639px) {
+  #hosting > .wrap { display: flex; flex-direction: column; }
+  #hosting .hosting__places { flex: 1 0 auto; grid-auto-rows: 1fr; }
+}

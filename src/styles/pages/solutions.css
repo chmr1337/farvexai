@@ -1,0 +1,72 @@
+/*
+  /solutions page CSS: only what sits inside a visual, plus the statement's figures. Every selector is
+  scoped under one of the page's own section ids (#sol-hero, #reading, #agents, #speed, #monitoring).
+*/
+
+/* ------------------------------------------------------------------ hero collage: the agents window and the result card */
+/* the art frame hands its lit ground to --fx-bg; the window and the card keep the page's white surface */
+#sol-hero .hero__art {
+  background-image: radial-gradient(70% 80% at 14% 0%, color-mix(in oklab, var(--ground-surface) 90%, white), transparent 70%);
+}
+#sol-hero .hero__art > .ly-piece {
+  --fx-bg: var(--bg); --fx-surface: var(--surface); --fx-ink: var(--ink); --fx-muted: var(--muted);
+  --fx-accent: var(--accent); --fx-accent-ink: var(--accent-ink);
+  --ui-font: var(--font-text); --ui-mono: var(--font-mono); --ui-radius: 12px;
+}
+#sol-hero .ly-piece--main > .ui-win { width: 100%; }
+/* the frame cuts the window 28px past its right edge: the bar and the rows keep 48px clear there, so the
+   cut falls after the status chips (layout.css --ly-cut-room) */
+#sol-hero .ly-piece--main .ui-win__bar { padding-right: var(--ly-cut-room); }
+#sol-hero .ly-piece--main .ui-win__row { padding-right: calc(14px + var(--ly-cut-room)); }
+
+/* the small card: 300 wide, 32px in from the frame's lower-left, over the window */
+#sol-hero .sol-note { left: 32px; bottom: 32px; width: 300px; z-index: 2; display: grid; gap: 10px; padding: 14px 16px 16px; }
+#sol-hero .sol-note__row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+#sol-hero .sol-note__row b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#sol-hero .sol-note__line { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; align-items: start; color: var(--u-text-2); }
+#sol-hero .sol-note__line b { color: var(--u-ink); font-weight: 500; }
+#sol-hero .sol-note__line i {
+  display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+  font: 600 12px/1 var(--ui-font); font-style: normal; color: var(--u-ink);
+  background: var(--u-fill-2); box-shadow: inset 0 0 0 1px var(--u-line);
+}
+#sol-hero .sol-note__line i.is-warn { color: var(--u-accent-text); background: var(--u-tint); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--u-accent) 30%, transparent); }
+
+/* ------------------------------------------------------------------ the split frames: the lit ground's soft mesh, as on the panels */
+:is(#reading, #monitoring) .frame {
+  border-color: transparent;
+  background-color: var(--ground-bg);
+  background-image:
+    radial-gradient(70% 90% at 12% 0%, color-mix(in oklab, var(--ground-surface) 92%, white), transparent 70%),
+    radial-gradient(60% 80% at 100% 100%, color-mix(in oklab, var(--ground-accent) 34%, var(--ground-bg)), transparent 72%),
+    radial-gradient(50% 60% at 85% 10%, color-mix(in oklab, var(--ground-surface) 60%, transparent), transparent 70%);
+}
+
+/* ------------------------------------------------------------------ agents: one --p-h for the 2x2, a link lands a card under the bar */
+#agents .panel { --p-h: 336px; }
+#agents .card[id] { scroll-margin-top: var(--padt); }
+@media (max-width: 639px) {
+  #agents .panel { --p-h: 180px; }
+  #agents .stage { --fade-h: 40px; }
+  #agents .ui-chat__day { display: none; }
+}
+
+/* ------------------------------------------------------------------ speed: the statement, its four figures as the last row */
+#speed .speed__head { align-items: end; row-gap: var(--s-5); }
+#speed .speed__head h2 { margin: 0; }
+#speed .speed__figures { margin-top: auto; row-gap: var(--s-7); }
+#speed .speed__figures > div { display: grid; align-content: start; gap: var(--s-3); padding-top: var(--s-5); border-top: 1px solid var(--line); }
+#speed .speed__figures .t-stat {
+  margin: 0; font: var(--display-weight) clamp(48px, 6.2vw, 96px)/0.9 var(--font-display);
+  letter-spacing: -0.045em; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+#speed .speed__figures p:not(.t-stat) { margin: 0; max-width: 24ch; color: var(--muted); }
+@media (min-width: 640px) and (max-width: 1023px) { #speed .speed__figures > div { grid-column: auto / span 6; } }
+@media (max-width: 639px) {
+  #speed .speed__figures { row-gap: var(--s-5); }
+  #speed .speed__figures > div { grid-column: auto / span 6; padding-top: var(--s-4); }
+  #speed .speed__figures .t-stat { font-size: 40px; }
+}
+
+/* a tablet: the two groups take their own heights (not two equal rows), so the section keeps to its two screens */
+@media (min-width: 640px) and (max-width: 1279px) { #agents > .wrap { grid-template-rows: auto auto; } }

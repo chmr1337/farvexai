@@ -1,0 +1,108 @@
+/*
+  /contact (src/pages/ContactPage.tsx). Every rule sits under the page class .fc, which each of the page's
+  sections carries, or under an fc- class of its own, so it never reaches another page (Vite bundles every
+  page's CSS into one file). Only what the kit leaves to the page: the pieces inside the hero's art, the
+  contact list beside the form, the form's panel and the step rows on the dark ground.
+*/
+
+/* ------------------------------------------------------------------ hero: collage */
+/* the art's lit ground: the page's sage with one soft light, no grain */
+.fc .hero__art {
+  background:
+    radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--ground-surface) 80%, white), transparent 70%),
+    radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--ground-bg) 80%, var(--ground-accent)), transparent 70%),
+    var(--ground-bg);
+}
+/* the UI on the art takes the page's own colours (the art hands the ground's to an effect, not to the UI) */
+.fc .hero__art > .ly-piece {
+  --fx-bg: var(--bg); --fx-surface: var(--surface); --fx-ink: var(--ink); --fx-muted: var(--muted);
+  --fx-accent: var(--accent); --fx-accent-ink: var(--accent-ink);
+  --ui-font: var(--font-text); --ui-mono: var(--font-mono); --ui-radius: var(--r-md);
+}
+.fc .hero__proof { font-size: var(--t-small); color: var(--muted); }
+.fc .hero__proof a { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+
+/* the window: as wide as its piece; rows of two lines (the workflow over its route), the month's count and
+   the status chip, the time column left out; the content keeps --ly-cut-room clear at the right, so the
+   frame's edge cuts empty margin after the chips, never a chip */
+.fc .ly-piece--main > .fc-win { width: 100%; }
+.fc .fc-win .ui-win__cols,
+.fc .fc-win .fc-win__row {
+  grid-template-columns: 24px minmax(0, 1fr) 64px auto;
+  grid-template-rows: auto;
+  gap: 0 12px;
+  padding: 0 var(--ly-cut-room, 48px) 0 16px;
+}
+.fc .fc-win .fc-win__row { height: 56px; align-content: center; }
+.fc .fc-win .ui-win__cols span:first-child { grid-column: 1 / 3; }
+.fc-win__ic { display: grid; place-items: center; width: 24px; height: 24px; }
+.fc-win__ic img { width: 20px; height: 20px; object-fit: contain; }
+.fc-win__glyph { width: 20px; height: 20px; fill: none; stroke: var(--u-muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.fc-win__t { display: grid; min-width: 0; }
+.fc-win__t b { font-weight: 500; line-height: 18px; color: var(--u-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fc-win__t small { font-size: 13px; line-height: 16px; color: var(--u-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fc-win__qty { text-align: right; font-variant-numeric: tabular-nums; color: var(--u-muted); }
+.fc .fc-win .ui-chip { justify-self: start; }
+/* a narrow window (1024 to 1279, a phone): the count column goes, the chip stays whole */
+@container ui-win (max-width: 539px) {
+  .fc .fc-win .fc-win__row { grid-template-columns: 24px minmax(0, 1fr) auto; padding-left: 14px; }
+  .fc .fc-win .fc-win__qty { display: none; }
+}
+
+/* the small card: 300 wide, 32 in from the frame's lower-left, over the window (a phone hides it: layout.css) */
+.fc .hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 300px; z-index: 2; }
+.fc-note { padding: 14px 16px 8px; font-size: 13px; line-height: 1.4; color: var(--u-ink); }
+.fc-note__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 8px; }
+.fc-note__title { font-size: 14px; font-weight: 600; }
+.fc-note__line { display: flex; align-items: center; gap: 10px; padding: 8px 0; color: var(--u-text-2); border-top: 1px solid var(--u-line); }
+.fc-note__line i { display: grid; place-items: center; width: 18px; height: 18px; flex: none; border-radius: 50%; background: var(--u-tint); color: var(--u-accent-text); }
+.fc-note__line svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fc-note__line b { font-weight: 500; color: var(--u-ink); }
+
+/* ------------------------------------------------------------------ write: booking-form */
+.fc .fc-write > * + * { margin-top: var(--s-5); }
+.fc .fc-write .t-lead { max-width: 46ch; }
+.fc-reach { display: grid; margin: var(--s-6) 0 0; }
+.fc-reach > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--s-4); padding: var(--s-4) 0; border-top: 1px solid var(--line); }
+.fc-reach > div:last-child { border-bottom: 1px solid var(--line); }
+.fc-reach dt { padding-top: 2px; font-size: var(--t-small); color: var(--muted); }
+.fc-reach dd { display: grid; gap: 2px; margin: 0; }
+.fc-reach dd :is(a, b) { justify-self: start; font-weight: 500; color: var(--ink); }
+.fc-reach dd a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+.fc-reach dd a:hover { text-decoration-color: currentColor; }
+.fc-reach dd span { font-size: var(--t-small); color: var(--muted); }
+
+/* the form on --g-alt (the page's surface), 48px in; a field's error line keeps the field's column */
+.fc-form { align-self: start; padding: var(--s-7); border-radius: var(--r-lg); background: var(--surface); }
+.fc-form textarea { min-height: 112px; }
+.fc-form .t-small a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.fc-form .form__status:not(:empty) { font-weight: 500; }
+/* the honeypot: off screen, never display:none (a bot skips a hidden field) */
+.fc-hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 1023px) { .fc-form { margin-top: var(--s-7); } }
+@media (max-width: 639px) { .fc-form { margin-top: var(--s-6); padding: var(--s-5); } .fc-reach > div { grid-template-columns: 80px minmax(0, 1fr); } }
+
+/* ------------------------------------------------------------------ next: line-carries-colour, the steps as rows at the foot */
+.fc .fc-steps { margin: auto 0 0; }
+.fc .fc-steps .rows__name { display: flex; align-items: baseline; gap: var(--s-4); font: var(--display-weight) var(--t-h3)/1.2 var(--font-display); letter-spacing: var(--display-tracking); }
+.fc .fc-steps__n { flex: none; font: 500 var(--t-small)/1 var(--font-mono); letter-spacing: 0; color: var(--muted); }
+.fc .fc-steps .rows__value { font-weight: 500; }
+.fc .fc-next__link { align-self: flex-start; margin-top: var(--s-6); }
+@media (min-width: 1024px) {
+  .fc .fc-steps > li { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 2fr); column-gap: var(--gutter); align-items: baseline; padding-block: var(--s-5); }
+  .fc .fc-steps > li:first-child { padding-top: 0; }
+  .fc .fc-steps > li > p { grid-column: 2; grid-row: 1; }
+  .fc .fc-steps .rows__value { grid-column: 3; grid-row: 1; }
+}
+@media (max-width: 1023px) { .fc .fc-steps { margin-top: var(--s-6); } }
+
+/* a phone: the write section stays within one and a half screens, so the next section's heading never shows in its frame */
+@media (max-width: 639px) {
+  .fc .fc-write > * + * { margin-top: var(--s-4); }
+  .fc-reach { margin-top: var(--s-5); }
+  .fc-reach > div { padding: var(--s-3) 0; }
+  .fc-form { margin-top: var(--s-5); padding: var(--s-4); }
+  .fc-form .form { gap: var(--s-3); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fc-form .form > .field:has(#cName, #cEmail) { grid-column: 1 / -1; }
+  .fc-form textarea { min-height: 76px; }
+}

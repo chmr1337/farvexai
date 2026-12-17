@@ -1,8 +1,20 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Check, Copy, RotateCcw, ShieldAlert, Terminal } from 'lucide-react';
-import { useApp } from '../context/AppContext';
-import { Badge, Button, SectionHeader, SpotlightCard } from '../components/ui/Primitives';
-import { CtaBanner } from '../components/features/CtaBanner';
+import { useEffect, useRef, useState } from 'react';
+import '../styles/pages/checklist.css';
+import { useT } from '../context/AppContext';
+import { Page } from '../site/Shell';
+import { Closing } from '../site/Closing';
+import { Html } from '../site/Html';
+import { usePageMeta } from '../site/usePageMeta';
+import { checksWindow, reportChecks } from '../site/frags-b';
+
+/*
+  /pre-deployment-checklist. Hero collage (a run of the five checks, the release report over its corner);
+  #statement: the letters-assemble moment; then the five sandboxes, one screen each, two layouts in turn
+  (#authorization, #input-validation and #rate-limiting split: the controls left, the console right;
+  #reset-tokens and #cors stacked: the controls in a row over a wide console); #report: the status, the
+  pillar links and the Markdown and JSON export. The sandboxes' logic, the storage key
+  (farvex_predeploy_status), every check, line and export is the old page's, unchanged.
+*/
 
 const CHECKLIST_STORAGE_KEY = 'farvex_predeploy_status';
 
@@ -56,50 +68,46 @@ function randomToken(): string {
   );
 }
 
-function SandboxConsole({
-  barTitle,
-  endpoint,
-  lines,
-}: {
-  barTitle: string;
-  endpoint: string;
-  lines: ConsoleLine[];
-}) {
-  const toneColor: Record<NonNullable<ConsoleLine['tone']>, string> = {
-    normal: 'text-[#d7ebe1]',
-    ok: 'text-[#34d399]',
-    warn: 'text-[#fbbf24]',
-    bad: 'text-[#fb7185]',
-    accent: 'text-[#bef264]',
-    dim: 'text-[#8ba196]',
-  };
-
+/** a sandbox's console: the bar (what it shows, the endpoint) and the output, read out as it changes */
+function SandboxConsole({ barTitle, endpoint, lines, className = '' }: { barTitle: string; endpoint: string; lines: ConsoleLine[]; className?: string }) {
   return (
-    <div className="rounded-xl border border-[var(--border-medium)] bg-[#060a09] overflow-hidden">
-      <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/10 bg-[#0b120f] text-xs font-mono">
-        <span className="text-[#9cb3a8]">{barTitle}</span>
-        <span className="text-[#34d399]">{endpoint}</span>
+    <figure className={`sbx-console ${className}`.trim()}>
+      <div className="sbx-console__bar">
+        <span>{barTitle}</span>
+        <span className="sbx-console__ep">{endpoint}</span>
       </div>
-      <pre
-        aria-live="polite"
-        className="p-4 font-mono text-xs leading-relaxed overflow-x-auto min-h-[156px] max-h-[240px] whitespace-pre-wrap"
-      >
+      <pre className="sbx-console__out" aria-live="polite">
         {lines.map((line, i) => (
-          <div
-            key={`${i}-${line.text}`}
-            className={`${toneColor[line.tone || 'normal']} ${line.bold ? 'font-bold' : ''}`}
-          >
-            {line.text || '\u00A0'}
+          <div key={`${i}-${line.text}`} className={`tone-${line.tone || 'normal'}${line.bold ? ' is-bold' : ''}`}>
+            {line.text || ' '}
           </div>
         ))}
       </pre>
-    </div>
+    </figure>
+  );
+}
+
+/** the check's own tick: a real checkbox with its visible word */
+function Verified({ on, onToggle, label, className = '' }: { on: boolean; onToggle: () => void; label: string; className?: string }) {
+  return (
+    <label className={`sbx-verified${on ? ' is-on' : ''} ${className}`.trim()}>
+      <input type="checkbox" checked={on} onChange={onToggle} />
+      <span>{label}</span>
+    </label>
   );
 }
 
 export function ChecklistPage() {
-  const { lang } = useApp();
+  const { lang, t } = useT();
   const isNl = lang === 'nl';
+  usePageMeta(
+    t('Pre-deployment checklist: five security checks | Farvex AI', 'Checklist vóór livegang: vijf beveiligingscontroles | Farvex AI'),
+    t(
+      'Five security checks before a release goes live: authorization, reset-token expiry, input validation, CORS and rate limiting, each with a sandbox you can run.',
+      'Vijf beveiligingscontroles voordat een release live gaat: autorisatie, verlopen hersteltokens, invoervalidatie, CORS en snelheidslimieten, elk met een sandbox.'
+    ),
+    '/pre-deployment-checklist'
+  );
 
   const [checked, setChecked] = useState<boolean[]>(() => {
     try {
@@ -150,10 +158,6 @@ export function ChecklistPage() {
 
   // Export preview
   const [exportPreview, setExportPreview] = useState<{ format: 'markdown' | 'json'; content: string; msg: string } | null>(null);
-
-  useEffect(() => {
-    document.title = isNl ? 'Checklist voor Livegang | Farvex AI' : 'Pre-Deployment Security Checklist | Farvex AI';
-  }, [isNl]);
 
   useEffect(() => {
     try {
@@ -363,373 +367,355 @@ export function ChecklistPage() {
     setExportPreview({ format, content, msg });
   }
 
+  const verified = t('Verified', 'Geverifieerd');
+  const status =
+    verifiedCount === 5
+      ? isNl
+        ? '5 van 5 geverifieerd: klaar voor livegang'
+        : '5 of 5 verified: ready to deploy'
+      : verifiedCount > 0
+        ? isNl
+          ? `${verifiedCount} van 5 geverifieerd`
+          : `${verifiedCount} of 5 verified: in progress`
+        : isNl
+          ? '0 van 5 geverifieerd: niet gereed'
+          : '0 of 5 verified: not ready';
+
   return (
-    <>
-      <section className="relative overflow-hidden bg-obsidian-grid border-b border-[var(--border-subtle)] py-16 lg:py-20">
-        <div className="pointer-events-none absolute inset-0" style={{ background: 'var(--glow-emerald)' }} aria-hidden="true" />
-        <div className="relative max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 space-y-10">
-          <div className="max-w-3xl space-y-4">
-            <Badge tone="emerald" dot>
-              {isNl ? 'INTERACTIEVE SECURITY-SANDBOXES' : 'LIVE SECURITY VERIFICATION'}
-            </Badge>
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[var(--text-primary)] leading-[1.05]">
-              {isNl ? 'Vijf controles voordat u live gaat.' : 'Five verification gates before production.'}
-            </h1>
-            <p className="text-lg text-[var(--text-secondary)] leading-relaxed">
-              {isNl
-                ? 'Elke pijler bevat een live sandbox: test de kwetsbaarheid naast de oplossing. Vinkjes blijven lokaal in uw browser.'
-                : 'Each pillar includes a live interactive sandbox: contrast the exploit against the defense. Verification state stays strictly local in your browser.'}
+    <Page closing={<Closing />}>
+      {/* ---------------------------------------------------------------- hero: collage, a run of the five checks cut by its frame, the report over its corner */}
+      <section className="hero hero--collage" id="cl-hero" data-enter aria-labelledby="hero-h">
+        <div className="wrap">
+          <div className="hero-text grid hero__grid">
+            <div className="hero__text span-5">
+              <h1 id="hero-h">{t('Five checks before a release goes live', 'Vijf controles voordat u live gaat')}</h1>
+              <p className="hero__lead">
+                {t(
+                  'Authorization, reset tokens, input validation, CORS and rate limits, each with a sandbox to run. Your ticks stay in this browser.',
+                  'Autorisatie, hersteltokens, invoervalidatie, CORS en snelheidslimieten, elk met een sandbox. Uw vinkjes blijven in deze browser.'
+                )}
+              </p>
+              <div className="btn-row">
+                <a className="btn btn--primary" href="/book">
+                  {t('Book a briefing', 'Plan een briefing')}
+                </a>
+                <a className="btn btn--secondary" href="#authorization">
+                  {t('Start the first check', 'Start de eerste controle')}
+                </a>
+              </div>
+              <p className="hero__proof">{t('Export the result as Markdown or JSON.', 'Exporteer het resultaat als Markdown of JSON.')}</p>
+            </div>
+            <div
+              className="hero__art span-6 start-7"
+              role="img"
+              aria-label={t(
+                'A run of the five checks: eight tests passed, the rate-limit tests running, and the release report at four of five verified.',
+                'Een run van de vijf controles: acht tests geslaagd, de tests op snelheidslimieten bezig en het releaserapport op vier van vijf geverifieerd.'
+              )}
+            >
+              <Html className="ly-piece ly-piece--main" aria-hidden="true" html={checksWindow(t)} />
+              <Html className="ly-piece ly-piece--note" aria-hidden="true" data-ly-steps="700" html={reportChecks(t)} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------------- statement: the letters-assemble moment */}
+      <section className="section statement" id="statement" data-moment="letters-assemble" aria-labelledby="statement-h">
+        <div className="wrap">
+          <h2 id="statement-h" className="mo-la__type">
+            {t('Send the attack yourself', 'Verstuur zelf de aanval')}
+          </h2>
+          <p className="mo-la__sub">
+            {t(
+              'Each sandbox sends the request an attacker would send, then shows what the defence does with it.',
+              'Elke sandbox verstuurt het verzoek dat een aanvaller zou sturen en laat zien wat de verdediging ermee doet.'
+            )}
+          </p>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------------- 1. authorization: split, the controls left, the console right */}
+      <section className="section" id="authorization" aria-labelledby="authorization-h">
+        <div className="wrap">
+          <div className="grid fill sbx sbx--split">
+            <div className="span-5 split-col">
+              <h2 id="authorization-h">{t('Users can only access records they own', 'Gebruikers bereiken alleen eigen records')}</h2>
+              <p className="muted">
+                {t(
+                  'Check 1 of 5, authorization (IDOR). Pick a user and a record, then send the request with the ownership check on or off.',
+                  'Controle 1 van 5, autorisatie (IDOR). Kies een gebruiker en een record en verstuur het verzoek met de eigendomscontrole aan of uit.'
+                )}
+              </p>
+              <div className="sbx__controls">
+                <div className="field">
+                  <label htmlFor="simCaller">{t('Signed-in user', 'Ingelogde gebruiker')}</label>
+                  <select id="simCaller" value={callerUuid} onChange={(e) => setCallerUuid(e.target.value)}>
+                    <option value="usr_userA_9918">{t('User A', 'Gebruiker A')} (usr_userA_9918)</option>
+                    <option value="usr_userB_4402">{t('User B', 'Gebruiker B')} (usr_userB_4402)</option>
+                    <option value="usr_outsider_666">{t('Outsider', 'Buitenstaander')} (usr_outsider_666)</option>
+                  </select>
+                </div>
+                <div className="field">
+                  <label htmlFor="simTarget">{t('Record', 'Record')}</label>
+                  <select id="simTarget" value={targetRec} onChange={(e) => setTargetRec(e.target.value)}>
+                    <option value="ord_101_userA">{t('Order 101 (owner: User A)', 'Order 101 (eigenaar: gebruiker A)')}</option>
+                    <option value="ord_102_userB">{t('Order 102 (owner: User B)', 'Order 102 (eigenaar: gebruiker B)')}</option>
+                    <option value="inv_908_userB">{t('Invoice 908 (owner: User B)', 'Factuur 908 (eigenaar: gebruiker B)')}</option>
+                  </select>
+                </div>
+                <label className="sbx-check">
+                  <input type="checkbox" checked={enforceAuth} onChange={(e) => setEnforceAuth(e.target.checked)} />
+                  <span>{t('Enforce ownership check', 'Eigendomscontrole afdwingen')}</span>
+                </label>
+                <div className="btn-row">
+                  <button type="button" className="btn btn--secondary" onClick={runAuthSandbox}>
+                    {t('Send request', 'Verstuur verzoek')}
+                  </button>
+                </div>
+              </div>
+              <Verified className="split-col__end" on={checked[0]} onToggle={() => togglePillar(0)} label={verified} />
+            </div>
+            <SandboxConsole className="span-6 start-7" barTitle={t('Server response', 'Serverantwoord')} endpoint="GET /api/resources/:id" lines={authLines} />
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------------- 2. reset tokens: stacked, the steps in a row over a wide console */}
+      <section className="section" id="reset-tokens" aria-labelledby="reset-tokens-h">
+        <div className="wrap">
+          <div className="grid">
+            <h2 id="reset-tokens-h" className="span-5">
+              {t('Reset tokens expire and work once', 'Hersteltokens verlopen en werken eenmalig')}
+            </h2>
+            <p className="muted span-6 start-7">
+              {t(
+                'Check 2 of 5. Issue a token that lives 15 minutes, move the clock 20 minutes on, then try to redeem it twice.',
+                'Controle 2 van 5. Geef een token uit dat 15 minuten leeft, zet de klok 20 minuten vooruit en probeer het twee keer te verzilveren.'
+              )}
             </p>
           </div>
+          <div className="sbx__row">
+            <div className="btn-row">
+              <button type="button" className="btn btn--secondary" onClick={() => issueToken(false)}>
+                {t('1. Issue token', '1. Geef token uit')}
+              </button>
+              <button type="button" className="btn btn--secondary" onClick={advanceTokenClock}>
+                {t('2. Skip 20 minutes', '2. Sla 20 minuten over')}
+              </button>
+              <button type="button" className="btn btn--secondary" onClick={redeemToken}>
+                {t('3. Redeem token', '3. Verzilver token')}
+              </button>
+              <button type="button" className="btn btn--secondary" onClick={() => issueToken(true)}>
+                {t('4. Reissue token', '4. Geef nieuw token uit')}
+              </button>
+            </div>
+            <Verified on={checked[1]} onToggle={() => togglePillar(1)} label={verified} />
+          </div>
+          <SandboxConsole className="fill" barTitle={t('Token store', 'Tokenopslag')} endpoint="POST /auth/reset" lines={tokenLines} />
+        </div>
+      </section>
 
-          {/* Release Readiness Scorecard */}
-          <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 sm:p-8 shadow-[var(--shadow-card)] space-y-6">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div>
-                <h2 className="font-display text-2xl font-bold text-[var(--text-primary)]">
-                  {isNl ? 'Status van deze release' : 'Release readiness status'}
-                </h2>
-                <p className="text-sm text-[var(--text-muted)]">
-                  {isNl ? 'Opgeslagen onder farvex_predeploy_status' : 'Persisted locally under farvex_predeploy_status'}
-                </p>
+      {/* ---------------------------------------------------------------- 3. input validation: split */}
+      <section className="section" id="input-validation" aria-labelledby="input-validation-h">
+        <div className="wrap">
+          <div className="grid fill sbx sbx--split">
+            <div className="span-5 split-col">
+              <h2 id="input-validation-h">{t('Treat every client payload as untrusted', 'Behandel elke client-invoer als vijandig')}</h2>
+              <p className="muted">
+                {t(
+                  'Check 3 of 5. Edit the payload and run it: the query binds it as a parameter and the page escapes it as text.',
+                  'Controle 3 van 5. Pas de invoer aan en draai hem: de query bindt hem als parameter en de pagina toont hem als tekst.'
+                )}
+              </p>
+              <div className="sbx__controls">
+                <div className="field">
+                  <label htmlFor="simPayload">{t('Test payload', 'Testinvoer')}</label>
+                  <input id="simPayload" type="text" value={rawPayload} onChange={(e) => setRawPayload(e.target.value)} spellCheck={false} autoComplete="off" />
+                </div>
+                <div className="btn-row">
+                  <button type="button" className="btn btn--secondary" onClick={runSanitizeSandbox}>
+                    {t('Run the checks', 'Draai de controles')}
+                  </button>
+                </div>
               </div>
-              <Badge tone={verifiedCount === 5 ? 'emerald' : verifiedCount > 0 ? 'warn' : 'bad'}>
-                {verifiedCount === 5
-                  ? isNl
-                    ? '5 van 5 geverifieerd: klaar voor livegang'
-                    : '5 of 5 verified: ready to deploy'
-                  : verifiedCount > 0
-                  ? isNl
-                    ? `${verifiedCount} van 5 geverifieerd`
-                    : `${verifiedCount} of 5 verified: in progress`
-                  : isNl
-                  ? '0 van 5 geverifieerd: niet gereed'
-                  : '0 of 5 verified: not ready'}
-              </Badge>
+              <Verified className="split-col__end" on={checked[2]} onToggle={() => togglePillar(2)} label={verified} />
             </div>
+            <SandboxConsole className="span-6 start-7" barTitle={t('Sanitization output', 'Validatieresultaat')} endpoint="POST /api/login" lines={sanitizeLines} />
+          </div>
+        </div>
+      </section>
 
-            <div
-              role="progressbar"
-              aria-valuemin={0}
-              aria-valuemax={5}
-              aria-valuenow={verifiedCount}
-              className="h-3 w-full rounded-full bg-[var(--bg-void)] border border-[var(--border-subtle)] overflow-hidden"
-            >
-              <div
-                className="h-full bg-gradient-to-r from-[var(--emerald)] to-[var(--lime)] transition-all duration-300"
-                style={{ width: `${pct}%` }}
-              />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-              {PILLAR_KEYS.map((pk, idx) => (
-                <a
-                  key={pk.id}
-                  href={`#${pk.id}`}
-                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-xs font-mono transition-colors ${
-                    checked[idx]
-                      ? 'bg-[var(--emerald-wash)] border-[var(--border-strong)] text-[var(--emerald-text)]'
-                      : 'bg-[var(--bg-void)] border-[var(--border-subtle)] text-[var(--text-muted)] hover:border-[var(--border-medium)]'
-                  }`}
-                >
-                  <span>0{idx + 1} · {isNl ? pk.nl : pk.en}</span>
-                  <span>{checked[idx] ? 'OK' : '—'}</span>
-                </a>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[var(--border-subtle)]">
-              <div className="flex flex-wrap gap-6 text-sm font-mono">
-                <span>
-                  <strong className="text-[var(--emerald-text)] tnum">{verifiedCount}/5</strong>{' '}
-                  <span className="text-[var(--text-muted)]">{isNl ? 'afgetekend' : 'verified'}</span>
-                </span>
-                <span>
-                  <strong className="text-[var(--lime-text)] tnum">{pct}%</strong>{' '}
-                  <span className="text-[var(--text-muted)]">{isNl ? 'gereedheid' : 'readiness'}</span>
-                </span>
-                <span>
-                  <strong className="text-[var(--text-primary)] tnum">{5 - verifiedCount}</strong>{' '}
-                  <span className="text-[var(--text-muted)]">{isNl ? 'open' : 'remaining'}</span>
-                </span>
+      {/* ---------------------------------------------------------------- 4. cors: stacked */}
+      <section className="section" id="cors" aria-labelledby="cors-h">
+        <div className="wrap">
+          <div className="grid">
+            <h2 id="cors-h" className="span-5">
+              {t('Lock API responses to trusted origins', 'API-antwoorden alleen voor vertrouwde domeinen')}
+            </h2>
+            <p className="muted span-6 start-7">
+              {t(
+                'Check 4 of 5, the CORS allow-list. Pick an origin and send the preflight: only the production origins get credentials.',
+                'Controle 4 van 5, de CORS-allowlist. Kies een origin en verstuur de preflight: alleen de productiedomeinen krijgen credentials.'
+              )}
+            </p>
+          </div>
+          <div className="sbx__row">
+            <div className="sbx__inline">
+              <div className="field">
+                <label htmlFor="simCors">{t('Request origin', 'Origin van het verzoek')}</label>
+                <select id="simCors" value={corsOrigin} onChange={(e) => setCorsOrigin(e.target.value)}>
+                  <option value="https://farvex.ai">https://farvex.ai ({t('production', 'productie')})</option>
+                  <option value="https://www.farvex.ai">https://www.farvex.ai ({t('subdomain', 'subdomein')})</option>
+                  <option value="http://localhost:3000">http://localhost:3000 ({t('dev machine', 'ontwikkelmachine')})</option>
+                  <option value="https://phishing-clone.example">https://phishing-clone.example ({t('untrusted', 'onbetrouwbaar')})</option>
+                  <option value="*">* ({t('wildcard', 'wildcard')})</option>
+                </select>
               </div>
+              <button type="button" className="btn btn--secondary" onClick={runCorsSandbox}>
+                {t('Test the CORS preflight', 'Test de CORS-preflight')}
+              </button>
+            </div>
+            <Verified on={checked[3]} onToggle={() => togglePillar(3)} label={verified} />
+          </div>
+          <SandboxConsole className="fill" barTitle={t('Preflight result', 'Preflight-resultaat')} endpoint="OPTIONS /api/" lines={corsLines} />
+        </div>
+      </section>
 
-              <div className="flex flex-wrap gap-2">
-                <Button
-                  size="sm"
-                  variant="secondary"
+      {/* ---------------------------------------------------------------- 5. rate limiting: split */}
+      <section className="section" id="rate-limiting" aria-labelledby="rate-limiting-h">
+        <div className="wrap">
+          <div className="grid fill sbx sbx--split">
+            <div className="span-5 split-col">
+              <h2 id="rate-limiting-h">{t('Enforce a rate ceiling on every route', 'Begrens elke route met een plafond')}</h2>
+              <p className="muted">
+                {t(
+                  'Check 5 of 5. Send more than five requests inside eight seconds and watch the gateway answer 429.',
+                  'Controle 5 van 5. Verstuur meer dan vijf verzoeken binnen acht seconden en zie de gateway 429 antwoorden.'
+                )}
+              </p>
+              <div className="sbx__controls">
+                <div className="sbx-meter">
+                  <p className="t-label">
+                    {isNl
+                      ? `Venster: ${Math.min(rateUsed, RATE_MAX)} van ${RATE_MAX} gebruikt`
+                      : `Window: ${Math.min(rateUsed, RATE_MAX)} of ${RATE_MAX} requests used`}
+                  </p>
+                  <span className="sbx-meter__bar" aria-hidden="true">
+                    <i style={{ width: `${(Math.min(rateUsed, RATE_MAX) / RATE_MAX) * 100}%` }} />
+                  </span>
+                </div>
+                <div className="btn-row">
+                  <button type="button" className="btn btn--secondary" onClick={sendBurstRequest}>
+                    {t('Send request', 'Verstuur verzoek')}
+                  </button>
+                  <button type="button" className="btn btn--secondary" onClick={resetRateBucket}>
+                    {t('Clear the bucket', 'Leeg het venster')}
+                  </button>
+                </div>
+              </div>
+              <Verified className="split-col__end" on={checked[4]} onToggle={() => togglePillar(4)} label={verified} />
+            </div>
+            <SandboxConsole className="span-6 start-7" barTitle={t('Gateway log', 'Gateway-log')} endpoint="5 req / 8s" lines={rateLines} />
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------------- report: the status, the pillar links and the export */}
+      <section className="section" id="report" aria-labelledby="report-h">
+        <div className="wrap">
+          <div className="grid">
+            <h2 id="report-h" className="span-5">
+              {t('Export the release report', 'Exporteer het releaserapport')}
+            </h2>
+            <p className="muted span-6 start-7">
+              {t(
+                'Copy it as Markdown for a pull request or as JSON for a CI deployment gate. Saved in this browser under farvex_predeploy_status.',
+                'Kopieer het als Markdown voor een pull request of als JSON voor een pipeline-stap. Opgeslagen in deze browser onder farvex_predeploy_status.'
+              )}
+            </p>
+          </div>
+          <div className="grid fill report__grid">
+            <div className="span-5 report__status">
+              <p className={`report__badge${verifiedCount === 5 ? ' is-ready' : verifiedCount > 0 ? ' is-part' : ''}`}>{status}</p>
+              <div className="report__bar" role="progressbar" aria-valuemin={0} aria-valuemax={5} aria-valuenow={verifiedCount} aria-label={t('Checks verified', 'Geverifieerde controles')}>
+                <i style={{ width: `${pct}%` }} />
+              </div>
+              <ol className="report__pillars">
+                {PILLAR_KEYS.map((pk, idx) => (
+                  <li key={pk.id}>
+                    <a href={`#${pk.id}`} className={checked[idx] ? 'is-ok' : undefined}>
+                      <span>
+                        0{idx + 1} · {isNl ? pk.nl : pk.en}
+                      </span>
+                      <span>{checked[idx] ? 'OK' : t('Open', 'Open')}</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+              <p className="report__counts">
+                <span>
+                  <b>{verifiedCount}/5</b> {isNl ? 'afgetekend' : 'verified'}
+                </span>
+                <span>
+                  <b>{pct}%</b> {isNl ? 'gereedheid' : 'readiness'}
+                </span>
+                <span>
+                  <b>{5 - verifiedCount}</b> {isNl ? 'open' : 'remaining'}
+                </span>
+              </p>
+              <div className="btn-row">
+                <button
+                  type="button"
+                  className="btn btn--secondary btn--sm"
                   onClick={() => {
                     setChecked([true, true, true, true, true]);
                     setStatusNote(isNl ? 'Alle vijf controles gemarkeerd.' : 'All five checks marked verified.');
                   }}
                 >
-                  <Check className="w-3.5 h-3.5" />
-                  {isNl ? 'Alles afvinken' : 'Verify all 5'}
-                </Button>
-                <Button
-                  size="sm"
-                  variant="ghost"
+                  {t('Mark all five verified', 'Vink alle vijf af')}
+                </button>
+                <button
+                  type="button"
+                  className="btn btn--secondary btn--sm"
                   onClick={() => {
                     setChecked([false, false, false, false, false]);
                     setStatusNote(isNl ? 'Checklist gewist.' : 'Checklist cleared.');
                   }}
                 >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  {isNl ? 'Wissen' : 'Reset'}
-                </Button>
+                  {t('Clear all checks', 'Wis alle vinkjes')}
+                </button>
               </div>
+              <p className="report__note" aria-live="polite">
+                {statusNote}
+              </p>
             </div>
-            {statusNote && <p className="text-xs font-mono text-[var(--emerald-text)]">{statusNote}</p>}
-          </div>
-        </div>
-      </section>
-
-      {/* The 5 Pillar Sandboxes */}
-      <section className="py-12">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 space-y-12">
-          {/* Pillar 1 */}
-          <SpotlightCard featured={checked[0]}>
-            <article id="authorization" className="p-6 sm:p-8 space-y-6 scroll-mt-24">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <Badge tone={checked[0] ? 'lime' : 'neutral'}>01 · AUTHORIZATION / IDOR</Badge>
-                  <h2 className="mt-2 font-display text-2xl font-bold text-[var(--text-primary)]">
-                    {isNl ? 'Gebruikers bereiken alleen eigen records' : 'Users can only access records they own'}
-                  </h2>
-                </div>
-                <label className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border border-[var(--border-medium)] bg-[var(--bg-void)] cursor-pointer select-none">
-                  <input type="checkbox" checked={checked[0]} onChange={() => togglePillar(0)} className="w-4 h-4 accent-[var(--emerald)]" />
-                  <span className="text-sm font-semibold">{isNl ? 'Geverifieerd' : 'Verified'}</span>
-                </label>
+            <div className="span-6 start-7 report__export">
+              <div className="btn-row">
+                <button type="button" className="btn btn--secondary" onClick={() => handleExport('markdown')}>
+                  {t('Copy the Markdown report', 'Kopieer het Markdown-rapport')}
+                </button>
+                <button type="button" className="btn btn--secondary" onClick={() => handleExport('json')}>
+                  {t('Copy the JSON payload', 'Kopieer de JSON-payload')}
+                </button>
               </div>
-
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <div className="lg:col-span-5 space-y-4">
-                  <div className="space-y-1.5">
-                    <label htmlFor="simCaller" className="text-xs font-semibold">{isNl ? 'Ingelogde gebruiker' : 'Signed-in caller'}</label>
-                    <select id="simCaller" value={callerUuid} onChange={(e) => setCallerUuid(e.target.value)} className="w-full h-11 px-3 rounded-xl border border-[var(--border-medium)] bg-[var(--bg-void)] text-sm">
-                      <option value="usr_userA_9918">User A (usr_userA_9918)</option>
-                      <option value="usr_userB_4402">User B (usr_userB_4402)</option>
-                      <option value="usr_outsider_666">Outsider (usr_outsider_666)</option>
-                    </select>
-                  </div>
-                  <div className="space-y-1.5">
-                    <label htmlFor="simTarget" className="text-xs font-semibold">{isNl ? 'Opgevraagd record' : 'Target resource'}</label>
-                    <select id="simTarget" value={targetRec} onChange={(e) => setTargetRec(e.target.value)} className="w-full h-11 px-3 rounded-xl border border-[var(--border-medium)] bg-[var(--bg-void)] text-sm">
-                      <option value="ord_101_userA">Order 101 (Owner: User A)</option>
-                      <option value="ord_102_userB">Order 102 (Owner: User B)</option>
-                      <option value="inv_908_userB">Invoice 908 (Owner: User B)</option>
-                    </select>
-                  </div>
-                  <label className="flex items-center gap-2 text-sm cursor-pointer">
-                    <input type="checkbox" checked={enforceAuth} onChange={(e) => setEnforceAuth(e.target.checked)} className="w-4 h-4 accent-[var(--emerald)]" />
-                    <span>{isNl ? 'Eigendomscontrole afdwingen' : 'Enforce ownership check'}</span>
-                  </label>
-                  <Button size="sm" variant="primary" onClick={runAuthSandbox}>
-                    {isNl ? 'Verstuur verzoek' : 'Send request'}
-                  </Button>
+              <div className="sbx-console report__preview">
+                <div className="sbx-console__bar">
+                  <span>{exportPreview ? exportPreview.msg : t('Report preview', 'Voorbeeld van het rapport')}</span>
+                  <span className="sbx-console__ep">{exportPreview ? (exportPreview.format === 'markdown' ? 'Markdown' : 'JSON') : 'CI / PR'}</span>
                 </div>
-                <div className="lg:col-span-7">
-                  <SandboxConsole barTitle={isNl ? 'Serverantwoord' : 'Server Response'} endpoint="GET /api/resources/:id" lines={authLines} />
-                </div>
-              </div>
-            </article>
-          </SpotlightCard>
-
-          {/* Pillar 2 */}
-          <SpotlightCard featured={checked[1]}>
-            <article id="reset-tokens" className="p-6 sm:p-8 space-y-6 scroll-mt-24">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <Badge tone={checked[1] ? 'lime' : 'neutral'}>02 · RESET TOKENS</Badge>
-                  <h2 className="mt-2 font-display text-2xl font-bold text-[var(--text-primary)]">
-                    {isNl ? 'Herstellinks verlopen en werken eenmalig' : 'Reset tokens expire and work once'}
-                  </h2>
-                </div>
-                <label className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border border-[var(--border-medium)] bg-[var(--bg-void)] cursor-pointer select-none">
-                  <input type="checkbox" checked={checked[1]} onChange={() => togglePillar(1)} className="w-4 h-4 accent-[var(--emerald)]" />
-                  <span className="text-sm font-semibold">{isNl ? 'Geverifieerd' : 'Verified'}</span>
-                </label>
-              </div>
-
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <div className="lg:col-span-5 flex flex-wrap gap-2.5">
-                  <Button size="sm" variant="primary" onClick={() => issueToken(false)}>
-                    {isNl ? '1. Geef token uit' : '1. Issue token'}
-                  </Button>
-                  <Button size="sm" variant="secondary" onClick={advanceTokenClock}>
-                    {isNl ? '2. +20 min overslaan' : '2. Advance +20m'}
-                  </Button>
-                  <Button size="sm" variant="outline" onClick={redeemToken}>
-                    {isNl ? '3. Verzilver token' : '3. Redeem token'}
-                  </Button>
-                  <Button size="sm" variant="ghost" onClick={() => issueToken(true)}>
-                    {isNl ? '4. Nieuw token (roteer)' : '4. Reissue token'}
-                  </Button>
-                </div>
-                <div className="lg:col-span-7">
-                  <SandboxConsole barTitle={isNl ? 'Tokenopslag' : 'Token Store'} endpoint="POST /auth/reset" lines={tokenLines} />
-                </div>
-              </div>
-            </article>
-          </SpotlightCard>
-
-          {/* Pillar 3 */}
-          <SpotlightCard featured={checked[2]}>
-            <article id="input-validation" className="p-6 sm:p-8 space-y-6 scroll-mt-24">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <Badge tone={checked[2] ? 'lime' : 'neutral'}>03 · INPUT VALIDATION</Badge>
-                  <h2 className="mt-2 font-display text-2xl font-bold text-[var(--text-primary)]">
-                    {isNl ? 'Behandel elke client-invoer als vijandig' : 'Treat all client payloads as untrusted'}
-                  </h2>
-                </div>
-                <label className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border border-[var(--border-medium)] bg-[var(--bg-void)] cursor-pointer select-none">
-                  <input type="checkbox" checked={checked[2]} onChange={() => togglePillar(2)} className="w-4 h-4 accent-[var(--emerald)]" />
-                  <span className="text-sm font-semibold">{isNl ? 'Geverifieerd' : 'Verified'}</span>
-                </label>
-              </div>
-
-              <div className="space-y-4">
-                <div className="flex flex-col sm:flex-row gap-3">
-                  <input
-                    type="text"
-                    value={rawPayload}
-                    onChange={(e) => setRawPayload(e.target.value)}
-                    aria-label="Test payload"
-                    className="flex-1 h-11 px-3.5 rounded-xl border border-[var(--border-medium)] bg-[var(--bg-void)] font-mono text-xs text-[var(--text-primary)]"
-                  />
-                  <Button size="md" variant="primary" onClick={runSanitizeSandbox}>
-                    {isNl ? 'Test validatie' : 'Run checks'}
-                  </Button>
-                </div>
-                <SandboxConsole barTitle={isNl ? 'Validatieresultaat' : 'Sanitization Output'} endpoint="POST /api/login" lines={sanitizeLines} />
-              </div>
-            </article>
-          </SpotlightCard>
-
-          {/* Pillar 4 */}
-          <SpotlightCard featured={checked[3]}>
-            <article id="cors" className="p-6 sm:p-8 space-y-6 scroll-mt-24">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <Badge tone={checked[3] ? 'lime' : 'neutral'}>04 · CORS ALLOW-LIST</Badge>
-                  <h2 className="mt-2 font-display text-2xl font-bold text-[var(--text-primary)]">
-                    {isNl ? 'API accepteert alleen eigen domeinen' : 'Lock API responses to trusted origins only'}
-                  </h2>
-                </div>
-                <label className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border border-[var(--border-medium)] bg-[var(--bg-void)] cursor-pointer select-none">
-                  <input type="checkbox" checked={checked[3]} onChange={() => togglePillar(3)} className="w-4 h-4 accent-[var(--emerald)]" />
-                  <span className="text-sm font-semibold">{isNl ? 'Geverifieerd' : 'Verified'}</span>
-                </label>
-              </div>
-
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <div className="lg:col-span-5 space-y-4">
-                  <div className="space-y-1.5">
-                    <label htmlFor="simCors" className="text-xs font-semibold">Origin Header</label>
-                    <select id="simCors" value={corsOrigin} onChange={(e) => setCorsOrigin(e.target.value)} className="w-full h-11 px-3 rounded-xl border border-[var(--border-medium)] bg-[var(--bg-void)] text-sm">
-                      <option value="https://farvex.ai">https://farvex.ai (production)</option>
-                      <option value="https://www.farvex.ai">https://www.farvex.ai (subdomain)</option>
-                      <option value="http://localhost:3000">http://localhost:3000 (dev machine)</option>
-                      <option value="https://phishing-clone.example">https://phishing-clone.example (untrusted)</option>
-                      <option value="*">* (wildcard)</option>
-                    </select>
-                  </div>
-                  <Button size="sm" variant="primary" onClick={runCorsSandbox}>
-                    {isNl ? 'Controleer preflight' : 'Test CORS preflight'}
-                  </Button>
-                </div>
-                <div className="lg:col-span-7">
-                  <SandboxConsole barTitle={isNl ? 'Preflight-resultaat' : 'Preflight Result'} endpoint="OPTIONS /api/" lines={corsLines} />
-                </div>
-              </div>
-            </article>
-          </SpotlightCard>
-
-          {/* Pillar 5 */}
-          <SpotlightCard featured={checked[4]}>
-            <article id="rate-limiting" className="p-6 sm:p-8 space-y-6 scroll-mt-24">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <Badge tone={checked[4] ? 'lime' : 'neutral'}>05 · RATE LIMITING</Badge>
-                  <h2 className="mt-2 font-display text-2xl font-bold text-[var(--text-primary)]">
-                    {isNl ? 'Begrens gevoelige routes met 429 ceilings' : 'Enforce per-route rate ceilings'}
-                  </h2>
-                </div>
-                <label className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border border-[var(--border-medium)] bg-[var(--bg-void)] cursor-pointer select-none">
-                  <input type="checkbox" checked={checked[4]} onChange={() => togglePillar(4)} className="w-4 h-4 accent-[var(--emerald)]" />
-                  <span className="text-sm font-semibold">{isNl ? 'Geverifieerd' : 'Verified'}</span>
-                </label>
-              </div>
-
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <div className="lg:col-span-5 space-y-4">
-                  <div className="p-4 rounded-xl bg-[var(--bg-void)] border border-[var(--border-subtle)] font-mono text-sm tnum">
-                    {isNl ? `Venster: ${Math.min(rateUsed, RATE_MAX)} van ${RATE_MAX} gebruikt` : `Window: ${Math.min(rateUsed, RATE_MAX)} of ${RATE_MAX} requests used`}
-                  </div>
-                  <div className="flex flex-wrap gap-2.5">
-                    <Button size="sm" variant="primary" onClick={sendBurstRequest}>
-                      {isNl ? 'Verstuur verzoek' : 'Send request'}
-                    </Button>
-                    <Button size="sm" variant="ghost" onClick={resetRateBucket}>
-                      {isNl ? 'Leeg venster' : 'Clear bucket'}
-                    </Button>
-                  </div>
-                </div>
-                <div className="lg:col-span-7">
-                  <SandboxConsole barTitle={isNl ? 'Gateway-log' : 'Gateway Log'} endpoint="5 req / 8s" lines={rateLines} />
-                </div>
-              </div>
-            </article>
-          </SpotlightCard>
-
-          {/* Export Sign-off */}
-          <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface-2)] p-6 sm:p-8 space-y-6">
-            <SectionHeader
-              tag="CI / PR REPORT"
-              title={isNl ? 'Exporteer checklistresultaat' : 'Export verification report'}
-              lead={
-                isNl
-                  ? 'Kopieer direct als Markdown voor een pull request of als JSON voor een pipeline-stap.'
-                  : 'Copy directly as Markdown for pull requests or structured JSON for CI deployment gates.'
-              }
-              className="mb-0"
-            />
-            <div className="flex flex-wrap gap-3">
-              <Button size="md" variant="primary" onClick={() => handleExport('markdown')}>
-                <Copy className="w-4 h-4" />
-                {isNl ? 'Kopieer Markdown' : 'Copy Markdown report'}
-              </Button>
-              <Button size="md" variant="outline" onClick={() => handleExport('json')}>
-                <Terminal className="w-4 h-4" />
-                {isNl ? 'Kopieer JSON' : 'Copy JSON payload'}
-              </Button>
-            </div>
-            {exportPreview && (
-              <div className="space-y-2">
-                <p className="text-xs font-mono text-[var(--emerald-text)]">{exportPreview.msg}</p>
-                <pre className="p-4 rounded-xl bg-[#060a09] text-[#d7ebe1] border border-white/10 font-mono text-xs overflow-x-auto">
-                  {exportPreview.content}
+                <pre className="sbx-console__out" aria-live="polite">
+                  {exportPreview ? (
+                    exportPreview.content
+                  ) : (
+                    <span className="tone-dim">{t('Copy a report and it appears here as well.', 'Kopieer een rapport en het verschijnt ook hier.')}</span>
+                  )}
                 </pre>
               </div>
-            )}
+            </div>
           </div>
         </div>
       </section>
-
-      <CtaBanner
-        title={isNl ? 'Wilt u dat wij uw stack tegen deze vijf gates testen?' : 'Want Farvex engineers to audit your stack?'}
-        lead={
-          isNl
-            ? 'We doorlopen deze vijf controles en volledige API-beveiliging tijdens een technische sessie.'
-            : 'We audit these five controls plus full API boundary safety in one 45-minute technical walkthrough.'
-        }
-        primaryLabel={isNl ? 'Plan Briefing' : 'Request Briefing'}
-        primaryTo="/book"
-        secondaryLabel={isNl ? 'Lees Beveiliging' : 'Security Posture'}
-        secondaryTo="/security"
-      />
-    </>
+    </Page>
   );
 }

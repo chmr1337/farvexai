@@ -1,0 +1,125 @@
+/*
+  /pre-deployment-checklist: page CSS. The hero collage's pieces, the five sandboxes (controls, console,
+  the verified tick) and the release report. Tokens, type, fields and buttons come from the kit and
+  site.css; this file only lays out what the kit leaves to the page.
+*/
+
+/* ------------------------------------------------------------------ hero collage: the run window and the report card on the lit ground */
+#cl-hero .hero__art {
+  background-image: radial-gradient(70% 80% at 14% 0%, color-mix(in oklab, var(--ground-surface) 90%, white), transparent 70%);
+}
+#cl-hero .hero__art > .ly-piece {
+  --fx-bg: var(--bg); --fx-surface: var(--surface); --fx-ink: var(--ink); --fx-muted: var(--muted);
+  --fx-accent: var(--accent); --fx-accent-ink: var(--accent-ink);
+  --ui-font: var(--font-text); --ui-mono: var(--font-mono); --ui-radius: 12px;
+}
+#cl-hero .ly-piece--main > .ui-win { width: 100%; }
+#cl-hero .ly-piece--main .ui-win__bar { padding-right: var(--ly-cut-room); }
+#cl-hero .ly-piece--note { left: 32px; bottom: 32px; width: 300px; z-index: 2; }
+@media (max-width: 639px) { #cl-hero .ly-piece--note { left: 16px; bottom: 16px; width: 260px; } }
+
+/* ------------------------------------------------------------------ the console: a dark terminal, the one inverse surface in each sandbox */
+.sbx-console {
+  --con-bg: var(--p-inv-bg, #0a0a0a); --con-ink: var(--p-inv-ink, #fff); --con-muted: var(--p-inv-muted, #979797);
+  display: flex; flex-direction: column; min-width: 0; min-height: 320px; margin: 0;
+  background: var(--con-bg); color: var(--con-ink);
+  border-radius: var(--r-lg); overflow: hidden;
+}
+.sbx-console.fill { margin-top: var(--s-6); min-height: 280px; }
+.sbx-console__bar {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-4);
+  min-height: 48px; padding: 0 var(--s-5);
+  border-bottom: 1px solid color-mix(in oklab, var(--con-ink) 12%, transparent);
+  font-size: var(--t-small); font-weight: 500;
+}
+.sbx-console__ep { font-family: var(--font-mono); font-size: var(--t-label); font-weight: 400; color: var(--con-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sbx-console__out {
+  flex: 1 1 auto; margin: 0; padding: var(--s-5);
+  font: 400 13px/1.7 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere;
+  color: var(--con-ink); max-height: 440px; overflow: auto;
+}
+.sbx-console__out .is-bold { font-weight: 500; }
+.sbx-console__out .tone-dim { color: var(--con-muted); }
+.sbx-console__out .tone-ok { color: #6ee7a8; }
+.sbx-console__out .tone-warn { color: #fcd34d; }
+.sbx-console__out .tone-bad { color: #fca5a5; }
+.sbx-console__out .tone-accent { color: var(--accent); }
+
+/* ------------------------------------------------------------------ a sandbox's controls */
+.sbx__controls { display: grid; gap: var(--s-5); max-width: 440px; }
+.sbx__controls .btn-row { margin: 0; }
+.sbx__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-5); margin-top: var(--s-7); }
+.sbx__row .btn-row { margin: 0; }
+.sbx__inline { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s-4); }
+.sbx__inline .field { min-width: 320px; }
+.sbx--split .split-col h2 { margin: 0; }
+@media (max-width: 1023px) {
+  .sbx--split { display: flex; flex-direction: column; gap: var(--s-6); }
+  .sbx__row { margin-top: var(--s-6); }
+}
+@media (max-width: 639px) { .sbx__inline .field { min-width: 0; width: 100%; } }
+
+/* the ownership switch: a plain checkbox with its words */
+.sbx-check { display: inline-flex; align-items: center; gap: var(--s-3); font-size: var(--t-small); font-weight: 500; cursor: pointer; }
+.sbx-check input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
+
+/* the verified tick: a pill that fills with the accent when the check is signed off */
+.sbx-verified {
+  display: inline-flex; align-items: center; gap: var(--s-3); align-self: flex-start;
+  height: 44px; padding: 0 var(--s-5) 0 var(--s-4); border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--line-strong); font-weight: 500; cursor: pointer;
+  transition: background-color .2s var(--ease, ease), box-shadow .2s var(--ease, ease);
+}
+.sbx-verified input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
+.sbx-verified.is-on { background: color-mix(in oklab, var(--accent) 22%, var(--bg)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 60%, transparent); }
+.sbx-verified:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* the rate window meter */
+.sbx-meter { display: grid; gap: var(--s-3); }
+.sbx-meter .t-label { margin: 0; color: var(--muted); }
+.sbx-meter__bar, .report__bar { display: block; height: 8px; border-radius: 999px; background: var(--surface); overflow: hidden; }
+.sbx-meter__bar > i, .report__bar > i { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width .3s var(--ease, ease); }
+
+/* ------------------------------------------------------------------ report: the status on the left, the export console on the right */
+#report .report__grid { margin-top: var(--s-7); row-gap: var(--s-6); }
+#report .report__status { display: grid; align-content: start; gap: var(--s-5); }
+#report .report__badge {
+  justify-self: start; display: inline-flex; align-items: center; gap: var(--s-2); margin: 0;
+  height: 32px; padding: 0 var(--s-4); border-radius: 999px; font-size: var(--t-small); font-weight: 500;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+#report .report__badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+#report .report__badge.is-part::before { background: color-mix(in oklab, var(--accent) 60%, var(--muted)); }
+#report .report__badge.is-ready { background: color-mix(in oklab, var(--accent) 18%, var(--bg)); }
+#report .report__badge.is-ready::before { background: var(--accent); }
+#report .report__pillars { list-style: none; margin: 0; padding: 0; display: grid; }
+#report .report__pillars a {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-4);
+  min-height: 52px; border-bottom: 1px solid var(--line); color: var(--muted); text-decoration: none;
+}
+#report .report__pillars li:first-child a { border-top: 1px solid var(--line); }
+#report .report__pillars a:hover { color: var(--ink); }
+#report .report__pillars a.is-ok { color: var(--ink); }
+#report .report__pillars a.is-ok > span:last-child { font-weight: 500; color: var(--ink); }
+#report .report__counts { display: flex; flex-wrap: wrap; gap: var(--s-6); margin: 0; color: var(--muted); font-size: var(--t-small); }
+#report .report__counts b { display: block; font: var(--display-weight) var(--t-stat)/1.1 var(--font-display); letter-spacing: var(--display-tracking); color: var(--ink); }
+#report .report__status .btn-row { margin: 0; }
+#report .report__note { min-height: 1.5em; margin: 0; color: var(--muted); font-size: var(--t-small); }
+#report .report__export { display: flex; flex-direction: column; gap: var(--s-5); }
+#report .report__export .btn-row { margin: 0; }
+#report .report__preview { flex: 1 1 auto; min-height: 360px; }
+
+/* under 1280px each sandbox's .fill block still takes what the screen leaves but never shrinks below its
+   own content, so the section grows with its console instead of the console running into the next section
+   or the footer */
+@media (max-width: 1279px) {
+  :is(#authorization, #reset-tokens, #input-validation, #cors, #rate-limiting, #report) > .wrap > .fill { flex: 1 0 auto; }
+}
+@media (max-width: 1023px) {
+  :is(#reset-tokens, #cors) > .wrap > .sbx-console.fill { min-height: 240px; }
+}
+/* a phone: the report takes two whole screens, its grid growing into what the console leaves */
+@media (max-width: 639px) {
+  #report { --hm: 2; }
+  #report > .wrap > .fill { flex: 1 0 auto; }
+}

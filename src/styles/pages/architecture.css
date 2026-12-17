@@ -1,0 +1,70 @@
+/*
+  /architecture page CSS: only what sits inside a visual, plus the layer stack. Every selector is scoped
+  under one of the page's own section ids (#arc-hero, #layers, #guardrails, #hosting).
+*/
+
+/* ------------------------------------------------------------------ hero centred: the client's mark inline, the window on the lit ground */
+#arc-hero h1 .arc-mark { display: inline-block; width: .8em; height: .8em; vertical-align: -.08em; margin-inline: .02em .04em; }
+#arc-hero h1 .arc-mark > svg { display: block; width: 100%; height: 100%; }
+#arc-hero .hero__window {
+  background-image: radial-gradient(60% 90% at 50% 0%, color-mix(in oklab, var(--ground-surface) 90%, white), transparent 72%);
+}
+/* the frame hands its lit ground to --fx-bg; the window keeps the page's white surface */
+#arc-hero .hero__window > .ly-piece {
+  --fx-bg: var(--bg); --fx-surface: var(--surface); --fx-ink: var(--ink); --fx-muted: var(--muted);
+  --fx-accent: var(--accent); --fx-accent-ink: var(--accent-ink);
+  --ui-font: var(--font-text); --ui-mono: var(--font-mono); --ui-radius: 12px;
+}
+#arc-hero .hero__window .ui-pipe { width: 100%; }
+/* the pause disc stands on the ground beside the window, above the frame's fade (it starts at 82%) */
+#arc-hero .hero__window > .loop-pause.loop-pause { bottom: calc(18% + 12px); right: max(12px, calc(50% - 440px - 44px)); }
+
+/* ------------------------------------------------------------------ layers: five ruled rows, the time set large on the right */
+#layers .layers__head { align-items: end; row-gap: var(--s-4); margin-bottom: var(--head-gap, var(--s-7)); }
+#layers .layers__head > * { margin: 0; }
+#layers .layers { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+#layers .layer { align-items: start; padding-block: var(--s-5); border-bottom: 1px solid var(--line); }
+#layers .layer__name { display: grid; gap: var(--s-1); }
+#layers .layer__num { font: 500 13px/16px var(--font-mono); color: var(--muted); }
+#layers .layer__name h3 { margin: 0; font: var(--display-weight) 24px/1.2 var(--font-display); letter-spacing: -0.02em; }
+#layers .layer__body { display: grid; gap: var(--s-1); }
+#layers .layer__body p { margin: 0; }
+#layers .layer__runs { color: var(--muted); font-size: var(--t-small); }
+#layers .layer__fail { max-width: 46ch; }
+#layers .layer__time {
+  margin: 0; text-align: right; white-space: nowrap;
+  font: var(--display-weight) clamp(32px, 3vw, 44px)/1 var(--font-display); letter-spacing: -0.035em; font-variant-numeric: tabular-nums;
+}
+@media (max-width: 1023px) {
+  #layers .layer { row-gap: var(--s-2); }
+  #layers .layer > .layer__name { grid-column: 1 / 9; }
+  #layers .layer > .layer__time { grid-column: 9 / -1; grid-row: 1; align-self: end; }
+  #layers .layer > .layer__body { grid-column: 1 / -1; }
+}
+@media (max-width: 639px) {
+  #layers .layer { padding-block: var(--s-3); }
+  #layers .layer__name h3 { font-size: 20px; }
+  #layers .layer__runs { display: none; }
+  #layers .layer__time { font-size: 26px; }
+}
+
+/* ------------------------------------------------------------------ guardrails: the split frame on the lit ground's soft mesh */
+#guardrails .frame {
+  border-color: transparent;
+  background-color: var(--ground-bg);
+  background-image:
+    radial-gradient(70% 90% at 12% 0%, color-mix(in oklab, var(--ground-surface) 92%, white), transparent 70%),
+    radial-gradient(60% 80% at 100% 100%, color-mix(in oklab, var(--ground-accent) 34%, var(--ground-bg)), transparent 72%),
+    radial-gradient(50% 60% at 85% 10%, color-mix(in oklab, var(--ground-surface) 60%, transparent), transparent 70%);
+}
+
+/* ------------------------------------------------------------------ hosting: one --p-h for the three cards */
+#hosting .panel { --p-h: 360px; }
+@media (max-width: 639px) { #hosting .panel { --p-h: 260px; } #hosting .stage { --fade-h: 40px; } }
+
+/* a tablet: hosting takes two whole screens and the cards' panels grow into what the words leave, so the
+   questions heading never shows in its second frame */
+@media (min-width: 640px) and (max-width: 1279px) {
+  #hosting { --h: 2; }
+  #hosting > .wrap > .grid { flex: 1 0 auto; grid-auto-rows: 1fr; }
+}

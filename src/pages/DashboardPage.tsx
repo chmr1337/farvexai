@@ -1,4 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+// the admin inbox keeps its own Tailwind styles; they load with this page only
+import '../styles/dashboard.css';
 import { Link } from 'react-router-dom';
 import {
   Archive,

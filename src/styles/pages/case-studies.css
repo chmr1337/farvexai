@@ -1,0 +1,81 @@
+/*
+  /case-studies: page CSS, every rule under one of the page's own sections (#cs-hero, #results,
+  #eurofreight, #nexus). Tokens, type and the fragments' own look come from the kit (system.css,
+  cards.css, ui/*) and site.css; this file sets only the figure lists, the table's two columns, the
+  frames' lit ground and the sizes the recipes leave to the page.
+*/
+
+/* ------------------------------------------------------------------ results: the four figures beside the h2, then the two open cards */
+#results .results__top { align-items: start; }
+#results .results__figures { margin: var(--s-3) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-5); }
+#results .results__figures > div { display: flex; flex-direction: column-reverse; gap: var(--s-1); padding-top: var(--s-3); border-top: 1px solid var(--line); }
+#results .results__figures dd { margin: 0; font: var(--display-weight) clamp(34px, 3.4vw, 48px)/1.05 var(--font-display); letter-spacing: var(--display-tracking); }
+#results .results__figures dt { color: var(--muted); font-size: var(--t-small); }
+#results .results__cards { margin-top: auto; padding-top: var(--s-7); row-gap: var(--s-7); }
+#results .card--open > h3 { margin-top: var(--s-2); }
+#results .card--open > p:not(.t-label) { margin-top: var(--s-2); }
+#results .card--open > .link { margin-top: var(--s-3); justify-self: start; }
+#results .panel { --p-h: 216px; }
+@media (max-width: 1023px) { #results .results__top > div { margin-top: var(--s-5); } }
+@media (max-width: 639px) { #results .panel { --p-h: 200px; } #results .results__cards { padding-top: var(--s-6); } }
+
+/* ------------------------------------------------------------------ eurofreight: the before and after table, then the figures beside the quote */
+#eurofreight .ef__table { margin-top: var(--s-7); }
+#eurofreight .ef__table .ct__row { min-height: 80px; }
+#eurofreight .ef__table .ct__row > [role="cell"] { font-size: var(--t-lead); line-height: 1.4; }
+#eurofreight .ef__table .ct__row > .ef__was { color: var(--muted); }
+#eurofreight .ef__table .ct__row > .ef__now { color: var(--ink); }
+#eurofreight .ef__table .ct__label { font-size: var(--t-lead); }
+#eurofreight .ef__voice > .grid { align-items: start; }
+#eurofreight .ef__figures { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-6); }
+#eurofreight .ef__figures > div { display: flex; flex-direction: column-reverse; gap: var(--s-2); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+#eurofreight .ef__figures dd { margin: 0; font: var(--display-weight) clamp(40px, 4.4vw, 64px)/1 var(--font-display); letter-spacing: var(--display-tracking); white-space: nowrap; }
+#eurofreight .ef__figures dt { color: var(--muted); font-size: var(--t-small); }
+#eurofreight .quote blockquote { font-size: clamp(26px, 2.6vw, 38px); line-height: 1.22; }
+#eurofreight .person > div, #nexus .person > div { display: grid; gap: 2px; }
+#eurofreight .person > div > span, #nexus .person > div > span { color: var(--muted); }
+/* the table on a phone: each row a block, the column names beside the cells */
+@media (max-width: 639px) {
+  #eurofreight .ef__table .ct__row { row-gap: var(--s-2); }
+  #eurofreight .ef__table .ct__row > [role="cell"] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: var(--s-3); font-size: var(--t-body); }
+  #eurofreight .ef__table .ct__row > [role="cell"]::before { content: attr(data-col); color: var(--muted); font-weight: 500; }
+  #eurofreight .ef__figures { margin-bottom: var(--s-7); }
+}
+@media (min-width: 640px) and (max-width: 1023px) { #eurofreight .ef__figures { margin-bottom: var(--s-7); grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ------------------------------------------------------------------ nexus: the chapter frame fills what the screen leaves, the steps under it */
+#nexus .nexus__chapter { display: flex; flex-direction: column; min-height: 0; }
+#nexus .nexus__frame {
+  margin-top: var(--s-7); border-color: transparent;
+  background-color: var(--ground-bg);
+  background-image:
+    radial-gradient(70% 90% at 12% 0%, color-mix(in oklab, var(--ground-surface) 92%, white), transparent 70%),
+    radial-gradient(60% 80% at 100% 100%, color-mix(in oklab, var(--ground-accent) 34%, var(--ground-bg)), transparent 72%);
+}
+#nexus .nexus__frame .ui-win { width: 720px; }
+@media (min-width: 1024px) { #nexus .nexus__frame { aspect-ratio: auto; flex: 1 1 0; min-height: 320px; } }
+#nexus .nexus__steps { list-style: none; margin: var(--s-6) 0 0; padding: 0; row-gap: var(--s-5); }
+#nexus .nexus__steps > li { padding-top: var(--s-4); border-top: 1px solid var(--line); }
+#nexus .nexus__steps > li > .muted { margin-top: var(--s-1); font-size: var(--t-small); }
+@media (min-width: 640px) and (max-width: 1023px) { #nexus .nexus__steps > li { grid-column: auto / span 6; } }
+#nexus .nexus__stats { margin: 0; row-gap: var(--s-5); }
+#nexus .nexus__stats > div { display: flex; flex-direction: column-reverse; gap: var(--s-2); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+#nexus .nexus__stats dd { margin: 0; font: var(--display-weight) clamp(40px, 4.4vw, 64px)/1 var(--font-display); letter-spacing: var(--display-tracking); white-space: nowrap; }
+#nexus .nexus__stats dt { color: var(--muted); font-size: var(--t-small); }
+#nexus .nexus__quote { margin-top: var(--s-8); max-width: 920px; }
+#nexus .nexus__quote blockquote { font-size: clamp(26px, 2.6vw, 38px); line-height: 1.22; }
+@media (max-width: 1023px) { #nexus .nexus__stats > div { grid-column: auto / span 6; } }
+@media (max-width: 639px) { #nexus .nexus__quote { margin-top: var(--s-7); } }
+
+/* a phone: the results take two whole screens and the two case panels share what the figures leave */
+@media (max-width: 639px) {
+  #results { --hm: 2; }
+  #results .results__cards { flex: 1 0 auto; grid-auto-rows: 1fr; margin-top: 0; }
+  #nexus .nexus__quote { margin-top: var(--s-6); }
+  #nexus .nexus__steps { margin-top: var(--s-5); row-gap: var(--s-4); }
+}
+
+/* a tablet: the two groups take their own heights (not two equal rows), so the section keeps to its two screens */
+@media (min-width: 640px) and (max-width: 1279px) {
+  :is(#eurofreight, #nexus) > .wrap { grid-template-rows: auto auto; }
+}
