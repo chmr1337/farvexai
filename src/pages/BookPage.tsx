@@ -75,8 +75,8 @@ export function BookPage() {
       setFeedback({
         tone: 'warn',
         text: isNl
-          ? 'Te veel aanvragen vanaf deze verbinding. Uw gegevens staan lokaal opgeslagen; probeer het over 10 minuten.'
-          : 'Too many requests from this connection. Your details are saved locally; retry in 10 minutes.',
+          ? 'Te veel aanvragen vanaf deze verbinding. Probeer het over 10 minuten opnieuw of mail farvexai@gmail.com.'
+          : 'Too many requests from this connection. Retry in 10 minutes or email farvexai@gmail.com.',
       });
     } else if (outcome.status === 'network_error') {
       setFeedback({

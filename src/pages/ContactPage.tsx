@@ -78,15 +78,15 @@ export function ContactPage() {
       setFeedback({
         tone: 'warn',
         text: isNl
-          ? 'Te veel berichten vanaf deze verbinding. Uw bericht is lokaal opgeslagen; probeer het over 10 minuten of mail farvexai@gmail.com.'
-          : 'Rate limit exceeded from this connection. Your message is saved locally; retry in 10 minutes or email farvexai@gmail.com.',
+          ? 'Te veel berichten vanaf deze verbinding. Probeer het over 10 minuten opnieuw of mail farvexai@gmail.com.'
+          : 'Rate limit exceeded from this connection. Retry in 10 minutes or email farvexai@gmail.com.',
       });
     } else if (outcome.status === 'network_error') {
       setFeedback({
         tone: 'bad',
         text: isNl
-          ? 'Geen verbinding met de server. Uw bericht is lokaal opgeslagen; mail anders naar farvexai@gmail.com.'
-          : 'Could not reach the server. Saved locally; try again or email farvexai@gmail.com.',
+          ? 'Geen verbinding met de server. Probeer het opnieuw of mail naar farvexai@gmail.com.'
+          : 'Could not reach the server. Try again or email farvexai@gmail.com.',
       });
     } else {
       setFeedback({

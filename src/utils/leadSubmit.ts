@@ -1,32 +1,5 @@
-export const LEADS_STORAGE_KEY = 'farvex_inbound_leads_v1';
-
 export const EMAIL_REGEX =
   /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
-
-export interface LeadRecord {
-  id: string;
-  type: 'contact' | 'booking';
-  name: string;
-  email: string;
-  company: string;
-  scope: string;
-  message: string;
-  timestamp: string;
-  status: 'unread' | 'read' | 'replied' | 'archived';
-  _render_ts?: number;
-}
-
-export function storeLeadLocally(lead: LeadRecord): void {
-  try {
-    const raw = window.localStorage.getItem(LEADS_STORAGE_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    const list = Array.isArray(parsed) ? parsed : [];
-    list.unshift(lead);
-    window.localStorage.setItem(LEADS_STORAGE_KEY, JSON.stringify(list.slice(0, 500)));
-  } catch {
-    // Non-fatal in private browsing or quota-limited contexts
-  }
-}
 
 export interface SubmitLeadInput {
   type: 'contact' | 'booking';
@@ -46,11 +19,13 @@ export type SubmitOutcome =
   | { status: 'server_error'; ref: string }
   | { status: 'network_error'; ref: string };
 
+// Leads are stored server-side by /api/submit, so the admin dashboard
+// shows the same inbox on every device.
 export async function dispatchLead(input: SubmitLeadInput): Promise<SubmitOutcome> {
   const prefix = input.type === 'booking' ? 'FX-BOOK-' : 'FX-MSG-';
   const localRef = prefix + Math.random().toString(36).substring(2, 6).toUpperCase();
 
-  // Bots fill hidden honeypot fields — acknowledge silently without storing or transmitting
+  // Bots fill hidden honeypot fields — acknowledge silently without transmitting
   if (input.honeypot.trim().length > 0) {
     return { status: 'ok', ref: localRef };
   }
@@ -62,15 +37,8 @@ export async function dispatchLead(input: SubmitLeadInput): Promise<SubmitOutcom
     company: input.company.trim().slice(0, 150),
     scope: input.scope.trim().slice(0, 150),
     message: input.message.trim().slice(0, 5000),
-    timestamp: new Date().toISOString(),
-    status: 'unread' as const,
     _render_ts: input.renderTs,
   };
-
-  storeLeadLocally({
-    id: localRef,
-    ...payload,
-  });
 
   try {
     const response = await fetch('/api/submit', {

@@ -12,7 +12,7 @@ import {
   LogOut,
   Mail,
   Moon,
-  Plus,
+  RefreshCw,
   Search,
   ShieldCheck,
   Sun,
@@ -20,63 +20,30 @@ import {
   X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { LEADS_STORAGE_KEY, type LeadRecord } from '../utils/leadSubmit';
+import {
+  AdminApiError,
+  changePasscode,
+  deleteLead,
+  fetchInbox,
+  logAdminEvent,
+  login,
+  updateLeadStatus,
+  type AdminSession,
+  type AuditEntry,
+  type ClientAuditEvent,
+  type LeadRecord,
+  type LeadStatus,
+} from '../utils/adminApi';
 import { BrandMark } from '../components/ui/BrandMark';
 import { Badge, Button } from '../components/ui/Primitives';
 
-const AUDIT_KEY = 'farvex_security_audit_v1';
-const CUSTOM_HASH_KEY = 'farvex_custom_auth_hash_v1';
 const SESSION_KEY = 'farvex_auth_session';
-const FAIL_COUNT_KEY = 'farvex_fail_count';
 const LOCKOUT_KEY = 'farvex_lockout_until';
 
-const AUTH_SALT = 'FX_SALT_2026_SOVEREIGN_NODE';
-const DEFAULT_MASTER_HASH = 'c37b50237fca1e5b9690f25dff21466dbdcda746ab96ba896a234cc860cb131d';
 const INACTIVITY_TIMEOUT_MS = 15 * 60 * 1000;
+const SYNC_INTERVAL_MS = 30 * 1000;
 
-interface AuditEntry {
-  id: string;
-  timestamp: string;
-  type: string;
-  details: string;
-  severity: 'INFO' | 'SUCCESS' | 'WARNING' | 'ALERT';
-  agent: string;
-}
-
-const DEFAULT_SEEDS: LeadRecord[] = [
-  {
-    id: 'FX-BOOK-8821',
-    type: 'booking',
-    name: 'Boudewijn de Vries',
-    email: 'b.devries@portrotterdam.nl',
-    company: 'Havenbedrijf Rotterdam N.V.',
-    scope: 'Document parsing and invoice clearance',
-    message:
-      'Processing 45,000 customs declaration PDFs monthly. High error rate with manual entry. Need deterministic Exact Online posting with Rabobank IBAN verification.',
-    timestamp: '2026-08-26T22:45:00.000Z',
-    status: 'unread',
-  },
-  {
-    id: 'FX-MSG-7714',
-    type: 'contact',
-    name: 'Dr. Clara Zimmerman',
-    email: 'clara.zimmerman@synth-logistics.de',
-    company: 'Synthetix Industrial AG',
-    scope: 'Multi-agent workflow orchestration',
-    message: 'Evaluating a multi-agent setup for supply chain anomaly resolution across 12 European distribution hubs.',
-    timestamp: '2026-08-26T21:10:00.000Z',
-    status: 'replied',
-  },
-];
-
-async function computeSha256(str: string): Promise<string> {
-  const encoder = new TextEncoder();
-  const data = encoder.encode(AUTH_SALT + str);
-  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-  return Array.from(new Uint8Array(hashBuffer))
-    .map((b) => b.toString(16).padStart(2, '0'))
-    .join('');
-}
+type Notice = { tone: 'ok' | 'bad'; text: string };
 
 function sanitizeCsvCell(str: unknown): string {
   let val = typeof str === 'string' ? str : String(str || '');
@@ -86,71 +53,77 @@ function sanitizeCsvCell(str: unknown): string {
   return '"' + val.replace(/"/g, '""') + '"';
 }
 
-function readLeads(): LeadRecord[] {
+function readSession(): AdminSession | null {
   try {
-    const raw = window.localStorage.getItem(LEADS_STORAGE_KEY);
-    if (!raw) {
-      window.localStorage.setItem(LEADS_STORAGE_KEY, JSON.stringify(DEFAULT_SEEDS));
-      return DEFAULT_SEEDS;
+    const raw = window.sessionStorage.getItem(SESSION_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<AdminSession>;
+    if (typeof parsed.token === 'string' && typeof parsed.expiresAt === 'number' && parsed.expiresAt > Date.now()) {
+      return { token: parsed.token, expiresAt: parsed.expiresAt };
     }
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : DEFAULT_SEEDS;
+    window.sessionStorage.removeItem(SESSION_KEY);
   } catch {
-    return DEFAULT_SEEDS;
+    // ignore storage errors in restricted browsing contexts
   }
+  return null;
 }
 
-function readAuditLogs(): AuditEntry[] {
+function writeSession(session: AdminSession | null): void {
   try {
-    const raw = window.localStorage.getItem(AUDIT_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
-function appendAudit(type: string, details: string, severity: AuditEntry['severity'] = 'INFO'): AuditEntry[] {
-  const logs = readAuditLogs();
-  const entry: AuditEntry = {
-    id: 'SEC-' + Math.random().toString(36).substring(2, 7).toUpperCase(),
-    timestamp: new Date().toISOString(),
-    type,
-    details,
-    severity,
-    agent: navigator.userAgent.slice(0, 80),
-  };
-  const updated = [entry, ...logs].slice(0, 200);
-  try {
-    window.localStorage.setItem(AUDIT_KEY, JSON.stringify(updated));
+    if (session) window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    else window.sessionStorage.removeItem(SESSION_KEY);
   } catch {
     // ignore
   }
-  return updated;
+}
+
+function writeLockoutUntil(until: number | null): void {
+  try {
+    if (until) window.sessionStorage.setItem(LOCKOUT_KEY, String(until));
+    else window.sessionStorage.removeItem(LOCKOUT_KEY);
+  } catch {
+    // ignore
+  }
+}
+
+function isSessionExpired(err: unknown): boolean {
+  return err instanceof AdminApiError && err.status === 401;
+}
+
+function errorText(err: unknown, fallback: string): string {
+  return err instanceof Error && err.message ? err.message : fallback;
+}
+
+function formatCountdown(totalSeconds: number): string {
+  const mins = Math.floor(totalSeconds / 60);
+  const secs = totalSeconds % 60;
+  return mins > 0 ? `${mins}m ${secs < 10 ? '0' : ''}${secs}s` : `${secs}s`;
 }
 
 export function DashboardPage() {
   const { theme, toggleTheme } = useApp();
 
-  const [authed, setAuthed] = useState<boolean>(() => {
-    try {
-      return Boolean(window.sessionStorage.getItem(SESSION_KEY));
-    } catch {
-      return false;
-    }
-  });
+  const [session, setSession] = useState<AdminSession | null>(() => readSession());
+  const authed = session !== null;
 
   const [passcode, setPasscode] = useState('');
   const [showPass, setShowPass] = useState(false);
+  const [signingIn, setSigningIn] = useState(false);
   const [authNote, setAuthNote] = useState<{ tone: 'bad' | 'warn'; text: string } | null>(null);
   const [lockoutLeft, setLockoutLeft] = useState<number>(0);
 
-  const [leads, setLeads] = useState<LeadRecord[]>(() => readLeads());
-  const [auditLogs, setAuditLogs] = useState<AuditEntry[]>(() => readAuditLogs());
+  const [leads, setLeads] = useState<LeadRecord[]>([]);
+  const [totalLeads, setTotalLeads] = useState(0);
+  const [auditLogs, setAuditLogs] = useState<AuditEntry[]>([]);
+  const [loaded, setLoaded] = useState(false);
+  const [syncing, setSyncing] = useState(false);
+  const [syncError, setSyncError] = useState<string | null>(null);
+  const [lastSyncedAt, setLastSyncedAt] = useState<Date | null>(null);
+
   const [filter, setFilter] = useState<'all' | 'unread' | 'contact' | 'booking' | 'archived' | 'audit'>('all');
   const [search, setSearch] = useState('');
   const [sortBy, setSortBy] = useState<'newest' | 'oldest' | 'name'>('newest');
-  const [bannerNote, setBannerNote] = useState<string | null>(null);
+  const [bannerNote, setBannerNote] = useState<Notice | null>(null);
   const [sessionLabel, setSessionLabel] = useState('Locks in 15m 00s');
 
   const [activeLead, setActiveLead] = useState<LeadRecord | null>(null);
@@ -159,8 +132,15 @@ export function DashboardPage() {
   const [newPass, setNewPass] = useState('');
   const [confPass, setConfPass] = useState('');
   const [passModalErr, setPassModalErr] = useState<string | null>(null);
+  const [savingPass, setSavingPass] = useState(false);
 
   const lastActiveRef = useRef<number>(Date.now());
+  const sessionRef = useRef<AdminSession | null>(session);
+  const knownIdsRef = useRef<Set<string> | null>(null);
+  const syncInFlightRef = useRef(false);
+  // Bumped before and after every local edit, so a sync that overlaps an edit is dropped instead of undoing it.
+  const editSeqRef = useRef(0);
+  const bannerTimerRef = useRef<number | undefined>(undefined);
 
   // Enforce noindex meta tag dynamically
   useEffect(() => {
@@ -192,20 +172,89 @@ export function DashboardPage() {
     return () => window.clearInterval(id);
   }, []);
 
-  const logout = useCallback((isTimeout: boolean) => {
-    window.sessionStorage.removeItem(SESSION_KEY);
-    setAuthed(false);
-    setPasscode('');
-    setActiveLead(null);
-    setPassModalOpen(false);
-    if (isTimeout) {
-      setAuditLogs(appendAudit('SESSION_TIMEOUT', 'Admin session terminated due to 15m inactivity.', 'WARNING'));
-      setAuthNote({ tone: 'warn', text: 'Your session ended after 15 minutes without activity. Sign in again.' });
-    } else {
-      setAuditLogs(appendAudit('MANUAL_LOCK', 'Admin manually locked the session.', 'INFO'));
-      setAuthNote(null);
-    }
+  useEffect(() => () => window.clearTimeout(bannerTimerRef.current), []);
+
+  const applySession = useCallback((next: AdminSession | null) => {
+    sessionRef.current = next;
+    writeSession(next);
+    setSession(next);
   }, []);
+
+  const flash = useCallback((text: string, tone: Notice['tone'] = 'ok') => {
+    setBannerNote({ tone, text });
+    window.clearTimeout(bannerTimerRef.current);
+    bannerTimerRef.current = window.setTimeout(() => setBannerNote(null), 5000);
+  }, []);
+
+  const endSession = useCallback(
+    (reason: 'manual' | 'timeout' | 'expired') => {
+      const current = sessionRef.current;
+      if (current && reason !== 'expired') {
+        logAdminEvent(current.token, reason === 'timeout' ? 'SESSION_TIMEOUT' : 'MANUAL_LOCK').catch(() => undefined);
+      }
+      applySession(null);
+      knownIdsRef.current = null;
+      setPasscode('');
+      setActiveLead(null);
+      setPassModalOpen(false);
+      setCurrPass('');
+      setNewPass('');
+      setConfPass('');
+      setPassModalErr(null);
+      setLeads([]);
+      setTotalLeads(0);
+      setAuditLogs([]);
+      setLoaded(false);
+      setSyncError(null);
+      setLastSyncedAt(null);
+      if (reason === 'timeout') {
+        setAuthNote({ tone: 'warn', text: 'Your session ended after 15 minutes without activity. Sign in again.' });
+      } else if (reason === 'expired') {
+        setAuthNote({ tone: 'warn', text: 'Your session expired or the passcode was changed on another device. Sign in again.' });
+      } else {
+        setAuthNote(null);
+      }
+    },
+    [applySession]
+  );
+
+  const refresh = useCallback(async () => {
+    const current = sessionRef.current;
+    if (!current || syncInFlightRef.current) return;
+    syncInFlightRef.current = true;
+    const editSeq = editSeqRef.current;
+    setSyncing(true);
+    try {
+      const snapshot = await fetchInbox(current.token);
+      // Drop the result if the admin signed out, or edited a record while it was in flight.
+      if (sessionRef.current !== current || editSeqRef.current !== editSeq) return;
+
+      const known = knownIdsRef.current;
+      if (known) {
+        const fresh = snapshot.leads.filter((l) => !known.has(l.id));
+        if (fresh.length === 1) flash(`New message from ${fresh[0].name}.`);
+        else if (fresh.length > 1) flash(`${fresh.length} new messages received.`);
+      }
+      knownIdsRef.current = new Set(snapshot.leads.map((l) => l.id));
+
+      setLeads(snapshot.leads);
+      setTotalLeads(snapshot.total);
+      setAuditLogs(snapshot.audit);
+      setLastSyncedAt(new Date());
+      setSyncError(null);
+      setLoaded(true);
+    } catch (err) {
+      if (sessionRef.current !== current) return;
+      if (isSessionExpired(err)) {
+        endSession('expired');
+        return;
+      }
+      setSyncError(errorText(err, 'Could not load messages.'));
+    } finally {
+      syncInFlightRef.current = false;
+      setSyncing(false);
+    }
+  }, [endSession, flash]);
 
   // Inactivity watchdog
   useEffect(() => {
@@ -219,7 +268,7 @@ export function DashboardPage() {
     const timer = window.setInterval(() => {
       const rem = INACTIVITY_TIMEOUT_MS - (Date.now() - lastActiveRef.current);
       if (rem <= 0) {
-        logout(true);
+        endSession('timeout');
       } else {
         const mins = Math.floor(rem / 60000);
         const secs = Math.floor((rem % 60000) / 1000);
@@ -231,68 +280,72 @@ export function DashboardPage() {
       events.forEach((ev) => window.removeEventListener(ev, bump));
       window.clearInterval(timer);
     };
-  }, [authed, logout]);
+  }, [authed, endSession]);
 
-  function flash(msg: string) {
-    setBannerNote(msg);
-    window.setTimeout(() => setBannerNote(null), 5000);
-  }
-
-  function persistLeads(next: LeadRecord[]) {
-    setLeads(next);
-    try {
-      window.localStorage.setItem(LEADS_STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // ignore
-    }
-  }
+  // Keep every device in step: sync on sign-in, every 30s while the tab is visible, and on return to the tab.
+  useEffect(() => {
+    if (!authed) return;
+    void refresh();
+    const syncIfVisible = () => {
+      if (document.visibilityState === 'visible') void refresh();
+    };
+    const timer = window.setInterval(syncIfVisible, SYNC_INTERVAL_MS);
+    document.addEventListener('visibilitychange', syncIfVisible);
+    window.addEventListener('focus', syncIfVisible);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', syncIfVisible);
+      window.removeEventListener('focus', syncIfVisible);
+    };
+  }, [authed, refresh]);
 
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
-    if (lockoutLeft > 0) return;
+    if (lockoutLeft > 0 || signingIn) return;
 
-    const hash = await computeSha256(passcode);
-    const activeHash = window.localStorage.getItem(CUSTOM_HASH_KEY) || DEFAULT_MASTER_HASH;
-
-    if (hash === activeHash) {
-      window.sessionStorage.removeItem(FAIL_COUNT_KEY);
-      window.sessionStorage.setItem(
-        SESSION_KEY,
-        JSON.stringify({ token: 'FX-SESS-' + Math.random().toString(36).substring(2, 12), authenticatedAt: Date.now() })
-      );
+    setSigningIn(true);
+    try {
+      const next = await login(passcode);
+      writeLockoutUntil(null);
       lastActiveRef.current = Date.now();
-      setAuditLogs(appendAudit('AUTH_SUCCESS', 'Master passcode authenticated successfully.', 'SUCCESS'));
+      knownIdsRef.current = null;
       setAuthNote(null);
       setPasscode('');
-      setAuthed(true);
-      setLeads(readLeads());
-    } else {
-      const fails = parseInt(window.sessionStorage.getItem(FAIL_COUNT_KEY) || '0', 10) + 1;
-      window.sessionStorage.setItem(FAIL_COUNT_KEY, String(fails));
-      setAuditLogs(appendAudit('AUTH_FAILED', `Invalid authentication attempt (Attempt #${fails}).`, 'WARNING'));
-      if (fails >= 4) {
-        window.sessionStorage.setItem(LOCKOUT_KEY, String(Date.now() + 60000));
-        window.sessionStorage.setItem(FAIL_COUNT_KEY, '0');
-        setLockoutLeft(60);
-        setAuditLogs(appendAudit('GATE_LOCKOUT', 'Brute-force protection activated: 60s cooldown initiated.', 'ALERT'));
-        setAuthNote({ tone: 'bad', text: 'Too many failed attempts. Sign-in is locked for 60 seconds.' });
-      } else {
+      applySession(next);
+    } catch (err) {
+      if (err instanceof AdminApiError && err.status === 429) {
+        const seconds = err.retryAfter && err.retryAfter > 0 ? err.retryAfter : 15 * 60;
+        writeLockoutUntil(Date.now() + seconds * 1000);
+        setLockoutLeft(seconds);
+        setAuthNote({ tone: 'bad', text: `Too many failed attempts. Sign-in is locked for ${formatCountdown(seconds)}.` });
+      } else if (err instanceof AdminApiError && err.code === 'invalid_passcode') {
         setAuthNote({
           tone: 'bad',
-          text: `Incorrect passcode. ${4 - fails} attempt(s) left before a 60-second lockout.`,
+          text:
+            typeof err.attemptsLeft === 'number'
+              ? `Incorrect passcode. ${err.attemptsLeft} attempt(s) left before a 15-minute lockout.`
+              : 'Incorrect passcode.',
         });
+      } else {
+        setAuthNote({ tone: 'bad', text: errorText(err, 'Sign-in failed. Try again.') });
       }
+    } finally {
+      setSigningIn(false);
     }
+  }
+
+  function closePassModal() {
+    setPassModalOpen(false);
+    setCurrPass('');
+    setNewPass('');
+    setConfPass('');
+    setPassModalErr(null);
   }
 
   async function handleChangePasscode(e: React.FormEvent) {
     e.preventDefault();
-    const currHash = await computeSha256(currPass);
-    const activeHash = window.localStorage.getItem(CUSTOM_HASH_KEY) || DEFAULT_MASTER_HASH;
-    if (currHash !== activeHash) {
-      setPassModalErr('Current passcode is incorrect.');
-      return;
-    }
+    const current = sessionRef.current;
+    if (!current || savingPass) return;
     if (newPass.length < 8) {
       setPassModalErr('New passcode must be at least 8 characters.');
       return;
@@ -301,38 +354,84 @@ export function DashboardPage() {
       setPassModalErr('New passcode and confirmation do not match.');
       return;
     }
-    const nextHash = await computeSha256(newPass);
-    window.localStorage.setItem(CUSTOM_HASH_KEY, nextHash);
-    setAuditLogs(appendAudit('PASSCODE_CHANGED', 'Master passcode updated.', 'SUCCESS'));
-    setPassModalOpen(false);
-    setCurrPass('');
-    setNewPass('');
-    setConfPass('');
+    setSavingPass(true);
     setPassModalErr(null);
-    flash('Master passcode updated.');
+    try {
+      applySession(await changePasscode(current.token, currPass, newPass));
+      closePassModal();
+      flash('Master passcode updated. Other devices have been signed out.');
+      void refresh();
+    } catch (err) {
+      if (isSessionExpired(err)) {
+        endSession('expired');
+        return;
+      }
+      setPassModalErr(errorText(err, 'Could not update the passcode.'));
+    } finally {
+      setSavingPass(false);
+    }
   }
 
-  function addSampleLead() {
-    const names = ['Henk van Dijk', 'Sophie Meijer', 'Alexander Holm', 'Lukas Bauer', 'Jan-Willem Koster'];
-    const companies = ['Rotterdam Port Logistics', 'Heineken Supply Chain', 'ASML Global Operations', 'ING Wholesale Banking', 'Vattenfall Europe'];
-    const scopes = ['Document parsing and invoice clearance', 'ERP workflow orchestration (Exact Online / SAP)', 'Multi-agent workflow orchestration'];
-    const name = names[Math.floor(Math.random() * names.length)];
-    const company = companies[Math.floor(Math.random() * companies.length)];
-    const isBooking = Math.random() > 0.5;
-    const record: LeadRecord = {
-      id: `FX-${isBooking ? 'BOOK' : 'MSG'}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`,
-      type: isBooking ? 'booking' : 'contact',
-      name,
-      email: `${name.toLowerCase().replace(/ /g, '.')}@${company.toLowerCase().replace(/[^a-z]/g, '')}.com`,
-      company,
-      scope: scopes[Math.floor(Math.random() * scopes.length)],
-      message: 'Sample record for verifying inbox filtering, sanitization, and export defenses.',
-      timestamp: new Date().toISOString(),
-      status: 'unread',
-    };
-    persistLeads([record, ...leads]);
-    setAuditLogs(appendAudit('SAMPLE_SIMULATION', `Sample record ${record.id} created.`, 'INFO'));
-    flash(`Added sample record ${record.id}.`);
+  async function setLeadStatus(lead: LeadRecord, status: LeadStatus) {
+    const current = sessionRef.current;
+    if (!current || lead.status === status) return;
+    editSeqRef.current += 1;
+    setLeads((list) => list.map((l) => (l.id === lead.id ? { ...l, status } : l)));
+    try {
+      await updateLeadStatus(current.token, lead.id, status);
+    } catch (err) {
+      if (isSessionExpired(err)) {
+        endSession('expired');
+      } else if (err instanceof AdminApiError && err.status === 404) {
+        setLeads((list) => list.filter((l) => l.id !== lead.id));
+        setTotalLeads((n) => Math.max(0, n - 1));
+        flash(`${lead.id} was already deleted on another device.`, 'bad');
+      } else {
+        setLeads((list) => list.map((l) => (l.id === lead.id ? { ...l, status: lead.status } : l)));
+        flash(`Could not update ${lead.id}. ${errorText(err, '')}`.trim(), 'bad');
+      }
+    } finally {
+      editSeqRef.current += 1;
+    }
+  }
+
+  async function handleDelete(lead: LeadRecord) {
+    const current = sessionRef.current;
+    if (!current || !window.confirm('Delete this record permanently? It disappears on every device.')) return;
+
+    let deleted = false;
+    editSeqRef.current += 1;
+    try {
+      await deleteLead(current.token, lead.id);
+      deleted = true;
+    } catch (err) {
+      if (isSessionExpired(err)) {
+        endSession('expired');
+        return;
+      }
+      if (err instanceof AdminApiError && err.status === 404) {
+        deleted = true; // already removed on another device
+      } else {
+        flash(`Could not delete ${lead.id}. ${errorText(err, '')}`.trim(), 'bad');
+      }
+    } finally {
+      editSeqRef.current += 1;
+    }
+    if (!deleted) return;
+
+    setLeads((list) => list.filter((l) => l.id !== lead.id));
+    setTotalLeads((n) => Math.max(0, n - 1));
+    setActiveLead(null);
+    flash(`Deleted ${lead.id}.`);
+    void refresh();
+  }
+
+  function reportEvent(event: ClientAuditEvent, count?: number) {
+    const current = sessionRef.current;
+    if (!current) return;
+    logAdminEvent(current.token, event, count)
+      .then(() => refresh())
+      .catch(() => undefined);
   }
 
   function downloadFile(content: string, mime: string, filename: string) {
@@ -353,13 +452,13 @@ export function DashboardPage() {
       csv += `${sanitizeCsvCell(l.id)},${sanitizeCsvCell(l.type)},${sanitizeCsvCell(l.name)},${sanitizeCsvCell(l.email)},${sanitizeCsvCell(l.company)},${sanitizeCsvCell(l.scope)},${sanitizeCsvCell(l.timestamp)},${sanitizeCsvCell(l.status)},${sanitizeCsvCell(l.message)}\n`;
     });
     downloadFile(csv, 'text/csv;charset=utf-8;', `farvex-inbound-leads-${new Date().toISOString().slice(0, 10)}.csv`);
-    setAuditLogs(appendAudit('DATA_EXPORT_CSV', `Exported ${leads.length} records to CSV with DDE defense.`, 'INFO'));
+    reportEvent('DATA_EXPORT_CSV', leads.length);
     flash(`Exported ${leads.length} records as CSV.`);
   }
 
   function exportJson() {
     downloadFile(JSON.stringify(leads, null, 2), 'application/json', `farvex-inbound-leads-${new Date().toISOString().slice(0, 10)}.json`);
-    setAuditLogs(appendAudit('DATA_EXPORT_JSON', `Exported ${leads.length} records to JSON.`, 'INFO'));
+    reportEvent('DATA_EXPORT_JSON', leads.length);
     flash(`Exported ${leads.length} records as JSON.`);
   }
 
@@ -415,12 +514,12 @@ export function DashboardPage() {
 
           <div className="space-y-1.5">
             <h1 className="font-display text-2xl font-extrabold text-[var(--text-primary)]">Admin sign-in</h1>
-            <p className="text-sm text-[var(--text-secondary)]">Enter the master passcode to unlock the local message inbox.</p>
+            <p className="text-sm text-[var(--text-secondary)]">Enter the master passcode to unlock the shared message inbox.</p>
           </div>
 
           {lockoutLeft > 0 && (
             <div className="p-3.5 rounded-xl border border-[var(--status-bad)]/40 bg-[var(--status-bad-wash)] text-[var(--status-bad)] text-sm font-mono">
-              Locked after 4 failed attempts. Retry in {lockoutLeft}s.
+              Too many failed attempts. Retry in {formatCountdown(lockoutLeft)}.
             </div>
           )}
 
@@ -449,12 +548,12 @@ export function DashboardPage() {
                   {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
-              <p className="text-xs text-[var(--text-muted)]">Verified locally against salted Web Crypto SHA-256.</p>
+              <p className="text-xs text-[var(--text-muted)]">Checked on the server. Five wrong attempts lock sign-in for 15 minutes.</p>
             </div>
 
-            <Button type="submit" variant="primary" size="lg" fullWidth disabled={lockoutLeft > 0}>
+            <Button type="submit" variant="primary" size="lg" fullWidth disabled={lockoutLeft > 0 || signingIn}>
               <Lock className="w-4 h-4" />
-              Sign in
+              {signingIn ? 'Signing in…' : 'Sign in'}
             </Button>
 
             {authNote && (
@@ -487,6 +586,9 @@ export function DashboardPage() {
   const contactsCount = leads.filter((l) => l.type === 'contact').length;
   const archivedCount = leads.filter((l) => l.status === 'archived').length;
 
+  const emptyLeadsText = loaded ? 'No records match this view.' : syncError ? 'Messages could not be loaded.' : 'Loading messages…';
+  const emptyAuditText = loaded ? 'No audit events recorded yet.' : syncError ? 'Audit events could not be loaded.' : 'Loading audit events…';
+
   return (
     <div className="min-h-screen bg-[var(--bg-void)] text-[var(--text-primary)]">
       {/* Admin Top Header */}
@@ -517,7 +619,7 @@ export function DashboardPage() {
             >
               {theme === 'dark' ? <Sun className="w-4 h-4 text-[var(--lime)]" /> : <Moon className="w-4 h-4" />}
             </button>
-            <Button size="sm" variant="secondary" onClick={() => logout(false)}>
+            <Button size="sm" variant="secondary" onClick={() => endSession('manual')}>
               <LogOut className="w-3.5 h-3.5" />
               Sign out
             </Button>
@@ -531,12 +633,19 @@ export function DashboardPage() {
           <div>
             <h1 className="font-display text-3xl font-extrabold">Inbound Message Inbox</h1>
             <p className="text-sm text-[var(--text-secondary)] mt-1">
-              Contact enquiries, briefing bookings, and security audit trail stored locally in this browser.
+              Contact enquiries, briefing bookings, and security audit trail, synced across every device.
+            </p>
+            <p className="text-xs font-mono text-[var(--text-muted)] mt-2" aria-live="polite">
+              {lastSyncedAt
+                ? `Synced ${lastSyncedAt.toLocaleTimeString('en-GB')} · refreshes every 30s`
+                : syncing
+                  ? 'Loading messages…'
+                  : 'Not synced yet'}
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Button size="sm" variant="secondary" onClick={addSampleLead}>
-              <Plus className="w-3.5 h-3.5" /> Add sample
+            <Button size="sm" variant="secondary" onClick={() => void refresh()} disabled={syncing}>
+              <RefreshCw className={`w-3.5 h-3.5 ${syncing ? 'animate-spin' : ''}`} /> Refresh
             </Button>
             <Button size="sm" variant="secondary" onClick={exportCsv}>
               <Download className="w-3.5 h-3.5" /> Export CSV
@@ -551,8 +660,24 @@ export function DashboardPage() {
         </div>
 
         {bannerNote && (
-          <div className="px-4 py-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--emerald-wash)] text-sm font-medium text-[var(--emerald-text)]">
-            {bannerNote}
+          <div
+            role="status"
+            className={`px-4 py-2.5 rounded-xl border text-sm font-medium ${
+              bannerNote.tone === 'bad'
+                ? 'border-[var(--status-bad)]/40 bg-[var(--status-bad-wash)] text-[var(--status-bad)]'
+                : 'border-[var(--border-strong)] bg-[var(--emerald-wash)] text-[var(--emerald-text)]'
+            }`}
+          >
+            {bannerNote.text}
+          </div>
+        )}
+
+        {syncError && (
+          <div
+            role="alert"
+            className="px-4 py-2.5 rounded-xl border border-[var(--status-bad)]/40 bg-[var(--status-bad-wash)] text-sm font-medium text-[var(--status-bad)]"
+          >
+            {syncError}
           </div>
         )}
 
@@ -560,7 +685,7 @@ export function DashboardPage() {
         <dl className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
             <dt className="text-xs font-mono text-[var(--text-muted)] uppercase">Records Held</dt>
-            <dd className="mt-1 font-display text-3xl font-extrabold tnum">{leads.length}</dd>
+            <dd className="mt-1 font-display text-3xl font-extrabold tnum">{totalLeads}</dd>
           </div>
           <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5">
             <dt className="text-xs font-mono text-[var(--emerald-text)] uppercase">Unread</dt>
@@ -644,7 +769,7 @@ export function DashboardPage() {
                 {filteredAudit.length === 0 ? (
                   <tr>
                     <td colSpan={5} className="py-8 text-center text-[var(--text-muted)]">
-                      No audit events recorded yet.
+                      {emptyAuditText}
                     </td>
                   </tr>
                 ) : (
@@ -683,7 +808,7 @@ export function DashboardPage() {
                 {filteredLeads.length === 0 ? (
                   <tr>
                     <td colSpan={7} className="py-8 text-center text-[var(--text-muted)]">
-                      No records match this view.
+                      {emptyLeadsText}
                     </td>
                   </tr>
                 ) : (
@@ -722,8 +847,7 @@ export function DashboardPage() {
                           variant="ghost"
                           onClick={() => {
                             if (item.status === 'unread') {
-                              const next = leads.map((l) => (l.id === item.id ? { ...l, status: 'read' as const } : l));
-                              persistLeads(next);
+                              void setLeadStatus(item, 'read');
                               setActiveLead({ ...item, status: 'read' });
                             } else {
                               setActiveLead(item);
@@ -740,6 +864,12 @@ export function DashboardPage() {
             </table>
           )}
         </div>
+
+        {filter !== 'audit' && totalLeads > leads.length && (
+          <p className="text-xs text-[var(--text-muted)]">
+            Showing the newest {leads.length} of {totalLeads} records.
+          </p>
+        )}
       </div>
 
       {/* Lead Detail Modal */}
@@ -785,8 +915,7 @@ export function DashboardPage() {
                   size="sm"
                   variant="secondary"
                   onClick={() => {
-                    const nextStatus = activeLead.status === 'unread' ? ('read' as const) : ('unread' as const);
-                    persistLeads(leads.map((l) => (l.id === activeLead.id ? { ...l, status: nextStatus } : l)));
+                    void setLeadStatus(activeLead, activeLead.status === 'unread' ? 'read' : 'unread');
                     setActiveLead(null);
                   }}
                 >
@@ -797,27 +926,14 @@ export function DashboardPage() {
                   size="sm"
                   variant="secondary"
                   onClick={() => {
-                    const nextStatus = activeLead.status === 'archived' ? ('read' as const) : ('archived' as const);
-                    persistLeads(leads.map((l) => (l.id === activeLead.id ? { ...l, status: nextStatus } : l)));
+                    void setLeadStatus(activeLead, activeLead.status === 'archived' ? 'read' : 'archived');
                     setActiveLead(null);
                   }}
                 >
                   <Archive className="w-3.5 h-3.5" />
                   {activeLead.status === 'archived' ? 'Unarchive' : 'Archive'}
                 </Button>
-                <Button
-                  size="sm"
-                  variant="danger"
-                  onClick={() => {
-                    if (window.confirm('Delete this record permanently?')) {
-                      const removedId = activeLead.id;
-                      persistLeads(leads.filter((l) => l.id !== removedId));
-                      setAuditLogs(appendAudit('RECORD_DELETED', `Record ${removedId} deleted permanently.`, 'INFO'));
-                      setActiveLead(null);
-                      flash(`Deleted ${removedId}.`);
-                    }
-                  }}
-                >
+                <Button size="sm" variant="danger" onClick={() => void handleDelete(activeLead)}>
                   <Trash2 className="w-3.5 h-3.5" />
                   Delete
                 </Button>
@@ -850,10 +966,11 @@ export function DashboardPage() {
                 <ShieldCheck className="w-5 h-5 text-[var(--emerald-text)]" />
                 Change master passcode
               </h2>
-              <button type="button" onClick={() => setPassModalOpen(false)} className="p-1 cursor-pointer">
+              <button type="button" onClick={closePassModal} aria-label="Close" className="p-1 cursor-pointer">
                 <X className="w-4 h-4" />
               </button>
             </div>
+            <p className="text-xs text-[var(--text-muted)]">Applies to every device. Other signed-in devices are signed out.</p>
 
             <input
               type="password"
@@ -861,6 +978,7 @@ export function DashboardPage() {
               placeholder="Current passcode"
               value={currPass}
               onChange={(e) => setCurrPass(e.target.value)}
+              autoComplete="current-password"
               className="w-full h-11 px-3.5 rounded-xl border border-[var(--border-medium)] bg-[var(--bg-void)] text-sm"
             />
             <input
@@ -870,6 +988,7 @@ export function DashboardPage() {
               placeholder="New passcode (min 8 chars)"
               value={newPass}
               onChange={(e) => setNewPass(e.target.value)}
+              autoComplete="new-password"
               className="w-full h-11 px-3.5 rounded-xl border border-[var(--border-medium)] bg-[var(--bg-void)] text-sm"
             />
             <input
@@ -879,15 +998,16 @@ export function DashboardPage() {
               placeholder="Confirm new passcode"
               value={confPass}
               onChange={(e) => setConfPass(e.target.value)}
+              autoComplete="new-password"
               className="w-full h-11 px-3.5 rounded-xl border border-[var(--border-medium)] bg-[var(--bg-void)] text-sm"
             />
             {passModalErr && <p className="text-xs text-[var(--status-bad)]">{passModalErr}</p>}
             <div className="flex justify-end gap-2 pt-2">
-              <Button type="button" size="sm" variant="ghost" onClick={() => setPassModalOpen(false)}>
+              <Button type="button" size="sm" variant="ghost" onClick={closePassModal}>
                 Cancel
               </Button>
-              <Button type="submit" size="sm" variant="primary">
-                Save passcode
+              <Button type="submit" size="sm" variant="primary" disabled={savingPass}>
+                {savingPass ? 'Saving…' : 'Save passcode'}
               </Button>
             </div>
           </form>

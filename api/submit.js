@@ -2,7 +2,12 @@
  * Farvex AI // Inbound Dispatch Serverless Node
  * Fortified with IP Rate Limiting, CORS Origin Verification,
  * Anti-Bot Honeypot Traps, Input Sanitization & HTML Entity Encoding.
+ * Every accepted lead is stored in Redis so the admin dashboard shows
+ * the same inbox on every device (see api/admin.js).
  */
+
+const store = require('./_lib/store.js');
+const leads = require('./_lib/leads.js');
 
 // In-Memory Rate Limiting Cache (IP -> Array of timestamps)
 const rateLimitMap = new Map();
@@ -128,7 +133,6 @@ module.exports = async function handler(req, res) {
       company,
       scope,
       message,
-      timestamp,
       _farvex_hp_node,
       _render_ts
     } = body;
@@ -173,8 +177,9 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ error: 'Invalid email address format.' });
     }
 
-    const payloadId = 'FX-' + (safeType === 'booking' ? 'BOOK-' : 'MSG-') + Math.random().toString(36).substring(2, 8).toUpperCase();
-    const submissionTime = timestamp || new Date().toISOString();
+    const payloadId = leads.newLeadId(safeType);
+    // Server clock, not the client's: it orders the shared inbox and is printed raw in the email.
+    const submissionTime = new Date().toISOString();
 
     // HTML-Escaped fields for Email Template
     const safeNameHtml = escapeHtml(trimmedName);
@@ -184,10 +189,33 @@ module.exports = async function handler(req, res) {
     const safeMessageHtml = escapeHtml(trimmedMessage) || 'No additional notes.';
     const safePayloadId = escapeHtml(payloadId);
 
-    // 4. Send Email via Resend API if Key Available
+    // 4. Store the lead so every admin device sees the same inbox
+    const storageConfigured = store.isConfigured();
+    let stored = false;
+    if (storageConfigured) {
+      try {
+        await leads.saveLead({
+          id: payloadId,
+          type: safeType,
+          name: trimmedName,
+          email: trimmedEmail,
+          company: trimmedCompany,
+          scope: trimmedScope,
+          message: trimmedMessage,
+          timestamp: submissionTime,
+          status: 'unread'
+        });
+        stored = true;
+      } catch (err) {
+        console.error('[FARVEX SECURITY] Lead store error:', err);
+      }
+    }
+
+    // 5. Send Email via Resend API if Key Available
+    let emailed = false;
     if (process.env.RESEND_API_KEY) {
       try {
-        await fetch('https://api.resend.com/emails', {
+        const emailResponse = await fetch('https://api.resend.com/emails', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -222,24 +250,38 @@ module.exports = async function handler(req, res) {
             `
           })
         });
+        emailed = emailResponse.ok;
+        if (!emailResponse.ok) {
+          console.error('[FARVEX SECURITY] Resend API rejected the email with HTTP', emailResponse.status);
+        }
       } catch (err) {
         console.error('[FARVEX SECURITY] Resend API Error:', err);
       }
     }
 
-    // 5. Dispatch to Webhooks if Configured
+    // 6. Dispatch to Webhooks if Configured
+    let notified = false;
     if (process.env.DISCORD_WEBHOOK) {
       try {
-        await fetch(process.env.DISCORD_WEBHOOK, {
+        const webhookResponse = await fetch(process.env.DISCORD_WEBHOOK, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             content: `⚡ **New Farvex AI ${safeType === 'booking' ? 'Consultation Booking' : 'Uplink Message'}**\n**Name:** ${sanitizeWebhookContent(trimmedName)}\n**Email:** ${sanitizeWebhookContent(trimmedEmail)}\n**Company:** ${sanitizeWebhookContent(trimmedCompany || 'N/A')}\n**Scope:** ${sanitizeWebhookContent(trimmedScope || 'General')}\n**ID:** \`${payloadId}\`\n**Payload:**\n\`\`\`\n${sanitizeWebhookContent(trimmedMessage || 'No notes.')}\n\`\`\``
           })
         });
+        notified = webhookResponse.ok;
       } catch (err) {
         console.error('[FARVEX SECURITY] Discord Webhook Error:', err);
       }
+    }
+
+    // Tell the visitor when no configured channel accepted the lead, so they can email directly
+    const anyChannelConfigured = storageConfigured || Boolean(process.env.RESEND_API_KEY) || Boolean(process.env.DISCORD_WEBHOOK);
+    if (!anyChannelConfigured) {
+      console.warn('[FARVEX SECURITY] No lead channel configured; submission', payloadId, 'was not recorded.');
+    } else if (!stored && !emailed && !notified) {
+      return res.status(502).json({ error: 'Your message could not be recorded right now. Please email farvexai@gmail.com directly.' });
     }
 
     return res.status(200).json({

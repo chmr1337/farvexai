@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "node test_security.js"
+    "test": "node test_security.js && node test_admin_api.js"
   },
   "repository": {
     "type": "git",
