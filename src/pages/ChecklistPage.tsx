@@ -4,7 +4,7 @@ import { useT } from '../context/AppContext';
 import { Page } from '../site/Shell';
 import { Closing } from '../site/Closing';
 import { Html } from '../site/Html';
-import { usePageMeta } from '../site/usePageMeta';
+import { useRouteMeta } from '../site/usePageMeta';
 import { checksWindow, reportChecks } from '../site/frags-b';
 
 /*
@@ -100,14 +100,7 @@ function Verified({ on, onToggle, label, className = '' }: { on: boolean; onTogg
 export function ChecklistPage() {
   const { lang, t } = useT();
   const isNl = lang === 'nl';
-  usePageMeta(
-    t('Pre-deployment checklist: five security checks | Farvex AI', 'Checklist vóór livegang: vijf beveiligingscontroles | Farvex AI'),
-    t(
-      'Five security checks before a release goes live: authorization, reset-token expiry, input validation, CORS and rate limiting, each with a sandbox you can run.',
-      'Vijf beveiligingscontroles voordat een release live gaat: autorisatie, verlopen hersteltokens, invoervalidatie, CORS en snelheidslimieten, elk met een sandbox.'
-    ),
-    '/pre-deployment-checklist'
-  );
+  useRouteMeta('/pre-deployment-checklist');
 
   const [checked, setChecked] = useState<boolean[]>(() => {
     try {

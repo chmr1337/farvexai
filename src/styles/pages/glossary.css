@@ -1,0 +1,120 @@
+/*
+  /glossary (src/pages/GlossaryPage.tsx). Every rule sits under one of the page's own ids (#fg-hero, #terms)
+  or an fg- class, so it never reaches another page (Vite bundles every page's CSS into one file). The
+  pinned-chapters section (#lifecycle) shares the home page's #flow rules in site.css. Only what the kit
+  leaves to the page: the window in the hero's lit frame, the confidence values in the code screen, and the
+  terms document with its sticky contents list.
+*/
+
+/* ------------------------------------------------------------------ hero: centred */
+/* the UI in the frame takes the page's own colours (the frame hands the ground's to the effect, not to the UI) */
+#fg-hero .hero__window > .ly-piece {
+  --fx-bg: var(--bg); --fx-surface: var(--surface); --fx-ink: var(--ink); --fx-muted: var(--muted);
+  --fx-accent: var(--accent); --fx-accent-ink: var(--accent-ink);
+  --ui-font: var(--font-text); --ui-mono: var(--font-mono); --ui-radius: var(--r-md);
+}
+
+/* the window: its bar, the questions column (context, it may run into the fade) and the answer, which
+   ends in the window's top 260px, above the fade */
+.fg-win { overflow: hidden; text-align: left; font-size: 13px; line-height: 20px; color: var(--u-ink); }
+.fg-win__bar { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 14px; border-bottom: 1px solid var(--u-line); background: var(--u-fill); }
+.fg-win__crumb { display: inline-flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; color: var(--u-muted); white-space: nowrap; }
+.fg-win__crumb .ui-brand { width: 14px; height: 14px; flex: none; color: var(--u-ink); }
+.fg-win__crumb i { font-style: normal; }
+.fg-win__crumb b { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 500; color: var(--u-ink); }
+.fg-win__meta { flex: none; color: var(--u-muted); white-space: nowrap; }
+.fg-win__body { display: grid; grid-template-columns: 252px minmax(0, 1fr); min-height: 420px; }
+.fg-win__list { display: grid; align-content: start; gap: 2px; padding: 10px; border-right: 1px solid var(--u-line); }
+.fg-win__q { display: flex; align-items: center; gap: 8px; height: 34px; margin-bottom: 6px; padding: 0 10px; border-radius: 9px; background: var(--u-fill); color: var(--u-soft); }
+.fg-win__q .ui-icon { width: 14px; height: 14px; }
+.fg-win__t { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 1px 10px; padding: 9px 8px; border-radius: 9px; }
+.fg-win__t.is-on { background: var(--u-fill-2); }
+.fg-win__ico { grid-row: 1 / span 2; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--u-fill); color: var(--u-muted); }
+.fg-win__ico .ui-icon { width: 14px; height: 14px; }
+.fg-win__t b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.fg-win__t time { color: var(--u-soft); }
+.fg-win__t > span:last-child { grid-column: 2 / -1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--u-muted); }
+.fg-win__convo { display: grid; align-content: start; gap: 10px; min-width: 0; padding: 16px 20px; }
+.fg-win .ui-msg--me { max-width: 78%; }
+.fg-win .ui-msg--bot { max-width: 90%; }
+.fg-win__tool { display: flex; align-items: center; gap: 8px; color: var(--u-muted); }
+.fg-win__tool .ui-icon { width: 14px; height: 14px; }
+.fg-win__src { display: inline-flex; align-items: center; gap: 6px; justify-self: start; margin-top: 8px; padding: 3px 8px; border-radius: 6px; background: var(--u-fill); color: var(--u-muted); font-size: 12px; line-height: 18px; }
+.fg-win__src .ui-icon { width: 13px; height: 13px; }
+.fg-win .ui-msg__col { display: grid; justify-items: start; }
+.fg-win__acts { display: flex; flex-wrap: wrap; gap: 8px; padding-left: 32px; }
+/* a phone: the exchange alone (no questions column, no bar label, no tool line), its words full width */
+@media (max-width: 639px) {
+  .fg-win__body { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .fg-win__list, .fg-win__meta, .fg-win__tool { display: none; }
+  .fg-win__convo { padding: 12px 14px 16px; }
+  .fg-win .ui-msg--me, .fg-win .ui-msg--bot { max-width: 100%; }
+  .fg-win__acts { padding-left: 0; }
+}
+
+/* ------------------------------------------------------------------ lifecycle: the confidence beside each field read */
+/* each line: the key and value on the left, the confidence in a column on the right. The window narrows
+   with its stage (.fit: 370px at 1024, under 300px on a tablet or phone), so the stage is a container:
+   under 440px the window drops the PDF tab, sets its lines a size smaller, and a long value wraps whole onto
+   the next line (indented under its key) instead of being cut by the window's edge */
+#lifecycle .stage > .fit { container-type: inline-size; }
+#lifecycle .ui-code__ln { display: flex; align-items: baseline; gap: 12px; }
+#lifecycle .fg-kv { flex: 1 1 auto; min-width: 0; white-space: pre-wrap; padding-left: 4ch; text-indent: -4ch; }
+#lifecycle .fg-v { white-space: nowrap; }
+#lifecycle .fg-conf { flex: none; color: var(--u-soft); }
+#lifecycle .ui-code__ln.is-mark .fg-conf { color: var(--u-accent-text); font-weight: 600; }
+#lifecycle .ui-code__tab { white-space: nowrap; }
+@container (max-width: 439px) {
+  #lifecycle .ui-code__tab + .ui-code__tab { display: none; }
+  #lifecycle .ui-code__pre { font-size: 12px; }
+  #lifecycle .ui-code__ln { padding: 0 12px 0 38px; }
+  #lifecycle .ui-code__ln::before { width: 24px; }
+  #lifecycle .ui-code__hint { height: auto; min-height: 40px; padding-block: 8px; }
+}
+
+/* ------------------------------------------------------------------ terms: the document (data-screen="free"), as long as it is */
+main > section#terms { height: auto; min-height: 0; }
+main > section#terms > .wrap { height: auto; }
+#terms { padding-bottom: var(--s-9); }
+#terms .fg-doc__head { align-items: end; row-gap: var(--s-4); margin-bottom: var(--s-8); }
+#terms .fg-doc__head > * { margin: 0; }
+#terms .fg-doc__head p { max-width: 46ch; }
+@media (max-width: 639px) { #terms .fg-doc__head { margin-bottom: var(--s-7); } }
+
+/* the contents: the five groups, each one link with its terms named under it, sticky on a wide screen */
+.fg-toc { display: grid; align-content: start; gap: var(--s-4); }
+.fg-toc > .t-label { margin: 0; color: var(--muted); }
+.fg-toc ol { list-style: none; margin: 0; padding: 0; display: grid; }
+.fg-toc a {
+  display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 2px var(--s-2); align-items: baseline;
+  min-height: 44px; padding: var(--s-3) 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none;
+}
+.fg-toc li:last-child a { border-bottom: 1px solid var(--line); }
+.fg-toc__num { font: 500 12px/1 var(--font-mono); color: var(--muted); }
+.fg-toc__name { font-size: var(--t-small); font-weight: 500; }
+.fg-toc__terms { grid-column: 2; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.fg-toc a:hover .fg-toc__name { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+@media (min-width: 1024px) { .fg-toc { position: sticky; top: calc(var(--nav-h, 72px) + var(--s-6)); align-self: start; } }
+@media (max-width: 1023px) { .fg-toc { margin-bottom: var(--s-7); } }
+
+/* the groups: a heading with its count, then the terms as a definition list on ruled rows */
+.fg-groups { display: grid; gap: var(--s-8); min-width: 0; }
+.fg-group { scroll-margin-top: calc(var(--nav-h, 72px) + var(--s-5)); }
+.fg-group__h { margin: 0 0 var(--s-4); }
+.fg-terms { margin: 0; border-top: 1px solid var(--line-strong); }
+.fg-term { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s-2) var(--gutter); padding-block: var(--s-6); border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--nav-h, 72px) + var(--s-5)); }
+.fg-term dt { margin: 0; font: var(--display-weight) 20px/1.3 var(--font-display); letter-spacing: -0.01em; }
+.fg-term dd { display: grid; gap: var(--s-3); margin: 0; min-width: 0; }
+.fg-term dd > p { margin: 0; max-width: 62ch; color: var(--muted); line-height: 1.65; }
+.fg-term .fg-term__see { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-5); color: var(--ink); font-size: var(--t-small); }
+.fg-term .fg-term__see > span { color: var(--muted); }
+.fg-term .fg-term__see .link { font-size: var(--t-small); }
+/* the term a link landed on is lit for a moment */
+.fg-term:target { background: linear-gradient(90deg, color-mix(in oklab, var(--accent) 12%, transparent), transparent 70%); }
+@media (max-width: 1023px) {
+  .fg-term { grid-template-columns: minmax(0, 1fr); padding-block: var(--s-5); }
+}
+@media (max-width: 639px) {
+  .fg-groups { gap: var(--s-7); }
+  .fg-term dt { font-size: 18px; }
+}

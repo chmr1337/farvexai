@@ -5,19 +5,12 @@ import { Page } from '../site/Shell';
 import { Closing, ARROW } from '../site/Closing';
 import { FarvexMark } from '../site/Brand';
 import { Html, v } from '../site/Html';
-import { usePageMeta } from '../site/usePageMeta';
+import { useRouteMeta } from '../site/usePageMeta';
 import { cloudApps, euCloudNotify, guardrailToggles, layerPipeline, onPremChecks } from '../site/frags-a';
 
 export function ArchitecturePage() {
   const { t } = useT();
-  usePageMeta(
-    t('Farvex AI architecture: five layers from PDF to ledger', 'Farvex AI-architectuur: vijf lagen van pdf tot grootboek'),
-    t(
-      'How Farvex moves a document through five layers, from the ingestion gateway to a two-phase ERP commit and a SHA-256 audit log, hosted in NL, DE or FR or on your own servers.',
-      'Hoe Farvex een document door vijf lagen leidt, van de ingestion-gateway tot een two-phase ERP-commit en een SHA-256-auditlog, gehost in NL, DE of FR of op uw eigen servers.'
-    ),
-    '/architecture'
-  );
+  useRouteMeta('/architecture');
 
   const h1 = t('Five layers from PDF to ledger', 'Vijf lagen van pdf tot grootboek');
 

@@ -1,0 +1,102 @@
+/*
+  /invoice-cost-calculator (src/pages/CalculatorPage.tsx). Every rule sits under one of the page's own ids
+  (#cx-hero, #calculator, #steps, #method) or a cx- class, so it never reaches another page (Vite bundles
+  every page's CSS into one file). The marquee row shares the home page's #formats rules in site.css. Only
+  what the kit leaves to the page: the result cards inside the collage, the form's two columns and its
+  results panel, and the sums.
+*/
+
+/* ------------------------------------------------------------------ hero triptych: the headline, the result cards in the collage */
+/* the Dutch headline breaks only where the copy puts a soft hyphen (Kosten-calculator), never mid-syllable */
+#cx-hero h1 { hyphens: manual; -webkit-hyphens: manual; }
+/* the collage's size never comes from its pieces (all absolute), so it can be a size container: the cards'
+   type scales with the collage, from a phone's 350px to the 650px column at 1440 */
+#cx-hero .ly-collage { container-type: size; }
+.cx-p { display: flex; flex-direction: column; justify-content: flex-start; gap: clamp(4px, 1.2cqh, 10px); padding: clamp(12px, 3.2cqw, 22px); color: var(--ink); }
+.cx-p__label { font-size: clamp(11px, 2.1cqw, 14px); line-height: 1.3; font-weight: 500; color: var(--muted); }
+.cx-p__num { margin-top: auto; font: var(--display-weight) clamp(24px, 7.6cqw, 58px)/1 var(--font-display); letter-spacing: -0.035em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* a KPI card sets its figure at the foot; a card with a chart, a meter or a split there keeps it under the label */
+.cx-p--top .cx-p__num { margin-top: 0; }
+.cx-p__sub { font-size: clamp(11px, 1.9cqw, 13px); line-height: 1.35; color: var(--muted); }
+/* a dark card and the accent card: the kit's ground classes hand them their tokens */
+.cx-p.ground-inverse { background: var(--surface); }
+.cx-p--accent { background: var(--accent); }
+.cx-p--accent .cx-p__label { color: color-mix(in oklab, var(--accent-ink) 78%, var(--accent)); }
+.cx-p--accent .cx-p__num { color: var(--accent-ink); }
+/* twelve months as bars at the card's foot (the pause disc may stand on them, never on a word) */
+.cx-p__bars { display: flex; align-items: flex-end; gap: 3%; flex: 1 1 auto; min-height: 0; margin-top: auto; }
+.cx-p__bars i { flex: 1 1 0; border-radius: 3px 3px 0 0; background: color-mix(in oklab, var(--accent) 70%, var(--surface)); }
+.cx-p__bars i:last-child { background: var(--accent); }
+/* the minutes split into handling and corrections */
+.cx-p__split { display: grid; gap: clamp(6px, 1.4cqh, 10px); margin-top: auto; }
+.cx-p__track { display: flex; height: clamp(8px, 1.6cqh, 12px); border-radius: 99px; overflow: hidden; background: color-mix(in oklab, var(--ink) 10%, transparent); }
+.cx-p__track i { display: block; height: 100%; }
+.cx-p__track i:first-child { background: var(--accent); }
+.cx-p__track i:last-child { flex: 1 1 auto; background: var(--p-inv-bg); }
+.cx-p__legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; font-size: clamp(11px, 1.9cqw, 13px); color: var(--muted); }
+/* the share as a meter */
+.cx-p__meter { display: block; height: 8px; margin-top: auto; border-radius: 99px; background: color-mix(in oklab, var(--ink) 10%, transparent); overflow: hidden; }
+.cx-p__meter i { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+/* the corrections as ruled rows */
+.cx-p--list ul { list-style: none; margin: auto 0 0; padding: 0; display: grid; }
+.cx-p--list li { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-block: clamp(5px, 1.4cqh, 10px); border-top: 1px solid var(--line); font-size: clamp(11px, 2cqw, 14px); }
+.cx-p--list li span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-p--list li b { font: 600 clamp(12px, 2.3cqw, 16px)/1 var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* ------------------------------------------------------------------ calculator: the form on two columns, the results beside it */
+#calculator .cx__head { align-items: end; row-gap: var(--s-4); margin-bottom: var(--s-7); }
+#calculator .cx__head > * { margin: 0; }
+#calculator .cx__head p { max-width: 46ch; }
+#calculator .cx__body { align-items: start; row-gap: var(--s-7); }
+/* two columns of span-3 on the page's grid; each field spans three rows of the form (label, input, note) as a
+   subgrid, so the inputs side by side share one line even when one label wraps */
+.cx-form { --error: color-mix(in oklab, #d92d20 72%, var(--ink)); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 0; align-content: start; }
+.cx-form .field { grid-row: span 3; grid-template-rows: subgrid; row-gap: var(--s-2); align-content: start; padding-bottom: var(--s-5); }
+.cx-form .field > label { align-self: end; }
+.cx-form .field input { font-variant-numeric: tabular-nums; }
+.cx-note { display: grid; align-content: start; gap: var(--s-2); }
+.cx-note > p { margin: 0; }
+.cx-help { font-weight: 400; color: var(--muted); line-height: 1.45; }
+/* the results on the page's surface, the cost per invoice set large */
+.cx-out { display: grid; align-content: start; gap: var(--s-3); padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); }
+.cx-out > p { margin: 0; }
+.cx-out__label { font-size: var(--t-small); font-weight: 500; color: var(--muted); }
+/* the figure at the h2's size, never above it: the section keeps one heading */
+.cx-out__big { font: var(--display-weight) var(--t-h2)/1 var(--font-display); letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+.cx-out__sub { font-size: var(--t-small); color: var(--muted); }
+.cx-out__rows { display: grid; margin: var(--s-3) 0 0; border-top: 1px solid var(--line); }
+.cx-out__rows > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); padding-block: var(--s-3); border-bottom: 1px solid var(--line); }
+.cx-out__rows dt { font-size: var(--t-small); color: var(--muted); }
+.cx-out__rows dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cx-out__rows > .cx-out__save { border-bottom: 0; padding-block: var(--s-4) 0; }
+.cx-out__rows > .cx-out__save dt { color: var(--ink); font-weight: 500; }
+.cx-out__rows > .cx-out__save dd { font: var(--display-weight) 28px/1 var(--font-display); letter-spacing: -0.02em; }
+.cx-out__note { font-size: 13px; color: var(--muted); }
+.cx-out > .link { justify-self: start; margin-top: var(--s-2); }
+@media (max-width: 1023px) {
+  #calculator .cx__body > .cx-out { grid-column: 1 / -1; }
+  #calculator .cx__body > .cx-form { grid-column: 1 / -1; }
+}
+/* a phone: one column, and the six fields with the results fit the section's two screens */
+@media (max-width: 639px) {
+  .cx-form { grid-template-columns: minmax(0, 1fr); }
+  .cx-form .field { padding-bottom: var(--s-4); }
+  #calculator .cx__head { margin-bottom: var(--s-5); }
+  #calculator .cx__body { row-gap: var(--s-3); }
+  .cx-out { gap: var(--s-2); padding: var(--s-4); }
+  .cx-out__rows > div { padding-block: var(--s-2); }
+}
+
+/* ------------------------------------------------------------------ method: the sums in mono, the example and what is left out under them */
+#method .cx-method { align-items: start; row-gap: var(--s-7); }
+.cx-method__sums { display: grid; gap: var(--s-6); }
+.cx-sums { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line-strong); counter-reset: sum; }
+.cx-sums li { counter-increment: sum; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--s-3); padding-block: var(--s-4); border-bottom: 1px solid var(--line); font: 400 15px/1.55 var(--font-mono); letter-spacing: -0.01em; }
+.cx-sums li::before { content: counter(sum); color: var(--muted); }
+.cx-example { display: grid; gap: var(--s-2); padding: var(--s-5); border-radius: var(--r-md); background: var(--surface); }
+.cx-example > p { margin: 0; }
+.cx-example > p:not(.t-label) { font-variant-numeric: tabular-nums; line-height: 1.6; }
+.cx-left { display: grid; gap: var(--s-2); }
+.cx-left h3 { margin: 0; font-size: var(--t-h3); }
+.cx-left p { margin: 0; max-width: 60ch; color: var(--muted); }
+@media (max-width: 639px) { .cx-sums li { font-size: 14px; grid-template-columns: 24px minmax(0, 1fr); } }

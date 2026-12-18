@@ -4,7 +4,7 @@ import { useApp, useT } from '../context/AppContext';
 import { SITE_INFO } from '../data/siteData';
 import { Page } from '../site/Shell';
 import { Closing, ARROW } from '../site/Closing';
-import { usePageMeta } from '../site/usePageMeta';
+import { useRouteMeta } from '../site/usePageMeta';
 
 /*
   /privacy, /terms and /cookies. One layout for the three: one document section (data-screen="free": a legal
@@ -88,14 +88,7 @@ function OtherDocs({ current }: { current: 'privacy' | 'terms' | 'cookies' }) {
 export function PrivacyPage() {
   const { lang, t } = useT();
   const isNl = lang === 'nl';
-  usePageMeta(
-    t('Privacy & Data Protection | Farvex AI', 'Privacy en Gegevensbescherming | Farvex AI'),
-    t(
-      'How Farvex AI handles personal data under the GDPR, the EU AI Act and the Dutch Telecommunications Act, and your rights.',
-      'Hoe Farvex AI persoonsgegevens verwerkt onder de AVG, de Europese AI Act en de Telecommunicatiewet, en uw rechten.'
-    ),
-    '/privacy'
-  );
+  useRouteMeta('/privacy');
 
   const entries: Entry[] = [
     {
@@ -241,14 +234,7 @@ export function PrivacyPage() {
 export function TermsPage() {
   const { lang, t } = useT();
   const isNl = lang === 'nl';
-  usePageMeta(
-    t('Terms of Service | Farvex AI', 'Algemene Voorwaarden | Farvex AI'),
-    t(
-      'The commercial terms for proposals, MVP sprints and production deployments with Farvex AI.',
-      'De voorwaarden voor voorstellen, MVP-sprints en productie-implementaties met Farvex AI.'
-    ),
-    '/terms'
-  );
+  useRouteMeta('/terms');
 
   const sections: Array<[string, string, string]> = isNl
     ? [
@@ -287,14 +273,7 @@ export function CookiesPage() {
   const isNl = lang === 'nl';
   const [checked, setChecked] = useState(telemetryEnabled);
   const [savedMsg, setSavedMsg] = useState<string | null>(null);
-  usePageMeta(
-    t('Cookies & Local Storage | Farvex AI', 'Cookies & Lokale Opslag | Farvex AI'),
-    t(
-      'What Farvex stores in your browser, why it is there and how to change it.',
-      'Wat Farvex in uw browser bewaart, waarom het daar staat en hoe u dit aanpast.'
-    ),
-    '/cookies'
-  );
+  useRouteMeta('/cookies');
 
   useEffect(() => {
     setChecked(telemetryEnabled);

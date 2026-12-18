@@ -3,7 +3,7 @@ import { useT } from '../context/AppContext';
 import { Page } from '../site/Shell';
 import { Closing } from '../site/Closing';
 import { Html, v } from '../site/Html';
-import { usePageMeta } from '../site/usePageMeta';
+import { useRouteMeta } from '../site/usePageMeta';
 import { MARK } from '../site/frags';
 import { agentToggles, auditWindow, freezeNotify } from '../site/frags-b';
 
@@ -16,14 +16,7 @@ import { agentToggles, auditWindow, freezeNotify } from '../site/frags-b';
 */
 export function SecurityPage() {
   const { t } = useT();
-  usePageMeta(
-    t('Security: EU hosting, encryption and audit logs | Farvex AI', 'Beveiliging: EU-hosting, versleuteling en auditlogs | Farvex AI'),
-    t(
-      'Farvex security: EU data residency in NL, DE and FR, AES-256 at rest, TLS 1.3 in transit, single-tenant compute, append-only audit logs and your own servers as an option.',
-      'Farvex-beveiliging: dataresidentie in NL, DE en FR, AES-256 in opslag, TLS 1.3 onderweg, single-tenant rekenkracht, append-only auditlogs en uw eigen servers als optie.'
-    ),
-    '/security'
-  );
+  useRouteMeta('/security');
 
   const controls: Array<[string, string, string]> = [
     [t('Legally binding', 'Juridisch bindend'), t('Zero training on client data', 'Niet trainen op klantdata'), t('Never used to train or fine-tune outside models.', 'Nooit gebruikt om externe modellen te trainen of te verfijnen.')],

@@ -3,7 +3,7 @@ import { useT } from '../context/AppContext';
 import { Page } from '../site/Shell';
 import { Closing } from '../site/Closing';
 import { Html, v } from '../site/Html';
-import { usePageMeta } from '../site/usePageMeta';
+import { useRouteMeta } from '../site/usePageMeta';
 import { billsWindow, exceptionCursor, freightNotify, ledgerChecks, reconWindow } from '../site/frags-b';
 
 /*
@@ -15,14 +15,7 @@ import { billsWindow, exceptionCursor, freightNotify, ledgerChecks, reconWindow 
 */
 export function CaseStudiesPage() {
   const { t } = useT();
-  usePageMeta(
-    t('Case studies: EuroFreight and Nexus | Farvex AI', 'Praktijkvoorbeelden: EuroFreight en Nexus | Farvex AI'),
-    t(
-      'Two Farvex deployments measured end to end: 12,000 freight bills a month into Exact Online at EuroFreight, and VAT reconciliation for 400+ firms at Nexus.',
-      'Twee Farvex-implementaties, gemeten van begin tot eind: 12.000 vrachtbrieven per maand in Exact Online bij EuroFreight en btw-afstemming voor 400+ bedrijven bij Nexus.'
-    ),
-    '/case-studies'
-  );
+  useRouteMeta('/case-studies');
 
   const overall: Array<[string, string]> = [
     ['88%', t('cut from document handling', 'minder tijd aan documenten')],

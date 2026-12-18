@@ -3,21 +3,14 @@ import { useT } from '../context/AppContext';
 import { Page } from '../site/Shell';
 import { Closing, ARROW } from '../site/Closing';
 import { Html, v } from '../site/Html';
-import { usePageMeta } from '../site/usePageMeta';
+import { useRouteMeta } from '../site/usePageMeta';
 import { archiveSearch, customsThread, invoiceChecks, invoiceDoc, ledgerNotify, morningFiles, threadsWindow } from '../site/frags';
 import { cloudApps, euCloudNotify, onPremChecks } from '../site/frags-a';
 import { replyNote } from '../site/frags-c';
 
 export function HomePage() {
   const { t } = useT();
-  usePageMeta(
-    t('Farvex AI: the AI back office for logistics and finance', 'Farvex AI: de AI-backoffice voor logistiek en finance'),
-    t(
-      'Farvex agents read freight bills, invoices and customs papers, check every field and book them in Exact Online or SAP. Live in 2 to 4 weeks, hosted in the EU.',
-      'Farvex-agents lezen vrachtbrieven, facturen en douanepapieren, controleren elk veld en boeken ze in Exact Online of SAP. Live in 2 tot 4 weken, gehost in de EU.'
-    ),
-    '/'
-  );
+  useRouteMeta('/');
 
   const formats = t(
     'Freight bills|Purchase invoices|Customs annexes|Bills of lading|Line-item tables|UBL invoices|Contracts|Manuals|Mail archives',

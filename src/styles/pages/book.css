@@ -50,6 +50,8 @@
 
 /* ------------------------------------------------------------------ covers: steps */
 .fb .fb-steps .panel { --p-h: 336px; }
+/* a short wide screen (a 1280x800 laptop): shorter panels, so the three steps end on the section's one screen */
+@media (min-width: 1280px) and (max-height: 860px) { .fb .fb-steps .panel { --p-h: 296px; } }
 .fb .fb-steps .card > .step-num + h3 { margin-top: var(--s-4); }
 @media (max-width: 639px) { .fb .fb-steps .panel { --p-h: 280px; } }
 

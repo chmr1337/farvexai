@@ -6,7 +6,7 @@ import { FarvexMark } from '../site/Brand';
 import { Page } from '../site/Shell';
 import { Closing, ARROW } from '../site/Closing';
 import { Html, v } from '../site/Html';
-import { usePageMeta } from '../site/usePageMeta';
+import { useRouteMeta } from '../site/usePageMeta';
 import { briefingWindow, processApps, scopeChecks, volumeStat } from '../site/frags-c';
 import { dispatchLead, EMAIL_REGEX } from '../utils/leadSubmit';
 
@@ -30,14 +30,7 @@ function syncValidity(form: HTMLFormElement) {
 
 export function BookPage() {
   const { t } = useT();
-  usePageMeta(
-    t('Book a 45-minute briefing | Farvex AI', 'Plan een briefing van 45 minuten | Farvex AI'),
-    t(
-      'Map one workflow with a Farvex engineer in 45 minutes: where the documents come in, the throughput and cost, and a one-page scope. No cost, by video or in the Rotterdam region.',
-      'Breng één workflow in kaart met een Farvex-engineer in 45 minuten: waar de documenten binnenkomen, de doorvoer en kosten, en een scope van één pagina. Kosteloos, via video of in de regio Rotterdam.'
-    ),
-    '/book'
-  );
+  useRouteMeta('/book');
 
   const renderTsRef = useRef<number>(Date.now());
   const statusRef = useRef<HTMLParagraphElement>(null);

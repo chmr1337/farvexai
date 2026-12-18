@@ -3,19 +3,12 @@ import { useT } from '../context/AppContext';
 import { Page } from '../site/Shell';
 import { Closing } from '../site/Closing';
 import { Html, v } from '../site/Html';
-import { usePageMeta } from '../site/usePageMeta';
+import { useRouteMeta } from '../site/usePageMeta';
 import { agentsWindow, archiveChat, ceilingSlider, driftTerminal, parserCode, riskStat, workflowNotify } from '../site/frags-a';
 
 export function SolutionsPage() {
   const { t } = useT();
-  usePageMeta(
-    t('Farvex AI: six agents for logistics and finance paperwork', 'Farvex AI: zes agents voor papierwerk in logistiek en finance'),
-    t(
-      'Six agents that read freight bills, run workflows in Exact Online, SAP and AFAS, stop at your limits, score payments and search your archive.',
-      'Zes agents die vrachtbrieven lezen, workflows draaien in Exact Online, SAP en AFAS, stoppen bij uw grenzen, betalingen scoren en uw archief doorzoeken.'
-    ),
-    '/solutions'
-  );
+  useRouteMeta('/solutions');
 
   const figures: Array<[string, string]> = [
     ['94 ms', t('median time to read a page', 'mediane tijd om een pagina te lezen')],

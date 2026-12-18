@@ -6,7 +6,7 @@ import { SITE_INFO } from '../data/siteData';
 import { Page } from '../site/Shell';
 import { Closing } from '../site/Closing';
 import { Html } from '../site/Html';
-import { usePageMeta } from '../site/usePageMeta';
+import { useRouteMeta } from '../site/usePageMeta';
 import { replyNote, workflowsWindow } from '../site/frags-c';
 import { dispatchLead, EMAIL_REGEX } from '../utils/leadSubmit';
 
@@ -32,14 +32,7 @@ function syncValidity(form: HTMLFormElement) {
 
 export function ContactPage() {
   const { t, lang } = useT();
-  usePageMeta(
-    t('Contact a Farvex engineer | Farvex AI', 'Contact met een Farvex-engineer | Farvex AI'),
-    t(
-      'Describe one workflow and a Farvex engineer replies within two working hours. Email farvexai@gmail.com or call +31 6 39760295, weekdays 09:00 to 18:00 CET.',
-      'Beschrijf één workflow en een Farvex-engineer antwoordt binnen twee werkuren. Mail farvexai@gmail.com of bel +31 6 39760295, werkdagen 09:00 tot 18:00 CET.'
-    ),
-    '/contact'
-  );
+  useRouteMeta('/contact');
 
   const renderTsRef = useRef<number>(Date.now());
   const statusRef = useRef<HTMLParagraphElement>(null);

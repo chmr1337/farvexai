@@ -8,25 +8,63 @@
 #root { display: contents; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .btn--secondary { box-shadow: inset 0 0 0 1px var(--line-strong); }
+/* a form field's focus ring in the ink: the kit draws it in --action, and the sky-blue action reads about 2.4:1 on the
+   sky ground, under the 3:1 a focus ring needs (contact, book and the calculator) */
+html:not([data-motion="off"]) main .field :is(input, select, textarea):focus {
+  border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink), 0 0 0 4px color-mix(in oklab, var(--action) 28%, transparent);
+}
 
 /* ------------------------------------------------------------------ the client's mark in the bar and footer */
 .nav__logo .farvex-mark { width: 26px; height: 26px; flex: none; color: var(--ink); }
 .nav__lang { font-variant-caps: normal; }
 .footer__legal-links { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); }
 
+/* ------------------------------------------------------------------ display headings: whole words on a wide screen */
+/* the kit lets h1-h4 hyphenate any word of 10 letters or more, which split ordinary words in a wide headline
+   ("Two deploy- / ments"); from 640px only a word of 14 letters or more may break (the long Dutch compounds),
+   with 6 letters a side. A phone keeps the kit's rule, where a long word would otherwise run off the screen */
+@media (min-width: 640px) { html :is(h1, h2) { hyphenate-limit-chars: 14 6 6; } }
+
 /* ------------------------------------------------------------------ hero split: the window on the lit ground */
 .hero__media--ui { background: var(--ground-bg); }
 .hero__media--ui > .stage { position: absolute; inset: 0; }
 .hero__media--ui .ly-float { z-index: 3; }
+/* a narrow split frame (1024-1279, 420-546px): the 440px invoice set 18% in ran past the frame's right
+   edge and cut the note beside its mark; it takes the frame less 24px a side instead, at most 440px */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hero__media--ui > .stage > .at-rise { left: 24px; right: 24px; }
+  .hero__media--ui > .stage > .at-rise > .ui-doc { width: 100%; max-width: 440px; margin-inline: auto; }
+}
+/* a phone: the frame is 330px tall, too short for the booked card and the note at once (the card lay
+   over the note's last line), so the invoice and its note stand alone */
+@media (max-width: 639px) { .hero__media--ui .ly-float { display: none; } }
+
+/* ------------------------------------------------------------------ iris-opens (/security #hosting): the ring without layout shift */
+/* the kit draws the hairline ring as a bordered circle whose width and height grow with the disc on every
+   scroll frame, which the browser counts as layout shift (0.27 CLS scrolling /security at 1440). The same
+   1px ring in the accent is painted here as a gradient on a layer the size of the stage, at the same centre
+   and radius (--mo-cx, --mo-cy, --mo-r), so nothing on the page changes size while the disc opens */
+.mo-io > .mo-io__stage > .mo-io__ring {
+  inset: 0; width: auto; height: auto; transform: none; border: 0; border-radius: 0; will-change: auto;
+  background: radial-gradient(circle at var(--mo-cx) var(--mo-cy),
+    transparent calc(var(--mo-r) - 1.5px), var(--accent) calc(var(--mo-r) - 1px),
+    var(--accent) var(--mo-r), transparent calc(var(--mo-r) + 0.5px));
+}
 
 /* ------------------------------------------------------------------ formats: the marquee row set large */
-#formats .wrap.formats { display: flex; flex-direction: column; gap: var(--s-8); flex: 1 1 auto; }
-#formats .formats__row { margin-block: auto; }
-#formats .mo-mq__track li { font: var(--display-weight) clamp(28px, 2.8vw, 40px)/1.1 var(--font-display); letter-spacing: var(--display-tracking); color: var(--ink); white-space: nowrap; }
-#formats .mo-mq__track li:nth-child(even) { color: var(--muted); }
-#formats .formats__out { row-gap: var(--s-6); padding-top: var(--s-4); }
-#formats .formats__out p:not(.t-label) { max-width: 34ch; }
-@media (max-width: 639px) { #formats .mo-mq__track li { font-size: 28px; } #formats .wrap.formats { gap: var(--s-6); } }
+/* home #formats and the calculator's #steps: the heading row, the words running past, three columns under them */
+#formats .wrap.formats, #steps .wrap.cx-steps { display: flex; flex-direction: column; gap: var(--s-8); flex: 1 1 auto; }
+#formats .formats__row, #steps .cx-steps__row { margin-block: auto; }
+:is(#formats, #steps) .mo-mq__track li { font: var(--display-weight) clamp(28px, 2.8vw, 40px)/1.1 var(--font-display); letter-spacing: var(--display-tracking); color: var(--ink); white-space: nowrap; }
+:is(#formats, #steps) .mo-mq__track li:nth-child(even) { color: var(--muted); }
+#formats .formats__out, #steps .cx-steps__tips { row-gap: var(--s-6); padding-top: var(--s-4); }
+#formats .formats__out p:not(.t-label), #steps .cx-steps__tips p:not(.t-label) { max-width: 34ch; }
+/* a phone shows the row as a wrapped list (the moment has no phone motion), so an item longer than the
+   screen ("Een dubbele boeking terugdraaien") breaks onto a second line instead of running off the edge */
+@media (max-width: 639px) {
+  :is(#formats, #steps) .mo-mq__track li { font-size: 28px; white-space: normal; text-wrap: balance; }
+  #formats .wrap.formats, #steps .wrap.cx-steps { gap: var(--s-6); }
+}
 
 /* ------------------------------------------------------------------ app-frame (sections-library.md, the whole recipe) */
 .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
@@ -49,13 +87,17 @@
   .app > .app__pane + .app__pane { border-top: 0; }
 }
 
-/* ------------------------------------------------------------------ pinned chapters: each step's screen on the lit ground */
-#flow .mo-pc__step p { text-wrap: pretty; }
-#flow .mo-pc__text > .link { justify-self: start; }
-#flow .mo-pc__visual { position: relative; margin: 0; }
-#flow:not(.is-live) .mo-pc__visual { width: 100%; max-width: 100%; aspect-ratio: 4 / 3; margin-top: var(--s-4); }
-#flow .mo-pc__visual > .stage { position: absolute; inset: 0; }
-#flow .mo-pc__visuals, #flow .mo-pc__visual { background: var(--ground-bg); }
+/* ------------------------------------------------------------------ pinned chapters (home #flow, glossary #lifecycle): each step's screen on the lit ground */
+:is(#flow, #lifecycle) .mo-pc__step p { text-wrap: pretty; }
+:is(#flow, #lifecycle) .mo-pc__text > .link { justify-self: start; }
+/* stacked (not live) only: live, the kit lays the three visuals over each other (position absolute, inset 0);
+   an id-level position here would outrank it and collapse each visual to 0px, leaving the frame empty */
+:is(#flow, #lifecycle):not(.is-live) .mo-pc__visual { position: relative; margin: 0; }
+:is(#flow, #lifecycle):not(.is-live) .mo-pc__visual { width: 100%; max-width: 100%; aspect-ratio: 4 / 3; margin-top: var(--s-4); }
+:is(#flow, #lifecycle) .mo-pc__visual > .stage { position: absolute; inset: 0; }
+/* each step's window centred across its frame (the kit centres an .at-rise inside a .frame; these stages sit outside one) */
+:is(#flow, #lifecycle) .mo-pc__visual > .stage > .at-rise { --ax: max(24px, calc(50% - var(--w, 64%) / 2)); }
+:is(#flow, #lifecycle) .mo-pc__visuals, :is(#flow, #lifecycle) .mo-pc__visual { background: var(--ground-bg); }
 
 /* ------------------------------------------------------------------ proof: quote, live sync diagram and figures */
 #proof .wrap { display: flex; flex-direction: column; flex: 1 1 auto; }
@@ -139,15 +181,23 @@ ul.facts > li:last-child { border-bottom: 1px solid var(--line); }
 
 /* pinned chapters, live: the stage keeps the section's own padding (the h2 48px under the header, the
    visual ending on the bottom padding), so the space above and below it matches every other seam */
-main #flow[data-moment].is-live > .mo-pc__grid { align-content: stretch; grid-template-rows: minmax(0, 1fr); padding-top: var(--padt); padding-bottom: var(--padb); }
-#flow.is-live .mo-pc__visuals { align-self: stretch; aspect-ratio: auto; height: auto; max-height: none; }
+main :is(#flow, #lifecycle)[data-moment].is-live > .mo-pc__grid { align-content: stretch; grid-template-rows: minmax(0, 1fr); padding-top: var(--padt); padding-bottom: var(--padb); }
+:is(#flow, #lifecycle).is-live .mo-pc__visuals { align-self: stretch; aspect-ratio: auto; height: auto; max-height: none; }
+/* any pinned-chapters section, 640-1279: the kit makes every section's .wrap a growing flex item there
+   (flex: 1 0 auto), which stretches the pinned stage to the section's two screens so it never sticks and
+   the second screen shows an empty frame; the stage keeps its one screen and sticks for the hold */
+@media (min-width: 640px) and (max-width: 1279px) {
+  main > section[data-moment="pinned-chapters"][data-moment].is-live > .mo-pc__grid { flex: 0 0 auto; }
+}
+/* live, each step's window sits in the middle of the tall frame instead of on its top edge */
+:is(#flow, #lifecycle).is-live .mo-pc__visual > .stage > .at-rise { top: 50%; translate: 0 -50%; }
 /* pinned chapters at rest on a phone: two whole screens, so the second screen holds only its own steps */
 @media (max-width: 639px) {
-  main > #flow[data-moment]:not(.is-live) { min-height: calc(2 * 100vh); min-height: calc(2 * 100lvh); }
-  main #flow[data-moment]:not(.is-live) > .mo-pc__grid { align-content: stretch; grid-template-rows: minmax(0, 1fr); }
-  #flow:not(.is-live) .mo-pc__text { align-self: stretch; grid-template-rows: auto minmax(0, 1fr) auto; align-content: stretch; }
-  #flow:not(.is-live) .mo-pc__steps { align-content: space-between; }
-  #flow:not(.is-live) .mo-pc__visual { aspect-ratio: 6 / 5; }
+  main > :is(#flow, #lifecycle)[data-moment]:not(.is-live) { min-height: calc(2 * 100vh); min-height: calc(2 * 100lvh); }
+  main :is(#flow, #lifecycle)[data-moment]:not(.is-live) > .mo-pc__grid { align-content: stretch; grid-template-rows: minmax(0, 1fr); }
+  :is(#flow, #lifecycle):not(.is-live) .mo-pc__text { align-self: stretch; grid-template-rows: auto minmax(0, 1fr) auto; align-content: stretch; }
+  :is(#flow, #lifecycle):not(.is-live) .mo-pc__steps { align-content: space-between; }
+  :is(#flow, #lifecycle):not(.is-live) .mo-pc__visual { aspect-ratio: 6 / 5; }
 }
 /* hosting on a phone: the three cards share the two screens, so their panels grow instead of a gap under them */
 @media (max-width: 639px) {

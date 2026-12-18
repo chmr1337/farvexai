@@ -30,18 +30,18 @@ export function Closing({ href = '/book' }: Props) {
       ],
     },
     {
-      title: t('Architecture', 'Architectuur'),
+      title: 'Platform',
       links: [
         ['/architecture#layers', t('The five layers', 'De vijf lagen')],
         ['/architecture#guardrails', t('Guardrails', 'Vangrails')],
-        ['/architecture#hosting', 'Hosting'],
+        ['/security', t('Security', 'Beveiliging')],
       ],
     },
     {
-      title: t('Security', 'Beveiliging'),
+      title: t('Resources', 'Hulpmiddelen'),
       links: [
-        ['/security#controls', t('Controls', 'Maatregelen')],
-        ['/security#frameworks', t('Frameworks', 'Kaders')],
+        ['/invoice-cost-calculator', t('Cost calculator', 'Kostencalculator')],
+        ['/glossary', t('Glossary', 'Begrippenlijst')],
         ['/pre-deployment-checklist', t('Launch checklist', 'Livegang-checklist')],
       ],
     },

@@ -9,7 +9,7 @@
     },
     {
       "source": "/((?!api/|assets/|farvex-logo-kit/|\\.well-known/|robots\\.txt|sitemap\\.xml).*)",
-      "destination": "/index.html"
+      "destination": "/index"
     }
   ],
   "headers": [

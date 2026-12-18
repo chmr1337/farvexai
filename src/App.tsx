@@ -12,6 +12,8 @@ import { SecurityPage } from './pages/SecurityPage';
 import { ContactPage } from './pages/ContactPage';
 import { BookPage } from './pages/BookPage';
 import { ChecklistPage } from './pages/ChecklistPage';
+import { CalculatorPage } from './pages/CalculatorPage';
+import { GlossaryPage } from './pages/GlossaryPage';
 import { CookiesPage, PrivacyPage, TermsPage } from './pages/LegalPages';
 
 // the admin inbox keeps its own look and its Tailwind styles; they load with it, on /dashboard only
@@ -37,6 +39,8 @@ function AppRoutes() {
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/book" element={<BookPage />} />
         <Route path="/pre-deployment-checklist" element={<ChecklistPage />} />
+        <Route path="/invoice-cost-calculator" element={<CalculatorPage />} />
+        <Route path="/glossary" element={<GlossaryPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/cookies" element={<CookiesPage />} />

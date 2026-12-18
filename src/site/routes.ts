@@ -1,18 +1,7 @@
-/** every public route; the .html spellings and unknown paths are cleaned up before the first render */
-export const ROUTES = [
-  '/',
-  '/solutions',
-  '/architecture',
-  '/case-studies',
-  '/security',
-  '/contact',
-  '/book',
-  '/pre-deployment-checklist',
-  '/dashboard',
-  '/privacy',
-  '/terms',
-  '/cookies',
-] as const;
+import { PAGE_META, type MetaPath } from './meta';
+
+/** every public route (the keys of the meta table); the .html spellings and unknown paths are cleaned up before the first render */
+export const ROUTES = Object.keys(PAGE_META) as MetaPath[];
 
 /**
  * Turns /solutions.html, /solutions/ and /index.html into their clean paths, and an unknown path into /.

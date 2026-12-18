@@ -60,6 +60,8 @@
 
 /* ------------------------------------------------------------------ hosting: one --p-h for the three cards */
 #hosting .panel { --p-h: 360px; }
+/* a short wide screen (a 1280x800 laptop): the cards' panels give up 40px so the section ends on its one screen */
+@media (min-width: 1280px) and (max-height: 860px) { #hosting .panel { --p-h: 320px; } }
 @media (max-width: 639px) { #hosting .panel { --p-h: 260px; } #hosting .stage { --fade-h: 40px; } }
 
 /* a tablet: hosting takes two whole screens and the cards' panels grow into what the words leave, so the

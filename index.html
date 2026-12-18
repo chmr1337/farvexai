@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-lang="en" data-type="software" data-radius="soft" data-buttons="tonal" data-ground="sage" data-motion>
+<html lang="en" data-lang="en" data-type="software" data-radius="soft" data-buttons="tonal" data-ground="sky" data-motion>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
     <meta name="site-kind" content="software" />
     <meta name="page-type" content="software" />
     <meta name="author" content="Farvex AI" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#e0f2fe" />
     <link rel="canonical" href="https://www.farvexai.com/" />
 
     <meta property="og:type" content="website" />
@@ -94,12 +94,14 @@
     <link rel="stylesheet" href="/assets/ui/terminal-run/fragment.css" />
     <link rel="stylesheet" href="/assets/ui/toggles/fragment.css" />
     <link rel="stylesheet" href="/assets/ui/window/fragment.css" />
-    <!-- the client's own colours from the logo kit (start.mjs brand: white ground, black ink, the mark's sky blue as the one accent), as printed; kept after the links -->
+    <!-- the client's own colours through start.mjs brand, as printed: a light sky-blue ground (#e0f2fe, the light end of
+         the logo's own sky blue), white panels, black ink, a grey (#4a5156) that keeps body text at 7:1 on the sky ground,
+         and the mark's sky blue #0EA5E9 as the one accent; kept after the links -->
     <style>
       :root {
-        --p-bg: #ffffff; --p-surface: #f1f5f9; --p-ink: #0a0a0a; --p-muted: #414f63;
+        --p-bg: #e0f2fe; --p-surface: #ffffff; --p-ink: #0a0a0a; --p-muted: #4a5156;
         --p-accent: #0ea5e9; --p-accent-ink: #0a0a0a; --p-action: #0ea5e9; --p-action-ink: #0a0a0a;
-        --p-inv-bg: #0a0a0a; --p-inv-surface: #171717; --p-inv-ink: #ffffff; --p-inv-muted: #979797;
+        --p-inv-bg: #0a0a0a; --p-inv-surface: #161617; --p-inv-ink: #e0f2fe; --p-inv-muted: #858f96;
         --p-inv-accent: #0ea5e9; --p-inv-accent-ink: #0a0a0a; --p-inv-action: #0ea5e9; --p-inv-action-ink: #0a0a0a;
         --font-display: "Urbanist", system-ui, sans-serif;
         --font-text: "Urbanist", system-ui, sans-serif;
@@ -134,13 +136,14 @@
          deal (second design; the parts of the first were left out of each list at the client's request for a
          completely new design): hero split (home); nav nav-centre; close close-word; footer footer-columns;
          rhythm space; buttons tonal; mark: the client's own logo; type urbanist (Urbanist, DM Mono);
-         palette: the logo kit's own colours through start.mjs brand (white ground, black ink, the mark's sky
-         blue #0EA5E9 as the one accent); radius soft; lit ground sage; effect gradient-mesh in the one
+         palette: the logo kit's own colours through start.mjs brand (a light sky-blue ground #e0f2fe at the
+         client's request, white panels, black ink, the mark's sky blue #0EA5E9 as the one accent); radius soft; lit ground sky; effect gradient-mesh in the one
          [data-visual] frame on the home page. Voice: register 11, the product as the hero.
          moments: home marquee-row (#formats) and pinned-chapters (#flow).
          inner pages (hero / moment): solutions collage / counter-rolls; architecture centred / letters-assemble;
          case-studies split / line-carries-colour; security split / iris-opens; contact collage /
          line-carries-colour; book centred / counter-rolls; pre-deployment-checklist collage / letters-assemble;
+         invoice-cost-calculator triptych / marquee-row; glossary centred / pinned-chapters;
          privacy, terms, cookies: one free document section (data-screen="free"), no moment. -->
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

@@ -56,6 +56,15 @@
   #hosting > .wrap { display: flex; flex-direction: column; }
   #hosting .hosting__places { flex: 1 1 auto; align-items: stretch; }
 }
+/* a tablet: every page's CSS ships in one bundle, and /architecture's tablet rule for its own #hosting
+   (two screens, growing card rows) reached this band too, leaving 1024x768 with 770px cards and a 440px
+   gap under the heading. Scoped through this page's hero, the band keeps one screen (more only when its
+   cards need it): the heading row keeps its own height and the cards' row takes what the screen leaves */
+@media (min-width: 640px) and (max-width: 1279px) {
+  #sec-hero ~ #hosting { --h: 1; }
+  #sec-hero ~ #hosting > .wrap > .grid:not(.hosting__places) { flex: 0 0 auto; }
+  #sec-hero ~ #hosting .hosting__places { flex: 1 0 auto; grid-auto-rows: auto; }
+}
 /* a phone: the six controls and the three places in tighter rows, so each section keeps to its screens */
 @media (max-width: 639px) {
   #controls .controls__frame { margin-top: var(--s-6); }
