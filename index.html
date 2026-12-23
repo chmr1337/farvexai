@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-type="software" data-radius="soft" data-buttons="tonal" data-ground="sky" data-motion>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Farvex AI: the AI back office for logistics and finance</title>
+    <meta
+      name="description"
+      content="Farvex agents read freight bills, invoices and customs papers, check every field and book them in Exact Online or SAP. Live in 2 to 4 weeks, hosted in the EU."
+    />
+    <meta name="site-kind" content="software" />
+    <meta name="page-type" content="software" />
+    <meta name="author" content="Farvex AI" />
+    <meta name="theme-color" content="#e0f2fe" />
+    <link rel="canonical" href="https://www.farvexai.com/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Farvex AI" />
+    <meta property="og:url" content="https://www.farvexai.com/" />
+    <meta property="og:title" content="Farvex AI: the AI back office for logistics and finance" />
+    <meta
+      property="og:description"
+      content="Agents that read freight bills, invoices and customs papers, check every field and book them in Exact Online or SAP. Hosted in the EU."
+    />
+    <meta property="og:image" content="https://www.farvexai.com/farvex-logo-kit/social/farvex-og-1200x630.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Farvex AI: the AI back office for logistics and finance" />
+    <meta
+      name="twitter:description"
+      content="Agents that read freight bills, invoices and customs papers, check every field and book them in Exact Online or SAP. Hosted in the EU."
+    />
+    <meta name="twitter:image" content="https://www.farvexai.com/farvex-logo-kit/social/farvex-og-1200x630.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.farvexai.com/#organization",
+            "name": "Farvex AI",
+            "url": "https://www.farvexai.com",
+            "logo": "https://www.farvexai.com/farvex-logo-kit/svg/farvex-mark-dark.svg",
+            "email": "farvexai@gmail.com",
+            "telephone": "+31639760295",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Vlaardingen",
+              "addressCountry": "NL"
+            },
+            "sameAs": []
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Farvex",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "EU Cloud / On-Premise"
+          }
+        ]
+      }
+    </script>
+
+    <link rel="icon" type="image/svg+xml" href="/assets/farvex-mark.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400..700&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- the taste-skill kit (public/assets, plain files, unchanged copies of the skill's own) -->
+    <link rel="stylesheet" href="/assets/system.css" />
+    <link rel="stylesheet" href="/assets/ui/cards.css" />
+    <link rel="stylesheet" href="/assets/motion/motion.css" />
+    <link rel="stylesheet" href="/assets/backgrounds/backgrounds.css" />
+    <link rel="stylesheet" href="/assets/layout/layout.css" />
+    <link rel="stylesheet" href="/assets/icons/icon.css" />
+    <link rel="stylesheet" href="/assets/diagrams/diagram.css" />
+    <!-- the UI fragments the pages use, linked here as the kit asks (ui.js skips a sheet already present), so no fragment renders unstyled and shifts on load -->
+    <link rel="stylesheet" href="/assets/ui/base.css" />
+    <link rel="stylesheet" href="/assets/ui/chat/fragment.css" />
+    <link rel="stylesheet" href="/assets/ui/checklist/fragment.css" />
+    <link rel="stylesheet" href="/assets/ui/code/fragment.css" />
+    <link rel="stylesheet" href="/assets/ui/cursor/fragment.css" />
+    <link rel="stylesheet" href="/assets/ui/doc/fragment.css" />
+    <link rel="stylesheet" href="/assets/ui/files/fragment.css" />
+    <link rel="stylesheet" href="/assets/ui/integrations/fragment.css" />
+    <link rel="stylesheet" href="/assets/ui/notify/fragment.css" />
+    <link rel="stylesheet" href="/assets/ui/pipeline-board/fragment.css" />
+    <link rel="stylesheet" href="/assets/ui/search/fragment.css" />
+    <link rel="stylesheet" href="/assets/ui/slider/fragment.css" />
+    <link rel="stylesheet" href="/assets/ui/stat/fragment.css" />
+    <link rel="stylesheet" href="/assets/ui/terminal-run/fragment.css" />
+    <link rel="stylesheet" href="/assets/ui/toggles/fragment.css" />
+    <link rel="stylesheet" href="/assets/ui/window/fragment.css" />
+    <!-- the client's own colours through start.mjs brand, as printed: a light sky-blue ground (#e0f2fe, the light end of
+         the logo's own sky blue), white panels, black ink, a grey (#4a5156) that keeps body text at 7:1 on the sky ground,
+         and the mark's sky blue #0EA5E9 as the one accent; kept after the links -->
+    <style>
+      :root {
+        --p-bg: #e0f2fe; --p-surface: #ffffff; --p-ink: #0a0a0a; --p-muted: #4a5156;
+        --p-accent: #0ea5e9; --p-accent-ink: #0a0a0a; --p-action: #0ea5e9; --p-action-ink: #0a0a0a;
+        --p-inv-bg: #0a0a0a; --p-inv-surface: #161617; --p-inv-ink: #e0f2fe; --p-inv-muted: #858f96;
+        --p-inv-accent: #0ea5e9; --p-inv-accent-ink: #0a0a0a; --p-inv-action: #0ea5e9; --p-inv-action-ink: #0a0a0a;
+        --font-display: "Urbanist", system-ui, sans-serif;
+        --font-text: "Urbanist", system-ui, sans-serif;
+        --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+        --display-weight: 500;
+        --display-tracking: -0.03em;
+        --display-tracking-xl: -0.04em;
+      }
+    </style>
+    <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+    <script src="/assets/backgrounds/backgrounds.js"></script>
+    <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+    <link rel="modulepreload" href="/assets/moments/moments.js" />
+    <link rel="modulepreload" href="/assets/moments/lib.js" />
+
+    <!-- the stored language before the first paint -->
+    <script>
+      (function () {
+        try {
+          var l = localStorage.getItem('farvex_lang');
+          if (l !== 'en' && l !== 'nl') l = 'en';
+          document.documentElement.setAttribute('data-lang', l);
+          document.documentElement.setAttribute('lang', l);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- type: software (site-kind software). Farvex AI sells an AI back office: agents that read freight bills,
+         invoices and customs papers, check them and book them in Exact Online, AFAS or SAP, for Dutch and EU
+         logistics and finance teams. Main action: Book a briefing (a 45-minute technical session).
+         deal (second design; the parts of the first were left out of each list at the client's request for a
+         completely new design): hero split (home); nav nav-centre; close close-word; footer footer-columns;
+         rhythm space; buttons tonal; mark: the client's own logo; type urbanist (Urbanist, DM Mono);
+         palette: the logo kit's own colours through start.mjs brand (a light sky-blue ground #e0f2fe at the
+         client's request, white panels, black ink, the mark's sky blue #0EA5E9 as the one accent); radius soft; lit ground sky; effect gradient-mesh in the one
+         [data-visual] frame on the home page. Voice: register 11, the product as the hero.
+         moments: home marquee-row (#formats) and pinned-chapters (#flow).
+         inner pages (hero / moment): solutions collage / counter-rolls; architecture centred / letters-assemble;
+         case-studies split / line-carries-colour; security split / iris-opens; contact collage /
+         line-carries-colour; book centred / counter-rolls; pre-deployment-checklist collage / letters-assemble;
+         invoice-cost-calculator triptych / marquee-row; glossary centred / pinned-chapters;
+         privacy, terms, cookies: one free document section (data-screen="free"), no moment. -->
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/assets/system.js"></script>
+    <script type="module" src="/assets/motion/motion.js"></script>
+    <script type="module" src="/assets/layout/layout.js"></script>
+    <script type="module" src="/assets/diagrams/mount.js"></script>
+  </body>
+</html>
