@@ -16,7 +16,6 @@ export const SITE_INFO = {
     nl: 'Vlaardingen, Nederland',
   },
   kvk: '89412084',
-  btw: 'NL864982103B01',
 };
 
 export const NAV_COPY: Localized<{

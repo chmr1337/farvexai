@@ -104,11 +104,7 @@ export function PrivacyPage() {
             <dt>KvK (Rotterdam)</dt>
             <dd className="mono">{SITE_INFO.kvk}</dd>
           </div>
-          <div>
-            <dt>BTW / VAT</dt>
-            <dd className="mono">{SITE_INFO.btw}</dd>
-          </div>
-          <div>
+          <div className="legal-facts__wide">
             <dt>{isNl ? 'Vestiging' : 'Official seat'}</dt>
             <dd>{SITE_INFO.location[lang]}</dd>
           </div>

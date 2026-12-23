@@ -189,9 +189,7 @@ export function ContactPage() {
                   <dt>{t('Office', 'Kantoor')}</dt>
                   <dd>
                     <b>{SITE_INFO.location[lang]}</b>
-                    <span>
-                      KvK {SITE_INFO.kvk} · BTW {SITE_INFO.btw}
-                    </span>
+                    <span>KvK {SITE_INFO.kvk}</span>
                   </dd>
                 </div>
               </dl>
