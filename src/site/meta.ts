@@ -119,6 +119,16 @@ export const PAGE_META = {
       description: "De inbox van het Farvex-team. Inloggen vereist.",
     },
   },
+  "/demo": {
+    en: {
+      title: "Farvex demo: EuroFreight Logistics",
+      description: "A working demo of Farvex agents on a sample logistics company. Sign-in required.",
+    },
+    nl: {
+      title: "Farvex-demo: EuroFreight Logistics",
+      description: "Een werkende demo van Farvex-agents bij een voorbeeld-logistiekbedrijf. Inloggen vereist.",
+    },
+  },
   "/privacy": {
     en: {
       title: "Privacy & Data Protection | Farvex AI",
@@ -154,4 +164,4 @@ export const PAGE_META = {
 export type MetaPath = keyof typeof PAGE_META;
 
 /** routes kept out of search results: the static copy gets a robots noindex tag */
-export const NOINDEX: readonly MetaPath[] = ['/dashboard'];
+export const NOINDEX: readonly MetaPath[] = ['/dashboard', '/demo'];

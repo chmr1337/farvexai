@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "node test_security.js && node test_admin_api.js"
+    "test": "node test_security.js && node test_admin_api.js && node test_demo_logic.js && node test_demo_api.js"
   },
   "repository": {
     "type": "git",
@@ -23,6 +23,7 @@
   },
   "homepage": "https://github.com/chmr1337/farvexai#readme",
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
     "lucide-react": "^1.87.0",
@@ -35,6 +36,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "pdf-lib": "^1.17.1",
     "playwright": "^1.63.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",

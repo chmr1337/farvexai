@@ -12,7 +12,22 @@
       "destination": "/index"
     }
   ],
+  "functions": {
+    "api/demo.js": {
+      "maxDuration": 60,
+      "includeFiles": "public/demo/samples/**"
+    }
+  },
   "headers": [
+    {
+      "source": "/demo/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive, nosnippet"
+        }
+      ]
+    },
     {
       "source": "/(.*)",
       "headers": [
@@ -61,6 +76,32 @@
     },
     {
       "source": "/dashboard.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive, nosnippet"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store, no-cache, must-revalidate, proxy-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/demo",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive, nosnippet"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store, no-cache, must-revalidate, proxy-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/demo.html",
       "headers": [
         {
           "key": "X-Robots-Tag",

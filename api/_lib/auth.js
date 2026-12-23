@@ -115,13 +115,13 @@ function verifySession(record, token) {
   }
 }
 
-function failsKey(ip) {
-  return FAILS_KEY_PREFIX + ip;
+function failsKey(ip, prefix = FAILS_KEY_PREFIX) {
+  return prefix + ip;
 }
 
 /** Seconds left on this address's sign-in lockout, or 0 when it may try again. */
-async function lockoutRemaining(ip) {
-  const key = failsKey(ip);
+async function lockoutRemaining(ip, prefix) {
+  const key = failsKey(ip, prefix);
   const [count, ttl] = await store.pipeline([
     ['GET', key],
     ['TTL', key],
@@ -134,8 +134,8 @@ async function lockoutRemaining(ip) {
 }
 
 /** Counts a failed attempt and returns the failures in the current 15-minute window. */
-async function recordFailure(ip) {
-  const key = failsKey(ip);
+async function recordFailure(ip, prefix) {
+  const key = failsKey(ip, prefix);
   const [count] = await store.transaction([
     ['INCR', key],
     ['EXPIRE', key, LOCKOUT_SECONDS],
@@ -143,8 +143,23 @@ async function recordFailure(ip) {
   return Number(count);
 }
 
-async function clearFailures(ip) {
-  await store.command('DEL', failsKey(ip));
+/**
+ * Reserves one sign-in attempt BEFORE the passcode is compared: SET NX EX then INCR (the window starts at the
+ * first attempt and is never extended) in one transaction, so parallel guesses cannot all be compared.
+ * Returns { count, ttl }; the caller refuses the attempt when count > MAX_FAILED_ATTEMPTS.
+ */
+async function reserveAttempt(ip, prefix) {
+  const key = failsKey(ip, prefix);
+  const [, count, ttl] = await store.transaction([
+    ['SET', key, '0', 'EX', LOCKOUT_SECONDS, 'NX'], // starts the window; INCR keeps the TTL
+    ['INCR', key],
+    ['TTL', key],
+  ]);
+  return { count: Number(count), ttl: Number(ttl) > 0 ? Number(ttl) : LOCKOUT_SECONDS };
+}
+
+async function clearFailures(ip, prefix) {
+  await store.command('DEL', failsKey(ip, prefix));
 }
 
 module.exports = {
@@ -162,4 +177,5 @@ module.exports = {
   lockoutRemaining,
   recordFailure,
   clearFailures,
+  reserveAttempt,
 };

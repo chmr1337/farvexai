@@ -19,8 +19,18 @@ import { CookiesPage, PrivacyPage, TermsPage } from './pages/LegalPages';
 // the admin inbox keeps its own look and its Tailwind styles; they load with it, on /dashboard only
 const DashboardPage = lazy(() => import('./pages/DashboardPage').then((m) => ({ default: m.DashboardPage })));
 
+// the demo workspace: the Workflows window at full size, with its own styles, on /demo only
+const DemoPage = lazy(() => import('./pages/DemoPage').then((m) => ({ default: m.DemoPage })));
+
 function AppRoutes() {
   const { pathname } = useLocation();
+  if (pathname.replace(/\/+$/, '') === '/demo') {
+    return (
+      <Suspense fallback={null}>
+        <DemoPage />
+      </Suspense>
+    );
+  }
   if (pathname.replace(/\/+$/, '') === '/dashboard') {
     return (
       <Suspense fallback={null}>

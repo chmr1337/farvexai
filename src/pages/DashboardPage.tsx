@@ -38,6 +38,7 @@ import {
 } from '../utils/adminApi';
 import { BrandMark } from '../components/ui/BrandMark';
 import { Badge, Button } from '../components/ui/Primitives';
+import { sanitizeCsvCell } from '../utils/csv';
 
 const SESSION_KEY = 'farvex_auth_session';
 const LOCKOUT_KEY = 'farvex_lockout_until';
@@ -46,14 +47,6 @@ const INACTIVITY_TIMEOUT_MS = 15 * 60 * 1000;
 const SYNC_INTERVAL_MS = 30 * 1000;
 
 type Notice = { tone: 'ok' | 'bad'; text: string };
-
-function sanitizeCsvCell(str: unknown): string {
-  let val = typeof str === 'string' ? str : String(str || '');
-  if (/^[=+\-@\t\r]/.test(val)) {
-    val = "'" + val;
-  }
-  return '"' + val.replace(/"/g, '""') + '"';
-}
 
 function readSession(): AdminSession | null {
   try {
