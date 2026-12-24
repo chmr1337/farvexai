@@ -283,7 +283,10 @@ html:is([data-buttons="arrow"], [data-buttons="block"]) .hero--photo[data-box="n
    with the lead under the h1); the stage takes the rest: 1280x566 at y 310 */
 @media (min-width: 1024px) {
   .hero--product:has(.hero__stage > :is([data-product], img, picture)) .hero__head { grid-template-rows: auto auto; row-gap: var(--s-5); }
-  .hero--product:has(.hero__stage > :is([data-product], img, picture)) .hero__head > :first-child { display: contents; }
+  /* Farvex edit to the kit: "> :first-child" after :has() made Chrome restyle every element of the page on any DOM
+     change (28 ms a change instead of 1.4 ms), also on pages without this hero. A page that
+     uses this hero gives that first child the class hero__text. */
+  .hero--product:has(.hero__stage > :is([data-product], img, picture)) .hero__head > .hero__text { display: contents; }
   .hero--product:has(.hero__stage > :is([data-product], img, picture)) .hero__head h1 { grid-column: 1 / span 7; grid-row: 1 / span 2; align-self: end; margin: 0; }
   .hero--product:has(.hero__stage > :is([data-product], img, picture)) .hero__head .hero__lead { grid-column: 9 / -1; grid-row: 1; align-self: end; margin: 0; max-width: none; }
   .hero--product:has(.hero__stage > :is([data-product], img, picture)) .hero__head > .btn-row { grid-column: 9 / -1; grid-row: 2; justify-content: flex-start; }

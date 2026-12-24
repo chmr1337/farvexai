@@ -531,8 +531,12 @@ function HAS_WEBGL() {
   if (webglProbe == null) {
     webglProbe = false;
     try {
-      const g = window.WebGLRenderingContext && (document.createElement('canvas').getContext('webgl2') || document.createElement('canvas').getContext('webgl'));
+      // Farvex edit to the kit: a computer without a usable graphics card draws WebGL on the processor, which froze the
+      // page for 0.4-0.7 s after it opened. The browser reports that case here, and the page keeps the CSS fallback.
+      const fast = { failIfMajorPerformanceCaveat: true };
+      const g = window.WebGLRenderingContext && (document.createElement('canvas').getContext('webgl2', fast) || document.createElement('canvas').getContext('webgl', fast));
       if (g) { webglProbe = true; g.getExtension('WEBGL_lose_context')?.loseContext(); }
+      else config.forceFallback = true;
     } catch (_) { /* no WebGL */ }
   }
   return webglProbe;

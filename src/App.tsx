@@ -66,13 +66,19 @@ const isProdHost =
   window.location.hostname !== 'localhost' &&
   window.location.hostname !== '127.0.0.1';
 
+/** names the page in Vercel's Speed Insights, which otherwise files every visit under "Unknown" */
+function PageSpeed() {
+  const { pathname } = useLocation();
+  return <SpeedInsights route={pathname.replace(/\/+$/, '') || '/'} />;
+}
+
 export function App() {
   return (
     <AppProvider>
       <BrowserRouter>
         <AppRoutes />
         {isProdHost && <Analytics />}
-        {isProdHost && <SpeedInsights />}
+        {isProdHost && <PageSpeed />}
       </BrowserRouter>
     </AppProvider>
   );
