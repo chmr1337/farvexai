@@ -14,45 +14,34 @@ type Props = {
 };
 
 /** footer.closing on the base ground: close-word (the h2 and the button, then the name across the .wrap)
-    over footer-columns (the company line, four columns ordered as the nav, the legal row) */
+    over footer-columns (the company line, four columns of links, the legal row) */
 export function Closing({ href = '/book' }: Props) {
   const { t, lang } = useT();
   const year = new Date().getFullYear();
   const other = lang === 'nl' ? 'en' : 'nl';
 
-  const cols: Array<{ title: string; links: Array<[string, string, Record<string, string>?]> }> = [
-    {
-      title: 'Agents',
-      links: [
-        ['/solutions#reading', t('Document reading', 'Documenten lezen')],
-        ['/solutions#guarded', t('Guarded agents', 'Bewaakte agents')],
-        ['/solutions#search', t('Archive search', 'Archief doorzoeken')],
-      ],
-    },
-    {
-      title: 'Platform',
-      links: [
-        ['/architecture#layers', t('The five layers', 'De vijf lagen')],
-        ['/architecture#guardrails', t('Guardrails', 'Vangrails')],
-        ['/security', t('Security', 'Beveiliging')],
-      ],
-    },
-    {
-      title: t('Resources', 'Hulpmiddelen'),
-      links: [
-        ['/invoice-cost-calculator', t('Cost calculator', 'Kostencalculator')],
-        ['/glossary', t('Glossary', 'Begrippenlijst')],
-        ['/pre-deployment-checklist', t('Launch checklist', 'Livegang-checklist')],
-      ],
-    },
-    {
-      title: t('Company', 'Bedrijf'),
-      links: [
-        ['/case-studies', t('Customers', 'Klanten')],
-        ['/contact', 'Contact'],
-        ['?lang=' + other, other === 'nl' ? 'Nederlands' : 'English', { lang: other, hrefLang: other }],
-      ],
-    },
+  // no group titles: every word in these columns is a link to a page or section that exists
+  const cols: Array<Array<[string, string, Record<string, string>?]>> = [
+    [
+      ['/solutions#reading', t('Document reading', 'Documenten lezen')],
+      ['/solutions#guarded', t('Guarded agents', 'Bewaakte agents')],
+      ['/solutions#search', t('Archive search', 'Archief doorzoeken')],
+    ],
+    [
+      ['/architecture#layers', t('The five layers', 'De vijf lagen')],
+      ['/architecture#guardrails', t('Guardrails', 'Vangrails')],
+      ['/security', t('Security', 'Beveiliging')],
+    ],
+    [
+      ['/invoice-cost-calculator', t('Cost calculator', 'Kostencalculator')],
+      ['/glossary', t('Glossary', 'Begrippenlijst')],
+      ['/pre-deployment-checklist', t('Launch checklist', 'Livegang-checklist')],
+    ],
+    [
+      ['/case-studies', t('Customers', 'Klanten')],
+      ['/contact', 'Contact'],
+      ['?lang=' + other, other === 'nl' ? 'Nederlands' : 'English', { lang: other, hrefLang: other }],
+    ],
   ];
 
   return (
@@ -87,11 +76,10 @@ export function Closing({ href = '/book' }: Props) {
               </a>
               <p className="footer__lede">{t('The AI back office for logistics and finance.', 'De AI-backoffice voor logistiek en finance.')}</p>
             </div>
-            {cols.map((c) => (
-              <div className="span-2 footer__col" key={c.title}>
-                <h3>{c.title}</h3>
+            {cols.map((links) => (
+              <div className="span-2 footer__col" key={links[0][0]}>
                 <ul>
-                  {c.links.map(([href, label, extra]) => (
+                  {links.map(([href, label, extra]) => (
                     <li key={href}>
                       <a href={href.startsWith('?') ? (typeof window !== 'undefined' ? window.location.pathname : '/') + href : href} {...(extra || {})}>
                         {label}
